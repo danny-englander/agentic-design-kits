@@ -1,13 +1,13 @@
 ---
 title: One prompt, one agent, timed
 date: '2026-11-15'
-summary: The home page says an AI agent can build a site with this kit. This run gives the prompt from the Agents page to an agent in an empty folder, and records what went wrong as well as what went right.
+summary: The home page says an AI agent can build a site with this kit. This run gives the prompt from the Agentic Driven Development page to an agent in an empty folder, and records what went wrong as well as what went right.
 tags: [Agents]
 cover: ../../assets/agent-run-cover.png
 coverAlt: The home page the agent built, a site called Studio Name in large bold type on a cream page, with a line of text under it and a thin black rule across the top
 ---
 
-This site says, right on the home page, that Swiss Minimal is a design kit your AI agent can implement. The fair test of that claim is to use the kit the way a visitor would: paste the prompt from the [Agents](/agents/) page into an empty folder and walk away. This run does exactly that.
+This site says, right on the home page, that Swiss Minimal is a design kit your AI agent can implement. The fair test of that claim is to use the kit the way a visitor would: paste the prompt from the [Agentic Driven Development](/agentic-driven-development/) page into an empty folder and walk away. This run does exactly that.
 
 Here is what went in, what came back, and where the kit's instructions let the agent down.
 
@@ -64,6 +64,6 @@ This was one run with one agent; other tools and models are still untested. The 
 
 ## Resources
 
-- [Agents](/agents/), where the prompt lives
+- [Agentic Driven Development](/agentic-driven-development/), where the prompt lives
 - [USING.md](https://github.com/danny-englander/agentic-design-kits/blob/main/USING.md), the steps the agent followed
 - [TOOLING.md](https://github.com/danny-englander/agentic-design-kits/blob/main/TOOLING.md), the tests it copied

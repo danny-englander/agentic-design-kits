@@ -6,7 +6,7 @@ import { test, expect } from '@playwright/test';
 
 /** The links the rule in theme.css names, without the state. Keep in step with it. */
 const UNDERLINED = ':is(a.link, .row a.title, .post-body a:not([data-footnote-ref]), .site-footer-note a):not(.btn, .btn-outline)';
-const PAGES = ['/', '/work', '/blog/an-agent-built-this', '/components', '/forms', '/about', '/agents'];
+const PAGES = ['/', '/work', '/blog/an-agent-built-this', '/components', '/forms', '/about', '/agentic-driven-development'];
 
 for (const path of PAGES) {
   test(`${path}: only links underlined at rest take the underline hover`, async ({ page }) => {

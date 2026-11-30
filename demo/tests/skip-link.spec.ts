@@ -21,7 +21,7 @@ test('the first Tab shows the skip link, and Enter moves past the top bar', asyn
 });
 
 test('every page has one main, with the footer outside it', async ({ page }) => {
-  for (const path of ['/', '/work', '/blog', '/blog/one-typeface', '/about', '/forms', '/components', '/agents']) {
+  for (const path of ['/', '/work', '/blog', '/blog/one-typeface', '/about', '/forms', '/components', '/agentic-driven-development']) {
     await page.goto(path);
     await expect(page.getByRole('main'), path).toHaveCount(1);
     await expect(page.getByRole('contentinfo'), path).toBeVisible();

@@ -26,7 +26,7 @@ The kit is written for agents to follow: a set of rules, not a library of compon
 ## Demo
 
 - [Components](https://www.verdigris.ch/components/): Every component in the kit on one page.
-- [Agents](https://www.verdigris.ch/agents/): How to build or restyle a site with the kit using an AI coding agent.
+- [Agentic Driven Development](https://www.verdigris.ch/agentic-driven-development/): How to build or restyle a site with the kit using an AI coding agent.
 - [Forms](https://www.verdigris.ch/forms/): Fields, a select, radios, switches, date fields and a file picker in working forms, with an export task that streams live output.
 - [Blog](https://www.verdigris.ch/blog/): A featured post beside its image, the rest by date and numbered pages; each post has a byline, Markdown body text, highlighted code and links to the posts before and after.
 

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // The Footer on every page, and the BottomBar only where a page asks for it.
 
 const WITH_BAR = ['/work', '/work/field-notes', '/components'];
-const WITHOUT_BAR = ['/', '/about', '/forms', '/agents'];
+const WITHOUT_BAR = ['/', '/about', '/forms', '/agentic-driven-development'];
 
 test('every page ends with the footer, listing the site’s pages', async ({ page }) => {
   for (const path of [...WITH_BAR, ...WITHOUT_BAR]) {
