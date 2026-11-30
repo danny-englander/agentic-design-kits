@@ -204,6 +204,7 @@ button:disabled { cursor: not-allowed; }
   font-weight: var(--weight-display);
   line-height: 0.88;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;     /* a word wider than a phone breaks rather than runs off; a soft hyphen in it reads better */
 }
 .h2 {                            /* section title */
   margin: 0;
@@ -265,6 +266,10 @@ pre {                            /* a block of code: square, a thin rule round i
   tab-size: 2;
 }
 pre code { font-size: inherit; } /* code inside pre doesn't shrink twice */
+/* Text to copy rather than read as code (a prompt for an agent, a notes file): wraps instead of
+   scrolling, and breaks a long URL anywhere. Not for source code, where a wrapped line misleads.
+   Markup: <pre class="pre--wrap">, with no tabindex, since nothing in it scrolls. */
+pre.pre--wrap { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
 pre .pre-cmd { font-weight: var(--weight-strong); }             /* a command line in output, e.g. "$ npm test" */
 pre .pre-err { color: var(--accent-text); }    /* an error line */
 /* Terminal output and logs: a dark block in both themes, like the panel and the toast.
