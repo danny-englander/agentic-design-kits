@@ -759,6 +759,7 @@ A block of code, commands or program output in Source Code Pro: square, with a t
 
   Outside Astro, Shiki's `createCssVariablesTheme({ variablePrefix: '--astro-code-' })` does the same. **By hand**, wrap tokens in `.tok-keyword`, `.tok-string`, `.tok-constant` and `.tok-comment`.
 - **Scrolling.** Long lines scroll sideways rather than wrapping. Give the block `tabindex="0"` so the keyboard can scroll it. A block that grows, like live output, takes its own `max-height` from the site and scrolls down too.
+- **Wrapping.** Text that is copied rather than read as code, like a prompt for an agent or a notes file, takes `pre--wrap`: its lines wrap at the block's edge, keeping their own line breaks, and a long URL breaks anywhere. It doesn't scroll, so it takes no `tabindex`. Source code keeps scrolling: a wrapped line there reads as two.
 - Inline code, keys and sample output are plain `<code>`, `<kbd>` and `<samp>`; see Type in `DESIGN.md`.
 
 **Don't.** Add a fourth syntax color, use a highlighter's own theme (it brings its own colors and background), add line numbers drawn as decoration, a rounded box or a tint behind code on the paper.
@@ -916,7 +917,7 @@ The top of a page: the name in `display`, a `lead` line, and an optional caption
   </Hero>
   ```
 
-  Use `title="About"` instead of the slot for a one-line name, and `layout="split" | "wide"` to override the shape. The default slot adds text under the lead and before the image, such as a second lead paragraph: `<p class="lead hero-lead">…</p>`. Keep it to one or two short paragraphs; longer text belongs on the page below.
+  Use `title="About"` instead of the slot for a one-line name, and `layout="split" | "wide"` to override the shape. A word too wide for a phone at the display size, like "Development", takes a soft hyphen where it may break (`Develop\u00ADment` in a JavaScript string, `&shy;` in HTML): it breaks there, with a hyphen, only when it has to. The default slot adds text under the lead and before the image, such as a second lead paragraph: `<p class="lead hero-lead">…</p>`. Keep it to one or two short paragraphs; longer text belongs on the page below.
 - **Art that is not an image file** (an inline SVG, a drawn component) goes in the `art` slot, with `image` left off. It takes the image's place in the figure, over the `caption`: `<Hero title="About" lead="…" caption="Credit"><svg slot="art" …>…</svg></Hero>`. The layout is `split` unless `layout="wide"` says otherwise, as there is no file to read a shape from. `image` itself takes only an imported file, never a URL string or a component.
 - The hero image loads eagerly with high priority; it is the one image on a page that is not lazy.
 
