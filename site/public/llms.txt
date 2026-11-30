@@ -11,7 +11,7 @@ Swiss / Bauhaus. Type-led, flat color, thick rules, one typeface: Overused Grote
 - [llms.txt](https://www.swissminimal.ch/llms.txt): Every doc and kit file for Swiss Minimal, with what each is for.
 - [USING.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/USING.md): Starting a new site with the kit, or restyling an existing one. Start here.
 - [Demo](https://www.swissminimal.ch): A site built with the kit, showing every component.
-- [Agents](https://www.swissminimal.ch/agents/): Prompts to start from when building or restyling a site with the kit.
+- [Agentic Driven Development](https://www.swissminimal.ch/agentic-driven-development/): Prompts to start from when building or restyling a site with the kit.
 
 ## Verdigris
 
@@ -20,7 +20,7 @@ Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with 
 - [llms.txt](https://www.verdigris.ch/llms.txt): Every doc and kit file for Verdigris, with what each is for.
 - [USING.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/verdigris/USING.md): Starting a new site with the kit, or restyling an existing one. Start here.
 - [Demo](https://www.verdigris.ch): A site built with the kit, showing every component.
-- [Agents](https://www.verdigris.ch/agents/): Prompts to start from when building or restyling a site with the kit.
+- [Agentic Driven Development](https://www.verdigris.ch/agentic-driven-development/): Prompts to start from when building or restyling a site with the kit.
 
 ## Optional
 

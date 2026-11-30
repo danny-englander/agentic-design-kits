@@ -15,7 +15,7 @@
 
 Design kits your AI agent can implement, for Astro and Tailwind v4.
 
-A kit here is not a library of components to copy and paste. It is a set of rules, and an agent that follows them: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Say what the site should do, and a coding agent picks the components, writes the code and checks it against the rules.
+A kit here is not a library of components to copy and paste. It is a set of rules, and an agent that follows them: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Prompt what you want to implement, and a coding agent picks the components, writes the code and checks it against the rules.
 
 ## The kits
 
@@ -26,7 +26,7 @@ A kit here is not a library of components to copy and paste. It is a set of rule
 
 Swiss Minimal is the base. Verdigris is built on it: it uses Swiss Minimal's stylesheet, scripts and components as they are, and adds its own tokens, typeface and ornament on top. A fix to a shared component is made once, in Swiss Minimal, and both kits have it.
 
-Each demo site has an Agents page with prompts to start from: [swissminimal.ch/agents](https://www.swissminimal.ch/agents/) and [verdigris.ch/agents](https://www.verdigris.ch/agents/).
+Each demo site has an Agentic Driven Development page with prompts to start from: [swissminimal.ch/agentic-driven-development](https://www.swissminimal.ch/agentic-driven-development/) and [verdigris.ch/agentic-driven-development](https://www.verdigris.ch/agentic-driven-development/).
 
 ## What a kit is made of
 

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// /llms.txt, for agents that read the site, and the Agents page that explains it.
+// /llms.txt, for agents that read the site, and the Agentic Driven Development page that explains it.
 
 test('llms.txt is served as plain text and every demo page it lists exists', async ({ request }) => {
   const res = await request.get('/llms.txt');
@@ -20,9 +20,11 @@ test('llms.txt is served as plain text and every demo page it lists exists', asy
   }
 });
 
-test('the Agents page links to llms.txt and never scrolls sideways on a phone', async ({ page }) => {
+test('the Agentic Driven Development page links to llms.txt and never scrolls sideways on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/agents');
+  await page.goto('/agentic-driven-development');
+  // The link sits in the "On the web" accordion, folded by default.
+  await page.getByText('On the web').click();
   await expect(page.getByRole('link', { name: '/llms.txt' })).toHaveAttribute('href', '/llms.txt');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBe(0);

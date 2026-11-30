@@ -1,13 +1,13 @@
 ---
 title: One prompt, one agent, timed
 date: '2026-11-15'
-summary: The home page says an AI agent can build a site with this kit. This run gives the prompt from the Agents page to an agent in an empty folder, and records what went wrong as well as what went right.
+summary: The home page says an AI agent can build a site with this kit. This run gives the prompt from the Agentic Driven Development page to an agent in an empty folder, and records what went wrong as well as what went right.
 tags: [Agents]
 cover: ../../assets/agent-run-cover.png
 coverAlt: The home page the agent built, a site called Halden Studio in large light type on a cream page, beside an engine-turned rosette in green and copper
 ---
 
-This site says, right on the home page, that Verdigris is a design kit your AI agent can implement. The fair test of that claim is to use the kit the way a visitor would: paste the prompt from the [Agents](/agents/) page into an empty folder and walk away. The same test had just been run on Swiss Minimal, the kit this one is built on, so this run repeats it here.
+This site says, right on the home page, that Verdigris is a design kit your AI agent can implement. The fair test of that claim is to use the kit the way a visitor would: paste the prompt from the [Agentic Driven Development](/agentic-driven-development/) page into an empty folder and walk away. The same test had just been run on Swiss Minimal, the kit this one is built on, so this run repeats it here.
 
 Here is what went in, what came back, and where the kit's instructions let the agent down.
 
@@ -65,7 +65,7 @@ This was one run with one agent; other tools and models are still untested.
 
 ## Resources
 
-- [Agents](/agents/), where the prompt lives
+- [Agentic Driven Development](/agentic-driven-development/), where the prompt lives
 - [USING.md](https://github.com/danny-englander/agentic-design-kits/blob/main/verdigris/USING.md), the steps the agent followed
 - [TOOLING.md](https://github.com/danny-englander/agentic-design-kits/blob/main/TOOLING.md), the tests it copied
 - [The Swiss Minimal run](https://www.swissminimal.ch/blog/an-agent-built-this/), the same test on the kit this one is built on
