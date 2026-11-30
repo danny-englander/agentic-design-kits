@@ -7,6 +7,17 @@ import type { Feature } from '@agentic-design-kits/swiss-minimal/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-11-29',
+    title: 'Agentic Driven Development: build a site with an agent, in four steps',
+    body: 'The page on building or restyling a site with an AI coding agent is now called Agentic Driven Development, at /agentic-driven-development/, and sits second in the menu. It is much shorter: example prompts in a table with headings, four numbered steps from installing the skill to checking the result, and the longer parts folded into accordions. Old links to /agents/ still work.',
+    details: [
+      'A code block can wrap. `pre--wrap` is for text you copy rather than read as code, like a prompt for an agent or a notes file: its lines wrap at the block’s edge and a long URL breaks anywhere, so nothing scrolls sideways. Source code still scrolls.',
+      'The starting AGENTS.md on the page is colored as Markdown with the kit’s code colors: the heading, list markers, links and names in backticks.',
+      'A hero title breaks a word too wide for a phone instead of letting it run off the screen. A soft hyphen in the word breaks it cleanly, as “Develop-ment” does on this page.',
+      'In the menu, Blog now comes before Work.',
+    ],
+  },
+  {
     date: '2026-11-27',
     title: 'Galleries, videos, wide blocks and related posts inside a post',
     body: 'A post written in MDX can now hold components between its paragraphs. Text keeps to its 42rem measure, flush left; a gallery or a video keeps the same left edge and runs on to the width of the page, and a card can point to another post. The new post “Text at a measure, pictures at the page” shows them.',
