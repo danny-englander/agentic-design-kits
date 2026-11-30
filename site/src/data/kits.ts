@@ -7,7 +7,7 @@ export const kits = [
   {
     name: 'Swiss Minimal',
     href: 'https://www.swissminimal.ch',
-    agents: 'https://www.swissminimal.ch/agents/',
+    agents: 'https://www.swissminimal.ch/agentic-driven-development/',
     pkg: 'swiss-minimal',
     description:
       "Swiss / Bauhaus. Type-led, flat color, thick rules, one typeface: Overused Grotesk. One accent for each site, vermilion or azure. Light and dark modes are built in, following the visitor's system setting or a toggle.",
@@ -17,7 +17,7 @@ export const kits = [
   {
     name: 'Verdigris',
     href: 'https://www.verdigris.ch',
-    agents: 'https://www.verdigris.ch/agents/',
+    agents: 'https://www.verdigris.ch/agentic-driven-development/',
     pkg: 'verdigris',
     description:
       "Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. Light and dark modes are built in, following the visitor's system setting or a toggle.",
