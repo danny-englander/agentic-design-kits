@@ -47,8 +47,8 @@ const groups: { title: string; swatches: Swatch[] }[] = [
     title: 'Yellow and the accent',
     swatches: [
       { name: 'yellow', utilities: 'text-yellow, bg-yellow', chip: 'bg-yellow', use: 'The one color. Text in dark; in light, only on black.', against: 'paper' },
-      { name: 'accent-text', utilities: 'text-accent-text, bg-accent-text', chip: 'bg-accent-text', use: 'Small accent text and links, and the primary button.', against: 'paper' },
-      { name: 'accent-ink', utilities: 'text-accent-ink', chip: 'bg-accent-ink', use: 'Text on the primary button.', against: 'accent-text' },
+      { name: 'accent-text', utilities: 'text-accent-text, bg-accent-text', chip: 'bg-accent-text', use: 'Small accent text and links.', against: 'paper' },
+      { name: 'accent-ink', utilities: 'text-accent-ink', chip: 'bg-accent-ink', use: 'Text on an accent fill.', against: 'accent-text' },
       { name: 'accent-bright', utilities: 'text-accent-bright', chip: 'bg-accent-bright', use: 'Accent text and marks on a bar.', against: 'bar' },
     ],
   },
@@ -198,7 +198,7 @@ const groups: { title: string; swatches: Swatch[] }[] = [
         <div class="border-t border-ink pt-4 [&>p]:mb-4">
           <p><a class="link" href="#color">A link</a>, in <code>text-accent-text</code>: black in light, yellow in dark.</p>
           <p><button type="button" class="btn">Primary</button></p>
-          <p class="small text-muted">The primary button: black with yellow in light, yellow with black in dark.</p>
+          <p class="small text-muted">The primary button: yellow with black text in both themes, 13.2:1.</p>
         </div>
         <div class="slab p-6 [&>p]:mb-4">
           <p class="h3">On the slab</p>
