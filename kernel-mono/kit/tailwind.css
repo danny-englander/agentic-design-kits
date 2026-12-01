@@ -1,0 +1,26 @@
+/* Kernel Mono for Tailwind v4. Import this once, from your site's global stylesheet:
+
+     @import "@agentic-design-kits/kernel-mono/tailwind.css";
+
+   It loads Swiss Minimal's Tailwind entry (Tailwind itself, the shared theme.css in Tailwind's
+   `components` layer, and the token utilities: bg-paper, text-ink, text-muted, border-rule,
+   bg-bar and so on), then puts Kernel Mono's typeface and theme on top, in the same layer. A
+   utility in your markup (`pt-0`, `max-w-none`) still beats a kit class it sits beside. */
+@import "@agentic-design-kits/swiss-minimal/tailwind.css";
+@import "./fonts.css" layer(components);
+@import "./kernel-mono.css" layer(components);
+@source not inline("uppercase");   /* no capitals in Kernel Mono: the utility is never generated */
+
+/* Kernel Mono's own components. Tailwind does not look inside node_modules by itself. */
+@source "./astro";
+
+/* The slab, which Swiss Minimal does not have: bg-slab and text-slab-ink for the block,
+   bg-slab-mark and text-slab-mark-ink for the word on it, and text-yellow for the one color
+   (dark theme text, or on black only). They point at the variables, so they follow the theme. */
+@theme inline {
+  --color-slab: var(--slab);
+  --color-slab-ink: var(--slab-ink);
+  --color-slab-mark: var(--slab-mark);
+  --color-slab-mark-ink: var(--slab-mark-ink);
+  --color-yellow: var(--yellow);
+}

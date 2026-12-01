@@ -1,0 +1,210 @@
+/* Kernel Mono: the theme on top of Swiss Minimal's theme.css. tailwind.css loads it right after
+   theme.css; a plain page links it after theme.css. Everything that makes this kit Kernel Mono
+   and not Swiss Minimal is here or in fonts.css, so theme.css can keep merging from upstream
+   untouched. Read DESIGN.md for the rules. tokens.json wins if the two drift. */
+
+/* ---------- Tokens ---------- */
+/* The [data-accent] selectors let these beat theme.css's accent blocks. Kernel Mono has one
+   palette, so the attribute changes nothing.
+   Light: black and white, and yellow only on black (13.2:1); on white it would be 1.5:1.
+   Dark: yellow is the voice, on near-black text and as whole slabs (12.6:1). */
+:root, :root[data-accent] {
+  --paper: #ffffff;        /* page background */
+  --ink: #0b0b0b;          /* text, 2px rules, slabs (19.7:1) */
+  --muted: #5c5c5c;        /* secondary text (6.7:1) */
+  --rule: #dddddd;         /* thin row dividers, decorative */
+  --yellow: #f7d117;       /* the kit's one color; where it may go is the slab's business */
+  --accent: var(--ink);    /* large shapes and the focus ring: black in light, as yellow fails 3:1 on white */
+  --accent-ink: var(--yellow);  /* text on an accent fill: the primary button is black with yellow (13.2:1) */
+  --accent-text: var(--ink);    /* small accent text on paper, and the primary button's fill */
+  --accent-bright: var(--yellow);  /* small accent text on bar (13.2:1) */
+  --bar: #0b0b0b;          /* dark surfaces: drawer, toast, bottom bar */
+  --bar-ink: #ffffff;      /* text on bar (19.7:1) */
+  --slab: #0b0b0b;         /* the slab: the hero block, page titles, the open menu */
+  --slab-ink: #ffffff;     /* text on the slab */
+  --slab-mark: var(--yellow);   /* the block behind a word on the slab ("Mono") */
+  --slab-mark-ink: #0b0b0b;     /* text on that block */
+  --row-hover-bg: var(--ink);
+  --row-active-bg: var(--ink);
+  --row-fg: var(--paper);
+  --row-edge: var(--yellow);    /* the active row's 6px edge, on its black fill */
+  --row-meta: var(--muted);
+  /* Code colors: Swiss Minimal's, which pass on white too (5.5:1 and up). */
+
+  --size-100: 0.875rem;    /* 14px, the floor: labels, meta, dates */
+  --size-200: 0.9375rem;   /* chrome: top bar, panel, toast; captions */
+  --size-300: 0.9375rem;   /* body on phones: Martian Mono is wide, so 15px reads like 18px elsewhere */
+  --size-400: 1rem;        /* body from 768px */
+  --size-500: 1.125rem;    /* lead on phones, h4 */
+  --size-600: 1.25rem;     /* lead from 768px, list titles from 768px */
+  --size-700: 1.5rem;
+  --size-800: 1.75rem;
+  --size-900: 2rem;        /* h2 on phones, menu items */
+  --size-1000: 2.75rem;    /* h2 from 768px */
+  --size-display: clamp(3rem, 10vw, 8rem);
+  --size-display-split: clamp(2.75rem, 7vw, 6rem);
+  --size-page-title: clamp(2.5rem, 7.5vw, 6rem);
+  --size-post-feature: clamp(2rem, 4.5vw, 4rem);
+  --size-post-title: clamp(2.25rem, 5.5vw, 4.25rem);
+  --row-num: 3.5rem;       /* a list row's number column: mono figures run wide */
+  --note-date-box: 6rem;   /* a note row's boxed date */
+  --weight-body: 400;      /* three weights: 400 reading, 600 labels and names, 800 headings */
+  --weight-medium: 600;
+  --weight-strong: 600;
+  --weight-display: 800;
+  --leading-body: 1.7;
+  --leading-lead: 1.45;
+  --leading-small: 1.5;
+  --leading-tight: 1.3;
+  --label-case: none;      /* no capitals anywhere: see DESIGN.md */
+  --label-tracking: 0;
+  --label-tracking-wide: 0;
+  --badge-tracking: 0;
+  --wide: 112.5%;          /* Martian Mono's widest setting: every big heading */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]), :root[data-accent]:not([data-theme="light"]) {
+    --paper: #121212;
+    --ink: #f1f1f1;
+    --muted: #a0a0a0;
+    --rule: #3a3a3a;
+    --accent: var(--yellow);
+    --accent-ink: #0b0b0b;
+    --accent-text: var(--yellow);
+    --accent-bright: var(--yellow);
+    --bar: #1c1c1b;
+    --bar-ink: #f1f1f1;
+    --slab: var(--yellow);
+    --slab-ink: #0b0b0b;
+    --slab-mark: #0b0b0b;
+    --slab-mark-ink: var(--yellow);
+    --row-hover-bg: #1c1c1b;
+    --row-active-bg: var(--bar);
+    --row-fg: var(--ink);
+    --row-edge: var(--yellow);
+    --row-meta: var(--muted);
+  }
+}
+:root[data-theme="dark"], :root[data-accent][data-theme="dark"] {
+  --paper: #121212;
+  --ink: #f1f1f1;
+  --muted: #a0a0a0;
+  --rule: #3a3a3a;
+  --accent: var(--yellow);
+  --accent-ink: #0b0b0b;
+  --accent-text: var(--yellow);
+  --accent-bright: var(--yellow);
+  --bar: #1c1c1b;
+  --bar-ink: #f1f1f1;
+  --slab: var(--yellow);
+  --slab-ink: #0b0b0b;
+  --slab-mark: #0b0b0b;
+  --slab-mark-ink: var(--yellow);
+  --row-hover-bg: #1c1c1b;
+  --row-active-bg: var(--bar);
+  --row-fg: var(--ink);
+  --row-edge: var(--yellow);
+  --row-meta: var(--muted);
+}
+
+/* ---------- The open menu is the slab ---------- */
+/* The panel, and the top bar while it is open, take the slab's colors: black in light, yellow in
+   dark. Setting the bar tokens on them, rather than restyling each part, carries the colors to
+   everything inside (labels, rules, the current-page underline, buttons). */
+.panel, html[data-menu="open"] .topbar {
+  --bar: var(--slab);
+  --bar-ink: var(--slab-ink);
+  --accent-bright: var(--slab-mark);
+  --muted: var(--slab-ink);
+}
+
+/* ---------- Type ---------- */
+/* One family for everything, code included (fonts.css sets both). Ligatures stay off: in a
+   monospace every character keeps its cell. */
+body { font-feature-settings: "kern"; font-variant-ligatures: none; }
+.display, .h2, .page-title-text, .post-feature-title, .post-header-title, .menu-link, .panel .acc > summary {
+  font-stretch: var(--wide);
+  letter-spacing: -0.04em;
+}
+.display { line-height: 0.96; }
+.h2, .page-title-text { line-height: 1; }
+.post-header-title, .post-feature-title { line-height: 1.04; letter-spacing: -0.03em; }
+.lead { font-weight: 300; }
+/* Code is in the text's own family and size, so it stands apart by weight alone, never by a tint. */
+code, kbd, samp { font-size: inherit; font-weight: var(--weight-strong); }
+pre { font-size: max(var(--size-100), 0.9em); }
+pre code { font-weight: inherit; }
+.num, .chip-count, .panel-tab-num, .num-circle { font-variant-numeric: tabular-nums; }
+
+/* ---------- The slab ---------- */
+/* A block in the slab's colors: the hero, a page title, the open menu. One word in it may sit on
+   a .slab-mark ("Kernel / Mono"), the slab's own colors reversed. */
+.slab { background: var(--slab); color: var(--slab-ink); --heading-color: var(--slab-ink); }
+.slab :focus-visible { outline-color: var(--slab-ink); }
+.slab-mark {
+  display: inline-block; margin-top: 0.02em; padding: 0.02em 0.12em 0.06em;
+  background: var(--slab-mark); color: var(--slab-mark-ink);
+  line-height: 1.05;
+}
+.page-title--bar { border-bottom: 0; background: var(--slab); color: var(--slab-ink); }
+
+/* ---------- Top bar ---------- */
+/* Square, icon-only buttons at the full 44px touch size. The theme toggle keeps its words for
+   screen readers (its aria-label) and shows a sun or a moon: the theme it switches to. */
+.topbar-btn.burger, .topbar-btn[data-theme-toggle] { width: 2.75rem; height: 2.75rem; }
+.topbar-btn--text { height: 2.75rem; }
+.topbar-btn[data-theme-toggle] { justify-content: center; padding: 0; }
+.topbar-btn[data-theme-toggle] .label-stack { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.topbar-btn[data-theme-toggle]::before {
+  content: ""; width: 1.125rem; height: 1.125rem; background: currentColor;
+  -webkit-mask: var(--icon-moon) center / contain no-repeat; mask: var(--icon-moon) center / contain no-repeat;
+}
+:root {
+  --icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z'/%3E%3C/svg%3E");
+  --icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .topbar-btn[data-theme-toggle]::before { -webkit-mask-image: var(--icon-sun); mask-image: var(--icon-sun); }
+}
+:root[data-theme="dark"] .topbar-btn[data-theme-toggle]::before { -webkit-mask-image: var(--icon-sun); mask-image: var(--icon-sun); }
+.burger i { width: 1rem; }
+.topbar-home { display: inline-flex; align-items: center; gap: 0.625rem; font-weight: var(--weight-medium); }
+/* On a phone the name shares the row with three square buttons: Martian Mono's narrow width
+   keeps it to one or two lines. */
+@media (max-width: 639px) { .topbar-home { font-stretch: 75%; } }
+
+/* ---------- Icons ---------- */
+/* Mark.astro: one line icon, 24px grid, 1.75 stroke, in the text's color. */
+.mark { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.mark--sm { width: 1.125rem; height: 1.125rem; }
+/* The site mark in the top bar: a prompt on a small slab. */
+.site-mark { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; background: var(--slab); color: var(--slab-mark); }
+html[data-menu="open"] .site-mark { background: var(--slab-mark); color: var(--slab); }
+.site-mark .mark { width: 1rem; height: 1rem; stroke-width: 2.5; }
+
+/* ---------- Slab hero and tiles ---------- */
+/* SlabHero.astro: the slab across the page, past the gutters on a phone. */
+.slab-hero {
+  display: grid; gap: 1.25rem;
+  margin: 0 calc(var(--gutter) * -1); padding: 2.5rem var(--gutter) 2.25rem;
+}
+@media (min-width: 640px) { .slab-hero { margin: 1.5rem 0 0; padding: 3.5rem 2.5rem 3rem; } }
+.slab-hero-label { margin: 0; font-size: var(--size-100); font-weight: var(--weight-strong); color: var(--slab-mark); }
+.slab-hero-lead { max-width: 34rem; margin: 0; font-size: var(--size-400); }
+/* Tiles.astro: icon links in a grid, ruled like a table. */
+.tiles {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); border-bottom: 2px solid var(--ink);
+}
+@media (min-width: 768px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile {
+  display: flex; flex-direction: column; gap: 0.75rem; min-height: 6.5rem; padding: 1.125rem 1.25rem;
+  border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  color: inherit; text-decoration: none; transition: background-color 150ms, color 150ms;
+}
+.tile .mark { width: 1.75rem; height: 1.75rem; color: var(--accent-text); transition: color 150ms; }
+.tile-text { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 0.5rem; }
+.tile-label { font-weight: var(--weight-strong); }
+.tile-count { font-size: var(--size-100); color: var(--muted); }
+.tile:hover { background: var(--slab); color: var(--slab-ink); }
+.tile:hover :is(.mark, .tile-count) { color: inherit; }

@@ -1,0 +1,22 @@
+---
+// The home page's hero: one slab across the page, with the title in two lines, the second on a
+// block in the slab's colors reversed ("Kernel" / "Mono"). Black with yellow in light, yellow
+// with black in dark. Use it once, on the home page; other pages take a PageTitle.
+interface Props {
+  /** The first line of the title, on the slab. */
+  title: string;
+  /** The second line, on the block. One short word reads best. */
+  mark?: string;
+  /** A small line above the title: the site's or the kit's name. */
+  label?: string;
+  lead?: string;
+}
+const { title, mark, label, lead } = Astro.props;
+---
+
+<header class="slab slab-hero">
+  {label && <p class="slab-hero-label">{label}</p>}
+  <h1 class="display">{title}{mark && <><br /><span class="slab-mark">{mark}</span></>}</h1>
+  {lead && <p class="lead slab-hero-lead">{lead}</p>}
+  <slot />
+</header>
