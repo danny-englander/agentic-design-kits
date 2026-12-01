@@ -9,6 +9,11 @@ export const kits = [
     href: 'https://www.swissminimal.ch',
     agents: 'https://www.swissminimal.ch/agentic-driven-development/',
     pkg: 'swiss-minimal',
+    // The demo's newSitePrompt (demo/src/data/prompts.ts): keep the two in step.
+    prompt: `Start a new Astro site with the Swiss Minimal design kit.
+Follow "Starting a new site with the kit" in ${repo}/blob/main/USING.md
+Pages: Home, Work, About and Contact. Accent: azure.
+Add an AGENTS.md for the site that points at the kit's docs.`,
     description:
       "Swiss / Bauhaus. Type-led, flat color, thick rules, one typeface: Overused Grotesk. One accent for each site, vermilion or azure. Light and dark modes are built in, following the visitor's system setting or a toggle.",
     // paper, ink, vermilion, azure
@@ -19,11 +24,26 @@ export const kits = [
     href: 'https://www.verdigris.ch',
     agents: 'https://www.verdigris.ch/agentic-driven-development/',
     pkg: 'verdigris',
+    // The demo's newSitePrompt (verdigris/demo/src/data/prompts.ts): keep the two in step.
+    prompt: `Start a new Astro site with the Verdigris design kit.
+Follow "Starting a new site with the kit" in ${repo}/blob/main/verdigris/USING.md
+Pages: Home, Work, About and Contact.
+Add an AGENTS.md for the site that points at the kit's docs.`,
     description:
       "Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. Light and dark modes are built in, following the visitor's system setting or a toggle.",
     // paper, ink, verdigris, copper
     swatches: ['#f2ede1', '#10201f', '#328f6c', '#b0612f'],
   },
+];
+
+/** What an owner asks their agent for, and what it builds, in either kit. A few of the rows on
+    each demo's Agentic Driven Development page (src/data/prompts.ts in each demo). */
+export const requests = [
+  { ask: 'Add a page of my past projects that people can filter by type', gets: 'Numbered list rows, with filter chips folded in an accordion' },
+  { ask: 'Add a contact form', gets: 'Underlined fields, a select, a switch and one filled Send button' },
+  { ask: 'Put my artwork on the home page', gets: 'A hero, with the image beside the title or under it, by its shape' },
+  { ask: 'Add a blog, with one post featured at the top', gets: 'A featured post beside its image, the rest by date, and numbered pages' },
+  { ask: 'Show the install steps for my tool', gets: 'A code block, with commands in bold' },
 ];
 
 /** What each kit is made of: the files an agent reads. */

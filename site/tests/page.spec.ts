@@ -138,3 +138,14 @@ test('the infinity sign keeps flowing, and never moves with Reduce Motion on', a
   await page.waitForTimeout(1000);
   expect(await d()).toBe(still);
 });
+
+test('each kit has a prompt to copy, and Copy prompt puts it on the clipboard', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  for (const name of ['Swiss Minimal', 'Verdigris']) {
+    await page.getByRole('button', { name: `Copy prompt for ${name}` }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Prompt copied.' })).toBeVisible();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toContain(`Start a new Astro site with the ${name} design kit.`);
+  }
+});
