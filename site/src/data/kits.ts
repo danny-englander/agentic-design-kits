@@ -51,7 +51,7 @@ export const parts: Card[] = [
   {
     title: 'The rules',
     href: `${repo}/blob/main/DESIGN.md`,
-    summary: 'DESIGN.md: color, type, layout, images, motion and accessibility, with a list of what not to do.',
+    summary: 'DESIGN.md: rules for color, type, layout, images, motion and accessibility. It also lists what not to do.',
     action: 'Read it',
     external: true,
   },
@@ -100,7 +100,7 @@ export const highlights = [
     path: '/beautiful-code/',
     see: 'See it',
     summary:
-      'Code blocks highlighted in the kit’s own colors, every one 4.5:1 or better in light and dark, with samples in several languages.',
+      'Code blocks in the kit’s own colors, with samples in several languages. Each color has a contrast of 4.5:1 or more, in light and dark.',
   },
   {
     title: 'Bespoke typography',
@@ -114,7 +114,7 @@ export const highlights = [
     path: '/gallery/',
     see: 'See them',
     summary:
-      'Artwork shown whole, in masonry columns or justified rows, each image with alt text and a caption.',
+      'Artwork shown whole, in columns or in rows of one height. Each image has alt text and a caption.',
   },
   {
     title: 'Accessible forms, beautifully styled',
@@ -127,13 +127,13 @@ export const highlights = [
     path: '/blog/',
     see: 'See it',
     summary:
-      'Everything you need to publish; from a featured hero and paginated index to galleries, video embeds, variable-width layouts, and next and previous posts.',
+      'Everything you need to publish. A featured post sits on top of a list that runs over several pages. A post can hold galleries, videos and wide blocks, and links to the next and previous ones.',
   },
   {
     title: `${Math.floor(componentCount.swissMinimal / 10) * 10}+ components`,
     path: '/components/',
     see: 'See them',
-    summary: 'Buttons, cards, beautifully styled lists, dialogs, smooth slide-down panels.',
+    summary: 'Buttons, cards, lists, dialogs, and panels that slide down from the top.',
   },
 ];
 
