@@ -156,6 +156,40 @@ What the automated tests can't see. Run through it in a real browser at about 37
 - [ ] A long title in a bottom bar scrolls three rounds, then rests with an ellipsis.
 - [ ] With Reduce Motion on (macOS: System Settings > Accessibility > Display), nothing slides or loops.
 - [ ] `npm run build` passes with no errors or warnings.
+- [ ] In this repository: `npm run readability` shows no page that got much harder to read (see below).
+
+### Readability
+
+The copy on both demos, the landing site and the docs aims at about a sixth-grade reader. `npm run readability`, at the root of this repository, scores it with the Flesch-Kincaid grade level: a number that rises with long sentences and long words. It only reports. Nothing fails, whatever the score, and CI doesn't run it.
+
+```bash
+npm run readability                  # all three sites and the docs
+npm run readability -- --build       # build the three sites first
+npm run readability -- site docs     # only some: demo, verdigris, site, docs
+npm run readability -- --top 10      # ten hardest sentences per page (default 5)
+npm run readability -- --target 8    # count sentences above grade 8 (default 6)
+npm run readability -- --json        # the numbers, for other tools
+```
+
+It reads each site's `dist/`, so build first, or pass `--build`. The script is `scripts/readability.ts`.
+
+**What it reads.** Only `<main>`: the top bar, menu, panel and footer are left out. Inside it: paragraphs, headings, list items, definition lists, captions and quotes. It leaves out `<pre>`, navigation, tables, buttons and form fields, and anything hidden (`hidden`, `aria-hidden="true"`, `.sr-only`). The docs are turned from Markdown into HTML first and read the same way, so code blocks and tables are left out there too.
+
+**Sentences.** A sentence ends at `.`, `!` or `?` and a space; "e.g." and "i.e." don't end one. A heading or list item with no full stop counts as one sentence. Anything shorter than five words is left out of the score (change it with `--min-words`). The formula is meant for sentences: it gives a one-word heading such as "Components" grade 20, and a page of short labels would score lower than it reads. The table counts these short pieces in its last column.
+
+**Code names.** File names, tokens and product names are long, or read letter by letter, and they would push the grade up without making the sentence harder. Each one counts as one short word, so the sentence keeps its length but loses their syllables:
+
+- inline `<code>`, `<kbd>`, `<samp>` and `<var>`, and Markdown's backticks;
+- URLs and domains, package names (`@scope/name`), paths (`kit/astro/Hero.astro`) and file names (`AGENTS.md`, `.nvmrc`);
+- tokens and identifiers: `--color-accent`, `data-accent="azure"`, camelCase, PascalCase (`BaseLayout`) and snake_case;
+- acronyms in capitals (CSS, WCAG), and product names in the `NAMES` list in the script (Astro, Tailwind, GitHub, npm, Verdigris and others; add one there when it shows up in the hardest sentences);
+- numbers and sizes (375px, 4.5:1) count as one short word as well.
+
+The list of hardest sentences shows each sentence as written, code included.
+
+**Reading the report.** Each site gets a table: the page's grade, its words and sentences, how many sentences are above the target, and how many short pieces were left out. A page's grade comes from all its sentences together, so one long sentence counts for little on a long page. The hardest sentences are where to start rewriting. The grade is a rough guide, not a judgment. A list of names in one long sentence scores high, and splitting it into a bulleted list reads better and scores lower. A short sentence with one long word ("No capitals anywhere, for accessibility.") also scores high and is fine as it is.
+
+**Why this formula and these packages.** Flesch-Kincaid gives a school grade, which is how the target is set. The script uses [`flesch-kincaid`](https://github.com/words/flesch-kincaid) and [`syllable`](https://github.com/words/syllable), both small, typed and from the same maintainer as remark. The script splits the sentences itself, so it can score each one and list the hardest. Packages that take a whole text and return a score, such as `text-readability`, count sentences with their own rules and can't say which sentence is hard. Vale's readability rules give the same grade but score a whole file, and Vale is a separate program to install.
 
 ## Releases: date tags and notes from the features list
 
