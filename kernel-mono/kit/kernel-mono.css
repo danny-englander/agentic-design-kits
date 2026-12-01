@@ -15,8 +15,8 @@
   --rule: #dddddd;         /* thin row dividers, decorative */
   --yellow: #f7d117;       /* the kit's one color; where it may go is the slab's business */
   --accent: var(--ink);    /* large shapes and the focus ring: black in light, as yellow fails 3:1 on white */
-  --accent-ink: var(--yellow);  /* text on an accent fill: the primary button is black with yellow (13.2:1) */
-  --accent-text: var(--ink);    /* small accent text on paper, and the primary button's fill */
+  --accent-ink: var(--yellow);  /* text on an accent fill (13.2:1) */
+  --accent-text: var(--ink);    /* small accent text on paper */
   --accent-bright: var(--yellow);  /* small accent text on bar (13.2:1) */
   --bar: #0b0b0b;          /* dark surfaces: drawer, toast, bottom bar */
   --bar-ink: #ffffff;      /* text on bar (19.7:1) */
@@ -60,9 +60,9 @@
   --label-tracking: 0;
   --label-tracking-wide: 0;
   --badge-tracking: 0;
-  --heading-color: var(--accent-text);     /* h3 and h4 in the accent, as Verdigris sets them in copper: yellow in dark, ink in light */
+  --heading-color: var(--yellow); /* h3 and h4: yellow type, on a black block in light (13.2:1) */
   --heading-color-bar: var(--accent-bright); /* on a bar or the slab */
-  --heading-bg: var(--yellow);  /* light: h3 and h4 sit on a yellow highlight, ink on yellow (13.2:1), as yellow can't be text on white */
+  --heading-bg: #0b0b0b;
   --heading-pad: 0.05em 0.3em;
   --wide: 112.5%;          /* Martian Mono's widest setting: every big heading */
 }
@@ -89,6 +89,7 @@
     --row-meta: var(--muted);
     --heading-bg: transparent;
     --heading-pad: 0;
+    --heading-color: var(--yellow);
   }
 }
 :root[data-theme="dark"], :root[data-accent][data-theme="dark"] {
@@ -113,6 +114,7 @@
   --row-meta: var(--muted);
   --heading-bg: transparent;
   --heading-pad: 0;
+  --heading-color: var(--yellow);
 }
 
 /* ---------- The open menu is the slab ---------- */
@@ -126,6 +128,10 @@
   --heading-color-bar: var(--slab-mark);
   --muted: var(--slab-ink);
 }
+/* The primary button: yellow with black text in both themes. On the slab
+   (the open menu) it takes the slab mark's colors, so it never matches the ground. */
+.btn { --btn-bg: var(--yellow); --btn-fg: #0b0b0b; }
+.panel .btn { --btn-bg: var(--slab-mark); --btn-fg: var(--slab-mark-ink); }
 
 /* ---------- Type ---------- */
 /* One family for everything, code included (fonts.css sets both). Ligatures stay off: in a
