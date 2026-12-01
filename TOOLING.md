@@ -160,7 +160,7 @@ What the automated tests can't see. Run through it in a real browser at about 37
 
 ### Readability
 
-The copy on both demos, the landing site and the docs aims at about a sixth-grade reader. `npm run readability`, at the root of this repository, scores it with the Flesch-Kincaid grade level: a number that rises with long sentences and long words. It only reports. Nothing fails, whatever the score, and CI doesn't run it.
+The copy on the demos, the landing site and the docs aims at about a sixth-grade reader. `npm run readability`, at the root of this repository, scores it with the Flesch-Kincaid grade level: a number that rises with long sentences and long words. It only reports. Nothing fails, whatever the score, and CI doesn't run it.
 
 ```bash
 npm run readability                  # all three sites and the docs
@@ -226,8 +226,9 @@ npm run release -- --dry-run
 This part is this repository's own; a site has no package to publish.
 
 - **The version is the tag's date.** `v2026.11.13` is published as `2026.1113.0`, and `v2026.11.13.2`, a second release that day, as `2026.1113.1` (`versionFor` in `scripts/pack.ts`). Month and day share the middle number because npm takes three numbers, and reads anything after a hyphen (`2026.11.13-2`) as coming before the plain version.
-- **The versions in the repository's `package.json` files are never published.** `scripts/pack.ts` copies each kit's files to a temporary folder, writes the release's version there, makes Verdigris depend on the same version of Swiss Minimal, and packs it.
-- **GitHub publishes, with no npm token.** The pushed tag starts `.github/workflows/publish.yml`, which packs both kits from the tag and runs `npm publish` on each, Swiss Minimal first. Each package on npmjs.com names that workflow as its trusted publisher (the package, then Settings, then Trusted publishing: the GitHub user, the repository, and `publish.yml`), with `npm publish` among the allowed actions.
+- **The versions in the repository's `package.json` files are never published.** `scripts/pack.ts` copies each kit's files to a temporary folder, writes the release's version there, makes Verdigris and Kernel Mono depend on the same version of Swiss Minimal, and packs it.
+- **GitHub publishes, with no npm token.** The pushed tag starts `.github/workflows/publish.yml`, which packs every kit from the tag and runs `npm publish` on each, Swiss Minimal first. Each package on npmjs.com names that workflow as its trusted publisher (the package, then Settings, then Trusted publishing: the GitHub user, the repository, and `publish.yml`), with `npm publish` among the allowed actions.
+- **A new kit is published once by hand first.** npm sets a trusted publisher only on a package that exists, and a team can only be given one that exists. So before a new kit's first release, pack it at the last release's tag (`npm run pack -- --tag <that tag>`, so it depends on a Swiss Minimal already on npm), run `npm publish ./packed/<kit>.tgz --access public` signed in as the owner, then add the trusted publisher and the team. npm marks the trusted publisher as pending until the workflow first publishes with it, and gives that a deadline of about two days: release before then, or add it again.
 - **To publish a tag again** after a failed run, start the Publish workflow by hand (Actions, Publish, Run workflow) and give it the tag. A version already on npm is skipped.
 
 ### Set up
