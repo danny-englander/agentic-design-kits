@@ -7,6 +7,15 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-01',
+    title: 'The home page shows how to prompt your agent',
+    body: 'The home page now follows the same three steps as Agentic Driven Development: install the skill, describe your site, check the result. “Use it with your agent” starts with the command that installs the skill, then the prompt to copy, then “Keep prompting in plain words”: four example prompts, beside the components the agent builds for each.',
+    details: [
+      'On Agentic Driven Development, the second step is now “Describe your site”, and the table of example prompts is headed “Prompt your agent in plain words”, with “You prompt” over its first column.',
+      'The home page links straight to “Restyling a site you already have?” on Agentic Driven Development, at /agentic-driven-development/#restyle.',
+    ],
+  },
+  {
     date: '2026-11-29',
     title: 'Agentic Driven Development: build a site with an agent, in four steps',
     body: 'The page on building or restyling a site with an AI coding agent is now called Agentic Driven Development, at /agentic-driven-development/, and sits second in the menu. It is much shorter: example prompts in a table with headings, four numbered steps from installing the skill to checking the result, and the longer parts folded into accordions. Old links to /agents/ still work.',
