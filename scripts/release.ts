@@ -226,6 +226,6 @@ if (published.status !== 0) {
   );
 }
 console.log(
-  `\n✓ Released ${tag}. The Publish workflow is putting ${version} of both kits on npm:\n` +
+  `\n✓ Released ${tag}. The Publish workflow is putting ${version} of every kit on npm:\n` +
     '  https://github.com/danny-englander/agentic-design-kits/actions/workflows/publish.yml\n',
 );

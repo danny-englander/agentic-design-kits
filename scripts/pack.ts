@@ -10,7 +10,7 @@
 // license. Each kit's README here is its kit/README.md, written for someone installing the
 // package: it is the page npmjs.com shows. The READMEs at the repository's root and in
 // verdigris/ and kernel-mono/ are about the repository, and their links only work there. The version is the release's date, and Verdigris's and Kernel Mono's copies depend on the Swiss Minimal
-// of the same release, so one install brings both. To try the files in a site before they are
+// of the same release, so one install brings Swiss Minimal with it. To try the files in a site before they are
 // published, install them together: npm install ./swiss-minimal.tgz ./verdigris.tgz (or ./kernel-mono.tgz)
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
