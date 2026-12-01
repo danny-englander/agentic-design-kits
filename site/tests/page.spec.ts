@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 // What the landing page promises: both kits, both install commands for each, and the
 // theme toggle switching the page.

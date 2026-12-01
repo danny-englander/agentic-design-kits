@@ -1,4 +1,5 @@
-import { test, expect, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 // The burger's panel (Menu and Contact tabs) and the Contact tab's form, sent to Netlify Forms.
 // Netlify only exists on the live site, so these tests answer the POST themselves: once as
