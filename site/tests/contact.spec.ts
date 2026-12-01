@@ -34,7 +34,7 @@ test('the burger opens the panel on its menu, whose section links close it', asy
   await page.getByRole('button', { name: 'Menu' }).click();
   await expect(page.locator('#panel')).toHaveAttribute('aria-hidden', 'false');
   await expect(page.locator('#tab-menu')).toHaveAttribute('aria-selected', 'true');
-  await page.locator('#panel').getByRole('link', { name: 'Install' }).click();
+  await page.locator('#panel').getByRole('link', { name: 'Get started' }).click();
   await expect(page.locator('#panel')).toHaveAttribute('aria-hidden', 'true');
 });
 

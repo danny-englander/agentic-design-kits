@@ -2,20 +2,8 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Hero from '@agentic-design-kits/verdigris/astro/Hero.astro';
 import NumCircle from '@agentic-design-kits/verdigris/astro/NumCircle.astro';
-import { repo, doc, newSitePrompt } from '../data/prompts';
-
-// What a site's owner might ask their agent for, and the kit components the agent reaches for.
-// Written in the owner's voice: "my" site, and "people" for the site's visitors.
-const requests = [
-  { ask: 'Add a page of my past projects that people can filter by type', gets: 'Numbered list rows, with filter chips folded in an accordion' },
-  { ask: 'Let people star the projects they like, and filter to just those', gets: 'A favorite star on each row, and a Favorites filter' },
-  { ask: 'Add a contact form', gets: 'Underlined fields, a select, a switch and one filled Send button' },
-  { ask: 'Put my artwork on the home page', gets: 'A hero, with the image beside the title or under it, by its shape' },
-  { ask: 'Add a blog, with one post featured at the top', gets: 'A featured post beside its image, the rest by date, and numbered pages' },
-  { ask: 'Keep a list of what changed and when', gets: 'A dated list, newest first' },
-  { ask: 'Show the install steps for my tool', gets: 'A code block, with commands in bold' },
-  { ask: 'Color the code samples in my posts', gets: 'Code in three colors, set up once for every Markdown post' },
-];
+import Asks from '../components/Asks.astro';
+import { repo, doc, newSitePrompt, requests, skillCommand } from '../data/prompts';
 
 // A starting AGENTS.md for a site built on the kit. Kept short: it points at the kit's own docs.
 const siteAgents = `# Notes for AI agents
@@ -61,23 +49,10 @@ Start with the survey, and show me the map of our pages to kit components before
     <p class="mb-14">Verdigris is not a library of components to copy and paste. It is a set of rules, and an agent that follows them.</p>
 
     <section class="rule-thick mb-16 pt-8" aria-labelledby="agents-ask">
-      <h2 class="h2 mb-6" id="agents-ask">Ask in plain words</h2>
-      <p class="mb-5">Describe your site the way you would to a designer. The agent knows which component fits each request:</p>
-      <div class="hidden border-t border-rule pt-4 pb-2 sm:grid sm:grid-cols-[1fr_1fr] sm:gap-6" aria-hidden="true">
-        <p class="label muted">You ask</p>
-        <p class="label muted">Agent builds</p>
-      </div>
-      <dl class="mb-5 border-t border-rule sm:border-t-0">
-        {
-          requests.map((r) => (
-            <div class="grid gap-1 border-b border-rule py-4 last:border-b-0 sm:grid-cols-[1fr_1fr] sm:gap-6">
-              <dt class="font-bold">“{r.ask}”</dt>
-              <dd class="muted">{r.gets}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      <p>To see each one before you ask, open <a class="link" href="/components/">Components</a>.</p>
+      <h2 class="h2 mb-6" id="agents-ask">Prompt your agent in plain words</h2>
+      <p class="mb-5">Say what you want the way you would to a designer. The agent knows which component fits each request:</p>
+      <Asks class="mb-5" requests={requests} />
+      <p>To see each one before you prompt for it, open <a class="link" href="/components/">Components</a>.</p>
     </section>
 
     <section class="rule-thick mb-16 pt-8" aria-labelledby="agents-steps">
@@ -87,15 +62,15 @@ Start with the survey, and show me the map of our pages to kit components before
           <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={1} class="text-xl" />Install the skill</h3>
           <div class="min-w-0 sm:pl-[var(--step-inset)] [&>p]:mb-5">
             <p>Once, in any agent that takes skills. After that it reaches for the kit whenever a task calls for it.</p>
-            <pre class="pre--bar pre--wrap"><code><span class="pre-cmd">$ npx skills add danny-englander/agentic-design-kits --skill verdigris</span></code></pre>
+            <pre class="pre--bar pre--wrap"><code><span class="pre-cmd">$ {skillCommand}</span></code></pre>
           </div>
         </li>
         <li class="min-w-0">
-          <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={2} class="text-xl" />Ask for the site</h3>
+          <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={2} class="text-xl" />Describe your site</h3>
           <div class="min-w-0 sm:pl-[var(--step-inset)] [&>p]:mb-5">
             <p>Name the pages and the accent. The agent sets up Astro with Tailwind, installs the kit from npm and builds each page from the components.</p>
             <pre class="pre--wrap mb-6"><code>{newSitePrompt}</code></pre>
-            <details class="page-acc">
+            <details class="page-acc scroll-mt-28" id="restyle">
               <summary>
                 <span>
                   <span class="page-acc-title">Restyling a site you already have?</span>
