@@ -1,0 +1,34 @@
+---
+// A grid of links, each a large line icon over its name and a count: the home page's way into
+// the site. Two columns on phones, three from 768px. The icon is decorative; the name says it.
+import Mark, { marks } from './Mark.astro';
+
+interface Tile {
+  label: string;
+  href: string;
+  icon: keyof typeof marks;
+  /** A short value beside the name: a count, a key, "git". */
+  count?: string;
+}
+interface Props {
+  tiles: Tile[];
+  /** The nav's name for screen readers. */
+  label?: string;
+  class?: string;
+}
+const { tiles, label = 'Sections', class: className } = Astro.props;
+---
+
+<nav class:list={['tiles', className]} aria-label={label}>
+  {
+    tiles.map((t) => (
+      <a class="tile" href={t.href}>
+        <Mark name={t.icon} />
+        <span class="tile-text">
+          <span class="tile-label">{t.label}</span>
+          {t.count && <span class="tile-count">{t.count}</span>}
+        </span>
+      </a>
+    ))
+  }
+</nav>

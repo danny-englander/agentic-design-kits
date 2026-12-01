@@ -1,0 +1,229 @@
+---
+// The type styles and every color token, drawn with the kit's own classes and token utilities,
+// so the page shows what a site can use. The values and contrast ratios come from tokens.json.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageTitle from '@agentic-design-kits/kernel-mono/astro/PageTitle.astro';
+import tokens from '../../../tokens.json';
+
+type Theme = 'light' | 'dark';
+const values = new Map(tokens.color.tokens.map((t) => [t.name, t.value as Record<Theme, string>]));
+/** A token's color in one theme, following references such as "{yellow}". */
+const hex = (name: string, theme: Theme): string => {
+  const v = values.get(name)?.[theme] ?? '';
+  return v.startsWith('{') ? hex(v.slice(1, -1), theme) : v;
+};
+const luminance = (h: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(h.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a: string, b: string, theme: Theme) => {
+  const [hi, lo] = [luminance(hex(a, theme)), luminance(hex(b, theme))].sort((x, y) => y - x);
+  return `${((hi + 0.05) / (lo + 0.05)).toFixed(1)}:1`;
+};
+
+interface Swatch {
+  name: string;
+  /** The utilities a site writes. Literal, so Tailwind generates them. */
+  utilities: string;
+  chip: string;
+  use: string;
+  /** The token this color is read against, for the contrast ratio. */
+  against?: string;
+}
+const groups: { title: string; swatches: Swatch[] }[] = [
+  {
+    title: 'The page',
+    swatches: [
+      { name: 'paper', utilities: 'bg-paper', chip: 'bg-paper', use: 'The page background.' },
+      { name: 'ink', utilities: 'text-ink, bg-ink', chip: 'bg-ink', use: 'Body text, headings and the 2px rules.', against: 'paper' },
+      { name: 'muted', utilities: 'text-muted', chip: 'bg-muted', use: 'Secondary text: meta, captions, dates.', against: 'paper' },
+      { name: 'rule', utilities: 'border-rule', chip: 'bg-rule', use: 'Thin dividers. Decorative, never the only edge of a control.', against: 'paper' },
+    ],
+  },
+  {
+    title: 'Yellow and the accent',
+    swatches: [
+      { name: 'yellow', utilities: 'text-yellow, bg-yellow', chip: 'bg-yellow', use: 'The one color. Text in dark; in light, only on black.', against: 'paper' },
+      { name: 'accent-text', utilities: 'text-accent-text, bg-accent-text', chip: 'bg-accent-text', use: 'Small accent text and links.', against: 'paper' },
+      { name: 'accent-ink', utilities: 'text-accent-ink', chip: 'bg-accent-ink', use: 'Text on an accent fill.', against: 'accent-text' },
+      { name: 'accent-bright', utilities: 'text-accent-bright', chip: 'bg-accent-bright', use: 'Accent text and marks on a bar.', against: 'bar' },
+    ],
+  },
+  {
+    title: 'The slab',
+    swatches: [
+      { name: 'slab', utilities: 'bg-slab', chip: 'bg-slab', use: 'The hero, a bar page title and the open menu.' },
+      { name: 'slab-ink', utilities: 'text-slab-ink', chip: 'bg-slab-ink', use: 'Text on the slab.', against: 'slab' },
+      { name: 'slab-mark', utilities: 'bg-slab-mark', chip: 'bg-slab-mark', use: 'The block behind one word on the slab.', against: 'slab' },
+      { name: 'slab-mark-ink', utilities: 'text-slab-mark-ink', chip: 'bg-slab-mark-ink', use: 'Text on that block.', against: 'slab-mark' },
+    ],
+  },
+  {
+    title: 'Bars',
+    swatches: [
+      { name: 'bar', utilities: 'bg-bar', chip: 'bg-bar', use: 'Surfaces that stay dark in both themes: the drawer and the toast.' },
+      { name: 'bar-ink', utilities: 'text-bar-ink', chip: 'bg-bar-ink', use: 'Text on a bar.', against: 'bar' },
+    ],
+  },
+];
+---
+
+<SiteLayout title="Type and color" description="Every type style and color token in Kernel Mono, an agentic design kit, in light and dark, with contrast ratios.">
+  <PageTitle title="Type and color" />
+  <div class="pb-16">
+    <p class="lead mb-6 max-w-3xl">
+      One family carries the whole kit: Martian Mono, by Roman Shamin at Evil Martians, a monospace with a width
+      axis. Headings, text, labels and code all sit in the same grid of equal cells.
+    </p>
+    <p class="mb-16 max-w-3xl">
+      Three things tell the levels apart: weight (400, 600 and 800), width (every big heading at 112.5%, its widest)
+      and size, from a 14px floor. Every style and color here is drawn with the kit's own classes and token
+      utilities, so switching the theme in the top bar changes the whole page. Martian Mono is released under the SIL
+      Open Font License 1.1.
+    </p>
+
+    <section class="rule-thick mb-20 pt-6" aria-labelledby="type">
+      <p class="label section-label">Type</p>
+      <h2 class="h2 mb-8" id="type">Martian Mono, wide and narrow</h2>
+      <dl class="border-t border-ink">
+        <div class="type-row">
+          <dt class="label">Display</dt>
+          <dd class="display">Kernel</dd>
+          <dd class="small text-muted"><code>.display</code>, 800, width 112.5%</dd>
+        </div>
+        <div class="type-row">
+          <dt class="label">H2 heading</dt>
+          <dd class="h2">One cell each</dd>
+          <dd class="small text-muted"><code>.h2</code>, 800, width 112.5%</dd>
+        </div>
+        <div class="type-row">
+          <dt class="label">H3 heading</dt>
+          <dd class="h3">Small type, wide lines</dd>
+          <dd class="small text-muted">A plain <code>h3</code>, or <code>.h3</code>, 600</dd>
+        </div>
+        <div class="type-row">
+          <dt class="label">H4 heading</dt>
+          <dd class="h4">A note on width</dd>
+          <dd class="small text-muted"><code>h4</code> or <code>.h4</code>, 600</dd>
+        </div>
+        <div class="type-row">
+          <dt class="label">Title</dt>
+          <dd class="title">One family, one cell</dd>
+          <dd class="small text-muted"><code>.title</code>, 600</dd>
+        </div>
+        <div class="type-row">
+          <dt class="label">Lead</dt>
+          <dd class="lead">One monospace, one yellow.</dd>
+          <dd class="small text-muted"><code>.lead</code>, 300</dd>
+        </div>
+        <div class="type-row">
+          <dt class="label">Body</dt>
+          <dd>Every character takes the same width, so columns line up without a table and <code>code</code> sits in the text at its own size.</dd>
+          <dd class="small text-muted">400, 15px on phones, 16px from 768px</dd>
+        </div>
+        <div class="type-row">
+          <dt class="label">Label</dt>
+          <dd class="label">Archive · Materials</dd>
+          <dd class="small text-muted"><code>.label</code>, 600, sentence case</dd>
+        </div>
+        <div class="type-row">
+          <dt class="label">Small</dt>
+          <dd class="small text-muted">The floor: 1 December 2026, 3 items, set at 14px</dd>
+          <dd class="small text-muted"><code>.small</code>, 14px at least</dd>
+        </div>
+      </dl>
+      <div class="mt-12 grid gap-8 md:grid-cols-3">
+        <div class="border-t border-ink pt-3">
+          <h3 class="label mb-2">Three weights</h3>
+          <p class="text-4xl"><span class="font-normal">Aa</span> <span class="font-semibold">Aa</span> <span class="font-extrabold">Aa</span></p>
+          <p class="small mt-2">400 for reading, 600 for labels and names, 800 for headings.</p>
+        </div>
+        <div class="border-t border-ink pt-3">
+          <h3 class="label mb-2">Width</h3>
+          <p class="text-4xl font-extrabold [font-stretch:75%]">mono</p>
+          <p class="text-4xl font-extrabold [font-stretch:112.5%]">mono</p>
+          <p class="small mt-2">75% for a tight label, 112.5% for every big heading.</p>
+        </div>
+        <div class="border-t border-ink pt-3">
+          <h3 class="label mb-2">Box drawing</h3>
+          <p class="text-2xl leading-tight" aria-hidden="true">┌──┬──┐<br />│░░│▓▓│<br />└──┴──┘</p>
+          <p class="small mt-2">The font draws lines and blocks that join, for diagrams in plain text.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rule-thick mb-20 pt-6" aria-labelledby="color">
+      <p class="label section-label">Color</p>
+      <h2 class="h2 mb-4" id="color">Black, white and one yellow</h2>
+      <p class="mb-10 max-w-3xl">
+        In dark, yellow is the voice: text, icons, the focus ring and whole slabs. In light it only ever sits on black,
+        because on white it would read at 1.5:1. Each swatch is drawn with its token's utility, so it shows this theme's
+        value. Both values are listed under it, with the contrast against the color it is read on.
+      </p>
+      {
+        groups.map(({ title, swatches }) => (
+          <div class="mb-12">
+            <h3 class="h3 mb-4">{title}</h3>
+            <ul class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {swatches.map((s) => (
+                <li>
+                  <div class:list={['h-24 border border-rule', s.chip]} aria-hidden="true" />
+                  <p class="mt-3 font-semibold">{s.name}</p>
+                  <p class="small"><code>{s.utilities}</code></p>
+                  <p class="small num">
+                    Light {hex(s.name, 'light')}
+                    {s.against && `, ${ratio(s.name, s.against, 'light')}`}
+                    <br />
+                    Dark {hex(s.name, 'dark')}
+                    {s.against && `, ${ratio(s.name, s.against, 'dark')}`}
+                    {s.against && <br />}
+                    {s.against && `on ${s.against}`}
+                  </p>
+                  <p class="small mt-1">{s.use}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="rule-thick pt-6" aria-labelledby="in-use">
+      <p class="label section-label">In use</p>
+      <h2 class="h2 mb-8" id="in-use">The yellow, where it may go</h2>
+      <div class="grid gap-8 md:grid-cols-2">
+        <div class="border-t border-ink pt-4 [&>p]:mb-4">
+          <p><a class="link" href="#color">A link</a>, in <code>text-accent-text</code>: black in light, yellow in dark.</p>
+          <p><button type="button" class="btn">Primary</button></p>
+          <p class="small text-muted">The primary button: yellow with black text in both themes, 13.2:1.</p>
+        </div>
+        <div class="slab p-6 [&>p]:mb-4">
+          <p class="h3">On the slab</p>
+          <p><span class="slab-mark text-xl font-extrabold">Mono</span></p>
+          <p class="small">The slab and its mark trade places with the theme, so yellow never meets white.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  /* The label over each section: a step up from .label, so it reads at a glance. */
+  .section-label { font-size: var(--size-300); }
+
+  .type-row {
+    display: grid;
+    gap: 0.25rem 2rem;
+    align-items: baseline;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .type-row:last-child { border-bottom: 0; }
+  @media (min-width: 768px) {
+    .type-row { grid-template-columns: 1fr 2fr 1fr; }
+  }
+  .type-row .display { font-size: clamp(3rem, 8vw, 6rem); }
+</style>

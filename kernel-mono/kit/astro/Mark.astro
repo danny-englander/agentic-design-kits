@@ -1,0 +1,39 @@
+---
+// A line icon from Kernel Mono's own set (see Iconography in DESIGN.md): a 24px grid, a 1.75
+// stroke, round ends, in the text's color. aria-hidden, because an icon is either beside a label
+// that says it or inside a control with an aria-label. `size="sm"` draws it at 18px.
+export const marks = {
+  prompt: 'M6 7l5 5-5 5M13 17h5',
+  menu: 'M5 7h14M5 12h14M5 17h14',
+  close: 'M6 6l12 12M18 6 6 18',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM21 21l-5-5',
+  kit: 'M12 3l8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9',
+  note: 'M14 3H6v18h12V7ZM14 3v4h4M9 13h6M9 17h4',
+  folder: 'M3 6h6l2 2h10v11H3Z',
+  file: 'M14 3H6v18h12V7ZM14 3v4h4',
+  branch: 'M6 3v12M6 21a3 3 0 1 1 0-6 3 3 0 0 1 0 6ZM18 9a3 3 0 1 1 0-6 3 3 0 0 1 0 6ZM18 9c0 5-12 4-12 6',
+  terminal: 'M4 17l6-5-6-5M12 19h8',
+  grid: 'M4 4h16v16H4ZM4 12h16M12 4v16',
+  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5',
+  bolt: 'M13 3 5 14h6l-1 7 8-11h-6Z',
+  clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2',
+  date: 'M4 5h16v15H4ZM4 10h16M8 3v4M16 3v4',
+  copy: 'M9 9h11v11H9ZM5 15H4V4h11v1',
+  check: 'M5 12l5 5 9-10',
+  info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v6M12 7.5v.5',
+  download: 'M12 4v12M6 10l6 6 6-6M4 20h16',
+  open: 'M7 17 17 7M8 7h9v9',
+  back: 'M15 6l-6 6 6 6',
+  next: 'M9 6l6 6-6 6',
+  pen: 'M4 20l4-1 11-11-3-3L5 16ZM14 7l3 3',
+  feed: 'M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8M6 19h.01',
+} as const;
+interface Props {
+  name: keyof typeof marks;
+  size?: 'md' | 'sm';
+  class?: string;
+}
+const { name, size = 'md', class: className } = Astro.props;
+---
+
+<svg class:list={['mark', size === 'sm' && 'mark--sm', className]} viewBox="0 0 24 24" aria-hidden="true"><path d={marks[name]}></path></svg>

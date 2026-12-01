@@ -1,6 +1,6 @@
 # The checks from "Working on this repository" in CLAUDE.md, on every push to main and pull
-# request, once for each site: Swiss Minimal's demo (demo), Verdigris's (verdigris/demo) and the
-# landing site for both kits (site).
+# request, once for each site: Swiss Minimal's demo (demo), Verdigris's (verdigris/demo), Kernel
+# Mono's (kernel-mono/demo) and the landing site for the kits (site).
 name: CI
 
 on:
@@ -15,7 +15,7 @@ jobs:
       # A failure in one site doesn't stop the others, so every result shows.
       fail-fast: false
       matrix:
-        site: [demo, verdigris/demo, site]
+        site: [demo, verdigris/demo, kernel-mono/demo, site]
     defaults:
       run:
         working-directory: ${{ matrix.site }}
@@ -26,10 +26,10 @@ jobs:
           node-version-file: demo/.nvmrc
           cache: npm
           cache-dependency-path: package-lock.json
-      # The repository is an npm workspace: one install at the root serves both kits and demos.
+      # The repository is an npm workspace: one install at the root serves every kit and demo.
       - run: npm ci
         working-directory: .
-      - name: verdigris/kit/shared matches Swiss Minimal's components and scripts
+      - name: verdigris/kit/shared and kernel-mono/kit/shared match Swiss Minimal's components and scripts
         run: npm run shared:check
         working-directory: .
       - run: npx astro check

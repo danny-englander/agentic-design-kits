@@ -1,0 +1,124 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Row from '@agentic-design-kits/kernel-mono/astro/Row.astro';
+import Section from '@agentic-design-kits/kernel-mono/astro/Section.astro';
+import SlabHero from '@agentic-design-kits/kernel-mono/astro/SlabHero.astro';
+import Tiles from '@agentic-design-kits/kernel-mono/astro/Tiles.astro';
+import Cta from '@agentic-design-kits/kernel-mono/astro/Cta.astro';
+import CardGrid from '@agentic-design-kits/kernel-mono/astro/CardGrid.astro';
+import { getIndex, href } from '../data/blog';
+import Asks from '../components/Asks.astro';
+import { newSitePrompt, requests, skillCommand } from '../data/prompts';
+
+const principles = [
+  { title: 'One family, one cell', meta: 'Martian Mono for text, headings and code alike' },
+  { title: 'Yellow, and only on black', meta: 'The voice in dark; a slab or a mark in light' },
+  { title: 'Wide for headings', meta: 'The width axis set to 112.5% for every big line' },
+  { title: 'Icons that say what they mean', meta: 'Line icons beside words, never in their place' },
+  { title: 'Fourteen pixels and up', meta: 'The same floor as Swiss Minimal' },
+  { title: 'Access first', meta: 'Visible focus, no capitals, real buttons' },
+];
+
+// The ways into the site, as icon tiles under the hero.
+const tiles = [
+  { label: 'Components', href: '/components/', icon: 'kit', count: 'all' },
+  { label: 'Blog', href: '/blog/', icon: 'note', count: 'notes' },
+  { label: 'Type and color', href: '/type-and-color/', icon: 'grid', count: 'tokens' },
+  { label: 'Forms', href: '/forms/', icon: 'pen', count: 'fields' },
+  { label: 'Beautiful Code', href: '/beautiful-code/', icon: 'code', count: '{ }' },
+  { label: 'Agentic Driven Development', href: '/agentic-driven-development/', icon: 'terminal', count: '$' },
+] as const;
+const active = 2;
+
+// The same three steps as "Get started" on the Agentic Driven Development page.
+const steps = [
+  { title: 'Install the skill', meta: 'Once, in any agent that takes skills' },
+  { title: 'Describe your site', meta: 'In plain words, the way you would to a designer' },
+  { title: 'Check the result', meta: 'On a phone and a desktop, in light and dark, with the accessibility tests' },
+];
+
+// The four newest posts, the featured one first.
+const { featured, rest } = await getIndex();
+const cards = [featured, ...rest].filter((post) => post !== undefined).slice(0, 4).map((post) => ({
+  title: post.data.title,
+  href: href(post),
+  summary: post.data.summary,
+  tags: post.data.tags,
+}));
+---
+
+<SiteLayout
+  title="Home"
+  headline="Kernel Mono · An agentic design kit for Astro and Tailwind"
+  description="Kernel Mono is an agentic design kit for Astro and Tailwind v4: design rules, tokens and components your AI coding agent reads, then builds a site from."
+>
+  <SlabHero
+    label="Design kit 03"
+    title="Kernel"
+    mark="Mono"
+    lead="A design kit your AI agent can implement: one monospace, black and white, one yellow, and icons that carry the way."
+  />
+
+  <Tiles class="mb-16" tiles={[...tiles]} label="Sections" />
+
+  <Cta
+    class="mb-16"
+    label="Components"
+    title="See the whole kit"
+    text="Every button, form, list and menu, live on one page with the classes that build it."
+    href="/components/"
+    action="View components"
+    level="h2"
+  />
+
+  <Section id="how" title="How it works" range="01–03">
+    <div slot="intro" class="max-w-2xl pb-6 md:ml-20 [&>p]:mb-5">
+      <p class="lead">Not a library of components to copy and paste. A set of rules, and an agent that follows them.</p>
+      <p>Most UI kits hand you finished code and leave the judgment to you. This one hands the judgment to your agent: what each color is for, which weights to use, where a rule goes, and when not to add anything at all.</p>
+    </div>
+    {steps.map((s, i) => <Row num={i + 1} title={s.title} meta={s.meta} />)}
+  </Section>
+
+  <section class="mb-16 rule-thick pt-8" aria-labelledby="prompt">
+    <h2 class="h2 pb-6" id="prompt">Use it with your agent</h2>
+    <p class="mb-5 max-w-2xl">Install the skill once, in Claude Code, Cursor or any agent that takes skills:</p>
+    <pre class="pre--bar pre--wrap mb-8"><code><span class="pre-cmd">$ {skillCommand}</span></code></pre>
+    <p class="mb-5 max-w-2xl">Then describe your site to the agent. Start from this prompt, and change the pages to suit:</p>
+    <pre class="pre--wrap mb-5"><code data-prompt>{newSitePrompt}</code></pre>
+    <button type="button" class="btn-outline" data-copy-prompt>Copy prompt</button>
+    <h3 class="h3 mt-12 mb-3">Keep prompting in plain words</h3>
+    <p class="mb-5 max-w-2xl">Each page or feature after that is another request. The agent knows which component fits:</p>
+    <Asks class="mb-5 max-w-4xl" requests={requests.slice(0, 4)} />
+    <p class="max-w-2xl"><a class="link" href="/agentic-driven-development/">Agentic Driven Development</a> has more, and <a class="link" href="/agentic-driven-development/#restyle">how to restyle a site you already have</a>.</p>
+  </section>
+
+  <Section id="principles" title="Principles" range="01–06">
+    {
+      principles.map((p, i) => (
+        <Row num={i + 1} title={p.title} meta={p.meta} active={i + 1 === active}>
+          {i + 1 === active && (
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          )}
+        </Row>
+      ))
+    }
+  </Section>
+
+  <section class="mb-16 rule-thick pt-8" aria-labelledby="reading">
+    <h2 class="h2 pb-6" id="reading">Reading</h2>
+    <CardGrid cards={cards} columns={2} />
+  </section>
+</SiteLayout>
+
+<script>
+  const toast = (text: string) => document.dispatchEvent(new CustomEvent('toast', { detail: text }));
+
+  document.querySelector('[data-copy-prompt]')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector('[data-prompt]')?.textContent ?? '');
+      toast('Prompt copied.');
+    } catch {
+      toast('Couldn’t copy. Select the prompt instead.');
+    }
+  });
+</script>

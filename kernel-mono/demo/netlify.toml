@@ -1,0 +1,18 @@
+# Netlify's build for kernelmono.agenticdesignkits.com. In Netlify the project's package directory is this folder
+# (kernel-mono/demo), which is how this file is found, and its base directory is left empty: the
+# build runs at the root of the repository, where the one node_modules is installed. The command
+# names this demo's workspace, and publish is relative to the root. These override the project's
+# settings in Netlify.
+[build]
+  command = "npm run build --workspace kernel-mono-demo"
+  publish = "kernel-mono/demo/dist"
+  # Four sites build from this repository. Skip this one when a push changed nothing outside
+  # demo/ (Swiss Minimal's own demo), verdigris/ and site/ (the landing site). A change to Swiss
+  # Minimal's kit or fonts does build it, since Kernel Mono is built on them. A command that exits 0 skips the build.
+  # With no earlier build to compare against (a newly linked project, or a deploy with the cache
+  # cleared), Netlify gives the same commit twice; the first test makes that build rather than skip.
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ':(top)' ':(top,exclude)demo' ':(top,exclude)verdigris' ':(top,exclude)site'"
+
+# The root has no .nvmrc for Netlify to read; this matches kernel-mono/demo/.nvmrc.
+[build.environment]
+  NODE_VERSION = "24"

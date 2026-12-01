@@ -1,0 +1,70 @@
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+// Scans every page, the panel's tabs and the drawer for WCAG 2.1 AA problems, in both
+// themes (contrast differs). Each failure lists the rule and the elements
+// that broke it.
+
+const THEMES = ['light', 'dark'] as const;
+const ACCENTS = ['kernel-mono'] as const;
+const PAGES = ['/', '/blog', '/blog/one-cell', '/blog/yellow-on-black', '/blog/cursor', '/blog/icons-need-words', '/about', '/forms', '/components', '/agentic-driven-development', '/beautiful-code', '/type-and-color'];
+const TABS = ['menu', 'contact', 'features'];
+
+/** Wait for any running CSS animation or transition to finish. */
+async function settle(page: Page) {
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+}
+
+async function scan(page: Page) {
+  // A YouTube or Vimeo player is the provider's own page, which the site can't fix, so the scan
+  // leaves each player out. Its iframe's title is checked in blog.spec.ts instead.
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .exclude('.embed-frame iframe')
+    .analyze();
+  const report = results.violations
+    .map((v) => `[${v.impact}] ${v.id}: ${v.help}\n${v.nodes.map((n) => `    - ${n.target.join(' ')}`).join('\n')}`)
+    .join('\n\n');
+  expect(results.violations.length, report).toBe(0);
+}
+
+for (const accent of ACCENTS) {
+  for (const theme of THEMES) {
+    test.describe(`${accent} accent, ${theme} theme`, () => {
+      test.use({ colorScheme: theme });
+
+      /** Open a page in this accent. */
+      async function open(page: Page, path: string) {
+        await page.goto(path);
+      }
+
+      for (const path of PAGES) {
+        test(`${path} has no violations`, async ({ page }) => {
+          await open(page, path);
+          await settle(page);
+          await scan(page);
+        });
+      }
+
+      for (const tab of TABS) {
+        test(`menu "${tab}" tab has no violations`, async ({ page }) => {
+          // A returning visitor, so the "new" dot shows too.
+          await page.addInitScript(() => localStorage.setItem('swiss-demo:features-seen', '2000-01-01'));
+          await open(page, `/#${tab}`);
+          await expect(page.locator(`#panel-${tab}`)).toBeVisible();
+          await settle(page);
+          await scan(page);
+        });
+      }
+
+      test('drawer has no violations', async ({ page }) => {
+        await open(page, '/about');
+        await page.locator('[data-drawer-button]').click();
+        await expect(page.locator('[data-drawer]')).toHaveAttribute('data-open', 'true');
+        await settle(page);
+        await scan(page);
+      });
+
+    });
+  }
+}

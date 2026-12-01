@@ -1,8 +1,8 @@
-// Tags and publishes a release of both kits, Swiss Minimal and Verdigris: runs both demos'
+// Tags and publishes a release of every kit, Swiss Minimal, Verdigris and Kernel Mono: runs every demo's
 // tests, pushes main, adds a date tag such as v2026.10.19 (v2026.10.19.2 for a second release
 // that day) and creates the GitHub Release, with each kit attached as a file (scripts/pack.ts).
-// The pushed tag starts the Publish workflow (.github/workflows/publish.yml), which puts both
-// kits on npm. Adapted from Dial Hopping's scripts/release.ts (see "Releases" in TOOLING.md).
+// The pushed tag starts the Publish workflow (.github/workflows/publish.yml), which puts every
+// kit on npm. Adapted from Dial Hopping's scripts/release.ts (see "Releases" in TOOLING.md).
 // Run at the repository's root:
 //   npm run release              asks before tagging and publishing
 //   npm run release -- --dry-run shows the tag and notes, changes nothing
@@ -19,6 +19,7 @@ import { createInterface } from 'node:readline/promises';
 import { pathToFileURL } from 'node:url';
 import { features as swissMinimalFeatures } from '../demo/src/data/features.ts';
 import { features as verdigrisFeatures } from '../verdigris/demo/src/data/features.ts';
+import { features as kernelMonoFeatures } from '../kernel-mono/demo/src/data/features.ts';
 import { packKits, versionFor } from './pack.ts';
 import type { Feature } from '@agentic-design-kits/swiss-minimal/types';
 
@@ -29,6 +30,7 @@ const repoRoot = new URL('../', import.meta.url);
 const kits = [
   { name: 'Swiss Minimal', demo: 'demo', features: swissMinimalFeatures },
   { name: 'Verdigris', demo: 'verdigris/demo', features: verdigrisFeatures },
+  { name: 'Kernel Mono', demo: 'kernel-mono/demo', features: kernelMonoFeatures },
 ];
 const featuresPath = (demo: string) => `${demo}/src/data/features.ts`;
 
@@ -168,17 +170,18 @@ for (const kit of kits) {
     : `The first tagged release.\n\n### Features so far\n\n${kit.features.map(entry).join('\n')}`;
   sections.push(`## ${kit.name}\n\n${body}`);
 }
-// How a site takes this release: from npm, where the Publish workflow puts both kits.
+// How a site takes this release: from npm, where the Publish workflow puts every kit.
 const version = versionFor(tag);
 sections.push(
   `## Install\n\n\`\`\`sh\nnpm install @agentic-design-kits/swiss-minimal@${version}\n\`\`\`\n\n` +
-    `\`\`\`sh\nnpm install @agentic-design-kits/verdigris@${version}\n\`\`\`\n\nVerdigris brings Swiss Minimal with it.`,
+    `\`\`\`sh\nnpm install @agentic-design-kits/verdigris@${version}\n\`\`\`\n\n` +
+    `\`\`\`sh\nnpm install @agentic-design-kits/kernel-mono@${version}\n\`\`\`\n\nVerdigris and Kernel Mono each bring Swiss Minimal with them.`,
 );
 sections.push(
   `<details>\n<summary>${lastTag ? `Commits since ${lastTag}` : 'Recent commits'}</summary>\n\n${commits}\n\n</details>`,
 );
 const notes = sections.join('\n\n') + '\n';
-const title = `Swiss Minimal and Verdigris ${tag}`;
+const title = `Swiss Minimal, Verdigris and Kernel Mono ${tag}`;
 
 console.log(`\n${title}${lastTag ? ` (previous: ${lastTag})` : ' (first release)'}\n`);
 console.log(notes);

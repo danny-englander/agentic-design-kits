@@ -1,0 +1,20 @@
+/* Kernel Mono's typeface. tailwind.css loads this after Swiss Minimal's theme.css, so its
+   --font-sans and --font-mono win. The font lives in ../fonts (SIL OFL 1.1, keep
+   MartianMono-LICENSE.txt beside it): one variable file with every weight (100 to 800) and
+   every width (75% to 112.5%). The same family sets text and code, so Source Code Pro, which
+   comes with Swiss Minimal, is never loaded. fonts/otf/ holds the static OTFs for design
+   tools; sites never load them. */
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("../fonts/MartianMono-VF.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Martian Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: var(--font-sans);
+}
