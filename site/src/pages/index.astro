@@ -149,7 +149,7 @@ const share = {
   <section class="rule-thick mb-16 pt-8" aria-labelledby="asks">
     <h2 class="h2 mb-3" id="asks">Ask in plain words</h2>
     <p class="mb-5 max-w-2xl">
-      Describe your site the way you would to a designer. The agent knows which component fits each
+      Say what you want the way you would to a designer. The agent knows which component fits each
       request:
     </p>
     {/* The same list as on each demo's Agentic Driven Development page: a term over its
@@ -238,7 +238,7 @@ const share = {
         </div>
       </li>
       <li class="min-w-0">
-        <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={2} class="text-xl" />Ask for the site</h3>
+        <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={2} class="text-xl" />Describe your site</h3>
         <div class="min-w-0 sm:pl-[var(--step-inset)]">
           <p class="mb-5 max-w-2xl">
             Copy the prompt into Claude Code, Cursor or another coding agent, and change the pages to
@@ -323,7 +323,7 @@ const share = {
     timer = window.setTimeout(() => delete toast.dataset.show, 4000);
   };
 
-  // Copy prompt, under "Ask for the site": puts that kit's prompt on the clipboard, and says so.
+  // Copy prompt, under "Describe your site": puts that kit's prompt on the clipboard, and says so.
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-prompt]')) {
     button.addEventListener('click', async () => {
       const prompt = document.querySelector(`[data-prompt="${button.dataset.copyPrompt}"]`)?.textContent ?? '';
