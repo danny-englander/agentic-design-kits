@@ -23,8 +23,9 @@ A kit here is not a library of components to copy and paste. It is a set of rule
 | --- | --- | --- | --- |
 | **Swiss Minimal** | [swissminimal.ch](https://www.swissminimal.ch) | Swiss / Bauhaus: type-led, flat color, thick rules, one typeface (Overused Grotesk). One accent for each site, vermilion or azure. | the repository's root |
 | **Verdigris** | [verdigris.ch](https://www.verdigris.ch) | Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. | [`verdigris/`](verdigris) |
+| **Kernel Mono** | kernelmono.dev (not live yet) | Swiss Minimal's strict grid, set in one monospace (Martian Mono), in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. | [`kernel-mono/`](kernel-mono) |
 
-Swiss Minimal is the base. Verdigris is built on it: it uses Swiss Minimal's stylesheet, scripts and components as they are, and adds its own tokens, typeface and ornament on top. A fix to a shared component is made once, in Swiss Minimal, and both kits have it.
+Swiss Minimal is the base. Verdigris and Kernel Mono are built on it: each it uses Swiss Minimal's stylesheet, scripts and components as they are, and adds its own tokens, typeface and ornament on top. A fix to a shared component is made once, in Swiss Minimal, and every kit has it.
 
 Each demo site has an Agentic Driven Development page with prompts to start from: [swissminimal.ch/agentic-driven-development](https://www.swissminimal.ch/agentic-driven-development/) and [verdigris.ch/agentic-driven-development](https://www.verdigris.ch/agentic-driven-development/).
 
@@ -35,7 +36,7 @@ Each kit has the same parts, written so that an agent can read them and a person
 - **`DESIGN.md`:** the rules (color, type, layout, images, motion, accessibility, the Tailwind setup) and a "Do not" list.
 - **`COMPONENTS.md`:** the markup, behavior and do's and don'ts for each component.
 - **`USING.md`:** notes for AI agents on starting a new site with the kit and restyling an existing one. It comes with the npm package.
-- **`skills/`:** each kit as an agent skill (`skills/swiss-minimal/`, `skills/verdigris/`), installed with `npx skills add danny-englander/agentic-design-kits --skill <name>`. A skill only points an agent at the docs in the installed package.
+- **`skills/`:** each kit as an agent skill (`skills/swiss-minimal/`, `skills/verdigris/`, `skills/kernel-mono/`), installed with `npx skills add danny-englander/agentic-design-kits --skill <name>`. A skill only points an agent at the docs in the installed package.
 - **`llms.txt`:** the index of the npm package's files for AI agents. Packing fails if it names a file the package lacks. (Each demo site serves its own `llms.txt`, from `demo/public/`.)
 - **`AGENTS.md`** (also `CLAUDE.md`): notes for AI agents on working on the kit itself.
 - **`tokens.json`:** every token value, light and dark, with a note on what each is for.
@@ -61,7 +62,14 @@ The repository is one npm workspace. Each demo installs its kit as a package thr
 - [`verdigris/fonts/`](verdigris/fonts): Cormorant (SIL OFL 1.1).
 - [`verdigris/demo/`](verdigris/demo): the site at verdigris.ch.
 
-**For both kits:**
+**Kernel Mono**, in [`kernel-mono/`](kernel-mono), with its own [`README`](kernel-mono/README.md):
+
+- [`DESIGN.md`](kernel-mono/DESIGN.md), [`COMPONENTS.md`](kernel-mono/COMPONENTS.md), [`USING.md`](kernel-mono/USING.md), [`AGENTS.md`](kernel-mono/AGENTS.md) and [`tokens.json`](kernel-mono/tokens.json).
+- [`kernel-mono/kit/`](kernel-mono/kit): [`README.md`](kernel-mono/kit/README.md) (the package's page on npm), and only what makes it Kernel Mono: `tailwind.css`, `kernel-mono.css`, `fonts.css` and the components written there (`BaseLayout`, `Mark`, `SlabHero`, `Tiles`). `kit/shared/` passes on Swiss Minimal's components and scripts.
+- [`kernel-mono/fonts/`](kernel-mono/fonts): Martian Mono (SIL OFL 1.1): the variable WOFF2 for sites, and static OTFs in `otf/` for design tools.
+- [`kernel-mono/demo/`](kernel-mono/demo): the site for kernelmono.dev.
+
+**For every kit:**
 
 - [`TOOLING.md`](TOOLING.md): recipes for accessibility tests (Playwright and axe) and date-tagged releases, and a manual checklist.
 - [`scripts/`](scripts): the release and packing scripts, and `readme-art.ts`, which draws the infinity sign at the top of this README from the landing site's.
@@ -116,7 +124,7 @@ npx playwright install chromium
 npm test
 ```
 
-For Verdigris, the same in `verdigris/demo`. A change to Swiss Minimal's `kit/` or `fonts/` changes Verdigris too, so run both. When Swiss Minimal adds, removes or renames a component or script, run this at the repository's root, so Verdigris passes it on:
+For Verdigris and Kernel Mono, the same in `verdigris/demo` and `kernel-mono/demo`. A change to Swiss Minimal's `kit/` or `fonts/` changes both too, so run all three. When Swiss Minimal adds, removes or renames a component or script, run this at the repository's root, so Verdigris and Kernel Mono pass it on:
 
 ```bash
 npm run shared
@@ -138,4 +146,4 @@ The dry run shows the tag and notes and changes nothing. The real run asks first
 
 ## License
 
-MIT: see [`LICENSE`](LICENSE). The fonts in [`fonts/`](fonts) and [`verdigris/fonts/`](verdigris/fonts) keep their own license, SIL OFL 1.1.
+MIT: see [`LICENSE`](LICENSE). The fonts in [`fonts/`](fonts), [`verdigris/fonts/`](verdigris/fonts) and [`kernel-mono/fonts/`](kernel-mono/fonts) keep their own license, SIL OFL 1.1.
