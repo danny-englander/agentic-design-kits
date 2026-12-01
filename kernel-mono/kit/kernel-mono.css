@@ -60,6 +60,8 @@
   --label-tracking: 0;
   --label-tracking-wide: 0;
   --badge-tracking: 0;
+  --heading-color: var(--accent-text);     /* h3 and h4 in the accent, as Verdigris sets them in copper: yellow in dark, ink in light */
+  --heading-color-bar: var(--accent-bright); /* on a bar or the slab */
   --wide: 112.5%;          /* Martian Mono's widest setting: every big heading */
 }
 @media (prefers-color-scheme: dark) {
@@ -115,6 +117,7 @@
   --bar: var(--slab);
   --bar-ink: var(--slab-ink);
   --accent-bright: var(--slab-mark);
+  --heading-color-bar: var(--slab-mark);
   --muted: var(--slab-ink);
 }
 
