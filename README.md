@@ -23,7 +23,7 @@ A kit here is not a library of components to copy and paste. It is a set of rule
 | --- | --- | --- | --- |
 | **Swiss Minimal** | [swissminimal.ch](https://www.swissminimal.ch) | Swiss / Bauhaus: type-led, flat color, thick rules, one typeface (Overused Grotesk). One accent for each site, vermilion or azure. | the repository's root |
 | **Verdigris** | [verdigris.ch](https://www.verdigris.ch) | Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. | [`verdigris/`](verdigris) |
-| **Kernel Mono** | kernelmono.dev (not live yet) | Swiss Minimal's strict grid, set in one monospace (Martian Mono), in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. | [`kernel-mono/`](kernel-mono) |
+| **Kernel Mono** | [kernelmono.agenticdesignkits.com](https://kernelmono.agenticdesignkits.com) | Swiss Minimal's strict grid, set in one monospace (Martian Mono), in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. | [`kernel-mono/`](kernel-mono) |
 
 Swiss Minimal is the base. Verdigris and Kernel Mono are built on it: each it uses Swiss Minimal's stylesheet, scripts and components as they are, and adds its own tokens, typeface and ornament on top. A fix to a shared component is made once, in Swiss Minimal, and every kit has it.
 
@@ -67,7 +67,7 @@ The repository is one npm workspace. Each demo installs its kit as a package thr
 - [`DESIGN.md`](kernel-mono/DESIGN.md), [`COMPONENTS.md`](kernel-mono/COMPONENTS.md), [`USING.md`](kernel-mono/USING.md), [`AGENTS.md`](kernel-mono/AGENTS.md) and [`tokens.json`](kernel-mono/tokens.json).
 - [`kernel-mono/kit/`](kernel-mono/kit): [`README.md`](kernel-mono/kit/README.md) (the package's page on npm), and only what makes it Kernel Mono: `tailwind.css`, `kernel-mono.css`, `fonts.css` and the components written there (`BaseLayout`, `Mark`, `SlabHero`, `Tiles`). `kit/shared/` passes on Swiss Minimal's components and scripts.
 - [`kernel-mono/fonts/`](kernel-mono/fonts): Martian Mono (SIL OFL 1.1): the variable WOFF2 for sites, and static OTFs in `otf/` for design tools.
-- [`kernel-mono/demo/`](kernel-mono/demo): the site for kernelmono.dev.
+- [`kernel-mono/demo/`](kernel-mono/demo): the site for kernelmono.agenticdesignkits.com.
 
 **For every kit:**
 

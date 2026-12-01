@@ -25,16 +25,16 @@ The kit is written for agents to follow: a set of rules, not a library of compon
 
 ## Demo
 
-- [Components](https://www.kernelmono.dev/components/): Every component in the kit on one page.
-- [Agentic Driven Development](https://www.kernelmono.dev/agentic-driven-development/): How to build or restyle a site with the kit using an AI coding agent.
-- [Forms](https://www.kernelmono.dev/forms/): Fields, a select, radios, switches, date fields and a file picker in working forms, with an export task that streams live output.
-- [Blog](https://www.kernelmono.dev/blog/): Posts by date; each post has a byline, Markdown body text, highlighted code and links to the posts before and after.
+- [Components](https://kernelmono.agenticdesignkits.com/components/): Every component in the kit on one page.
+- [Agentic Driven Development](https://kernelmono.agenticdesignkits.com/agentic-driven-development/): How to build or restyle a site with the kit using an AI coding agent.
+- [Forms](https://kernelmono.agenticdesignkits.com/forms/): Fields, a select, radios, switches, date fields and a file picker in working forms, with an export task that streams live output.
+- [Blog](https://kernelmono.agenticdesignkits.com/blog/): Posts by date; each post has a byline, Markdown body text, highlighted code and links to the posts before and after.
 
 ## Optional
 
 - [README](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/README.md): What is in the repository, and how to run, test and release the demo.
 - [Repository](https://github.com/danny-englander/agentic-design-kits/tree/main/kernel-mono): The source, in the kernel-mono/ folder of Swiss Minimal's repository, including the demo site in kernel-mono/demo/.
-- [Home](https://www.kernelmono.dev/): The demo's home page, with the slab hero, icon tiles and list rows.
-- [About](https://www.kernelmono.dev/about/): A slab page title and running text.
-- [Type and color](https://www.kernelmono.dev/type-and-color/): Every type style and color token, with contrast ratios.
-- [Beautiful Code](https://www.kernelmono.dev/beautiful-code/): Highlighted code in the kit's colors.
+- [Home](https://kernelmono.agenticdesignkits.com/): The demo's home page, with the slab hero, icon tiles and list rows.
+- [About](https://kernelmono.agenticdesignkits.com/about/): A slab page title and running text.
+- [Type and color](https://kernelmono.agenticdesignkits.com/type-and-color/): Every type style and color token, with contrast ratios.
+- [Beautiful Code](https://kernelmono.agenticdesignkits.com/beautiful-code/): Highlighted code in the kit's colors.

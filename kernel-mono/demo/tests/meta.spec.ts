@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 // the share card itself, the XML sitemap and robots.txt. Every address is the live one, with
 // www, and every page address ends in a slash, as the site serves it.
 
-const SITE = 'https://www.kernelmono.dev';
+const SITE = 'https://kernelmono.agenticdesignkits.com';
 const PAGES = ['/', '/blog/', '/blog/one-cell/', '/about/', '/forms/', '/components/', '/agentic-driven-development/'];
 
 for (const path of PAGES) {

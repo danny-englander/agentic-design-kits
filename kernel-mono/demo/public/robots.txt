@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.kernelmono.dev/sitemap-index.xml
+Sitemap: https://kernelmono.agenticdesignkits.com/sitemap-index.xml

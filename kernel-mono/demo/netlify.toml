@@ -1,4 +1,4 @@
-# Netlify's build for kernelmono.dev. In Netlify the project's package directory is this folder
+# Netlify's build for kernelmono.agenticdesignkits.com. In Netlify the project's package directory is this folder
 # (kernel-mono/demo), which is how this file is found, and its base directory is left empty: the
 # build runs at the root of the repository, where the one node_modules is installed. The command
 # names this demo's workspace, and publish is relative to the root. These override the project's

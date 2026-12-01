@@ -123,7 +123,7 @@ for (const path of PAGES) {
 
 It can't see capitals typed into the text itself ("CONTACT"); check those by eye.
 
-The kit's demo site is a worked example of all of this, for a person to look at; the steps above don't depend on it: [`kernel-mono/demo/`](https://github.com/danny-englander/agentic-design-kits/tree/main/kernel-mono/demo) in the kit's repository (`src/layouts/SiteLayout.astro`, `src/pages/`), live at [kernelmono.dev](https://www.kernelmono.dev).
+The kit's demo site is a worked example of all of this, for a person to look at; the steps above don't depend on it: [`kernel-mono/demo/`](https://github.com/danny-englander/agentic-design-kits/tree/main/kernel-mono/demo) in the kit's repository (`src/layouts/SiteLayout.astro`, `src/pages/`), live at [kernelmono.agenticdesignkits.com](https://kernelmono.agenticdesignkits.com).
 
 ## Restyling an existing site with the kit
 

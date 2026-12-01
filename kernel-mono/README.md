@@ -2,7 +2,7 @@
   <img src="demo/public/share-dark.png" width="600" alt="Kernel Mono, in wide black type on a yellow slab, with Mono on a black block.">
 </p>
 
-<p align="center"><a href="https://www.kernelmono.dev">kernelmono.dev</a></p>
+<p align="center"><a href="https://kernelmono.agenticdesignkits.com">kernelmono.agenticdesignkits.com</a></p>
 
 # Kernel Mono Design Kit
 

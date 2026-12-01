@@ -1,12 +1,12 @@
-[![Kernel Mono, in wide black type on a yellow slab](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/demo/public/share-dark.png)](https://www.kernelmono.dev)
+[![Kernel Mono, in wide black type on a yellow slab](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/demo/public/share-dark.png)](https://kernelmono.agenticdesignkits.com)
 
-[kernelmono.dev](https://www.kernelmono.dev)
+[kernelmono.agenticdesignkits.com](https://kernelmono.agenticdesignkits.com)
 
 # Kernel Mono Design Kit
 
 A design kit your AI agent can implement, for Astro and Tailwind v4: Swiss Minimal's strict grid, set in one monospace, Martian Mono, in black, white and one yellow, with slabs of color and line icons. No capitals anywhere, for accessibility.
 
-It is not a library of components to copy and paste. It is a set of rules, and an agent that follows them: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Prompt what you want to implement, and a coding agent picks the components, writes the code and checks it against the rules. See [Agentic Driven Development](https://www.kernelmono.dev/agentic-driven-development/) on the demo site.
+It is not a library of components to copy and paste. It is a set of rules, and an agent that follows them: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Prompt what you want to implement, and a coding agent picks the components, writes the code and checks it against the rules. See [Agentic Driven Development](https://kernelmono.agenticdesignkits.com/agentic-driven-development/) on the demo site.
 
 Kernel Mono is one of the [Agentic Design Kits](https://github.com/danny-englander/agentic-design-kits). It is built on [Swiss Minimal](https://www.npmjs.com/package/@agentic-design-kits/swiss-minimal), which is installed with it.
 
@@ -46,7 +46,7 @@ Recipes for accessibility tests (Playwright and axe) and a manual checklist are 
 
 ## For AI agents
 
-Read `USING.md` in this package (`node_modules/@agentic-design-kits/kernel-mono/USING.md`): it covers starting a new site with the kit and restyling an existing one, step by step, and names the other files to read. The same file is [on GitHub](https://github.com/danny-englander/agentic-design-kits/blob/main/kernel-mono/USING.md), for reading before the kit is installed. The demo site's [Agentic Driven Development](https://www.kernelmono.dev/agentic-driven-development/) page has prompts to start from.
+Read `USING.md` in this package (`node_modules/@agentic-design-kits/kernel-mono/USING.md`): it covers starting a new site with the kit and restyling an existing one, step by step, and names the other files to read. The same file is [on GitHub](https://github.com/danny-englander/agentic-design-kits/blob/main/kernel-mono/USING.md), for reading before the kit is installed. The demo site's [Agentic Driven Development](https://kernelmono.agenticdesignkits.com/agentic-driven-development/) page has prompts to start from.
 
 The kit is also an agent skill, so an agent picks it up when a task calls for it, with no pointer to the docs in the prompt:
 

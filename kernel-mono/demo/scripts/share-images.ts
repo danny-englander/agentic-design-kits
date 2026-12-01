@@ -25,11 +25,11 @@ const card = ({ slab, ink, mark, markInk }: (typeof themes)['light']) => `<!doct
   .label { font-size: 26px; font-weight: 600; color: ${mark}; }
   h1 { font-size: 150px; font-weight: 800; font-stretch: 112.5%; line-height: 0.96; letter-spacing: -0.04em; }
   h1 span { display: inline-block; margin-top: 4px; padding: 2px 18px 8px; background: ${mark}; color: ${markInk}; }
-  .foot { display: flex; justify-content: space-between; font-size: 24px; }
+  .foot { display: flex; flex-direction: column; gap: 6px; font-size: 24px; }
 </style>
 <p class="label">Design kit 03</p>
 <h1>Kernel<br><span>Mono</span></h1>
-<div class="foot"><p>A design kit your AI agent can implement.</p><p>kernelmono.dev</p></div>`;
+<div class="foot"><p>A design kit your AI agent can implement.</p><p>kernelmono.agenticdesignkits.com</p></div>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

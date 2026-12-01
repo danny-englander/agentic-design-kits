@@ -10,7 +10,7 @@ test('llms.txt is served as plain text and every demo page it lists exists', asy
   expect(text.startsWith('# Kernel Mono\n')).toBe(true);
 
   // Links to this site are written with the live domain; check each path on the local build.
-  const paths = [...text.matchAll(/\]\(https:\/\/www\.kernelmono\.dev(\/[^)]*)\)/g)].map((m) => m[1]);
+  const paths = [...text.matchAll(/\]\(https:\/\/kernelmono\.agenticdesignkits\.com(\/[^)]*)\)/g)].map((m) => m[1]);
   expect(paths.length).toBeGreaterThan(0);
   for (const path of paths) {
     // Written as the site serves them, with a slash at the end.

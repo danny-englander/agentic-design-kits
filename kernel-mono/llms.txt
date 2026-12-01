@@ -23,5 +23,5 @@ This file is the index of what the npm package holds (`node_modules/@agentic-des
 ## Optional
 
 - [README.md](README.md): What the package is and how to install it.
-- [Demo site](https://www.kernelmono.dev): Every component in use. Its source is the worked example: https://github.com/danny-englander/agentic-design-kits/tree/main/kernel-mono/demo
+- [Demo site](https://kernelmono.agenticdesignkits.com): Every component in use. Its source is the worked example: https://github.com/danny-englander/agentic-design-kits/tree/main/kernel-mono/demo
 - [Repository](https://github.com/danny-englander/agentic-design-kits/tree/main/kernel-mono): The source, and where to report a problem with the kit.
