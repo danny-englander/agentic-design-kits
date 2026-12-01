@@ -1,0 +1,40 @@
+# Kernel Mono
+
+> An agentic design kit, made for AI coding agents to read and build from. For Astro and Tailwind v4, built on Swiss Minimal: one family (Martian Mono, a monospace) for text, headings and code, black and white with one yellow, slabs of color, and line icons. No capitals anywhere.
+
+The kit is plain CSS (Swiss Minimal's `theme.css` and `kit/kernel-mono.css`, loaded through `@agentic-design-kits/kernel-mono/tailwind.css` on a Tailwind v4 site), a few small plain scripts and some Astro components. A site without Tailwind or Astro can link `theme.css`, `fonts.css` and `kernel-mono.css` as stylesheets and copy the components' markup. To use it, install it from npm (`npm install @agentic-design-kits/kernel-mono`) and import from `@agentic-design-kits/kernel-mono`: `@agentic-design-kits/kernel-mono/tailwind.css`, `@agentic-design-kits/kernel-mono/astro/Hero.astro`. Swiss Minimal, which it is built on, is installed with it.
+
+The kit is written for agents to follow: a set of rules, not a library of components to copy and paste. Agents: start with USING.md. It covers the two tasks most people bring, starting a new site with the kit and restyling an existing site, and says which other files to read for each one. It also comes with the npm package. AGENTS.md is for changing the kit itself. Every token value is in tokens.json; if theme.css disagrees, tokens.json wins.
+
+## Docs
+
+- [USING.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/USING.md): Notes for AI agents: starting a new site with the kit, restyling an existing site. Start here.
+- [AGENTS.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/AGENTS.md): Notes for AI agents: working on the kit itself.
+- [DESIGN.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/DESIGN.md): The rules: color, type, layout, iconography, images, motion, accessibility, the Tailwind setup and the "Do not" list.
+- [COMPONENTS.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/COMPONENTS.md): Markup, behavior and do's and don'ts for each component.
+- [tokens.json](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/tokens.json): Every token value, light and dark, with a note on what each is for.
+- [TOOLING.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/TOOLING.md): Accessibility tests with Playwright and axe, a manual checklist, and date-tagged releases.
+
+## Kit
+
+- [kit/tailwind.css](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/kit/tailwind.css): The entry point for a Tailwind v4 site. Loads Swiss Minimal's Tailwind entry, then Kernel Mono's typeface and theme.
+- [kit/kernel-mono.css](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/kit/kernel-mono.css): Everything that makes this Kernel Mono: token overrides, type, the slab, the icon buttons and the tiles.
+- [theme.css](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kit/theme.css): Swiss Minimal's stylesheet, which Kernel Mono builds on: every token, the base styles and every shared component class.
+- [kit/astro/](https://github.com/danny-englander/agentic-design-kits/tree/main/kit/astro): Swiss Minimal's Astro components, imported as `@agentic-design-kits/kernel-mono/astro/Name.astro`: BaseLayout, Hero, PageTitle, Ellipse, Cta, CardGrid, Gallery, the menu, drawer and theme toggle, the blog's PostFeature, PostList, Pager, PostHeader and PostNav, and their types.
+- [kit/example.html](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/kit/example.html): A one-page demo using only theme.css, fonts.css and kernel-mono.css.
+
+## Demo
+
+- [Components](https://www.kernelmono.dev/components/): Every component in the kit on one page.
+- [Agentic Driven Development](https://www.kernelmono.dev/agentic-driven-development/): How to build or restyle a site with the kit using an AI coding agent.
+- [Forms](https://www.kernelmono.dev/forms/): Fields, a select, radios, switches, date fields and a file picker in working forms, with an export task that streams live output.
+- [Blog](https://www.kernelmono.dev/blog/): Posts by date; each post has a byline, Markdown body text, highlighted code and links to the posts before and after.
+
+## Optional
+
+- [README](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/README.md): What is in the repository, and how to run, test and release the demo.
+- [Repository](https://github.com/danny-englander/agentic-design-kits/tree/main/kernel-mono): The source, in the kernel-mono/ folder of Swiss Minimal's repository, including the demo site in kernel-mono/demo/.
+- [Home](https://www.kernelmono.dev/): The demo's home page, with the slab hero, icon tiles and list rows.
+- [About](https://www.kernelmono.dev/about/): A slab page title and running text.
+- [Type and color](https://www.kernelmono.dev/type-and-color/): Every type style and color token, with contrast ratios.
+- [Beautiful Code](https://www.kernelmono.dev/beautiful-code/): Highlighted code in the kit's colors.

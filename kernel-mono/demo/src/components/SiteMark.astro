@@ -1,0 +1,9 @@
+---
+// The small mark before the site name in the top bar: a prompt on a little slab, black with
+// yellow in light and yellow with black in dark; reversed while the menu is open.
+// Decorative: it sits inside the home link, whose name is the tagline, so it is hidden from
+// assistive tech. Its colors are .site-mark in the kit's kernel-mono.css.
+import Mark from '@agentic-design-kits/kernel-mono/astro/Mark.astro';
+---
+
+<span class="site-mark" aria-hidden="true"><Mark name="prompt" /></span>
