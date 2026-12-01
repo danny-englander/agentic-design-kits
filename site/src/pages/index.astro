@@ -103,8 +103,9 @@ const share = {
   <Hero lead={lead}>
     <Fragment slot="title">Agentic<br />Design<br />Kits</Fragment>
     <p class="hero-lead mt-4">
-      Not a library to copy and paste. A set of rules, and an agent that follows them: what each color
-      is for, which weights to use, where a rule goes, and when not to add anything at all.
+      Not a library to copy and paste. A set of rules, and an agent that follows them. It knows what
+      each color is for and which weights to use. It knows where a rule goes, and when to add nothing
+      at all.
     </p>
     <div class="btn-group mt-8">
       <a class="btn no-underline" href="#kits">See the two kits</a>
@@ -257,8 +258,8 @@ const share = {
             ))
           }
           <p class="max-w-2xl border-t border-rule pt-5">
-            Restyling a site you already have? The agent maps each part of your pages to a kit
-            component, and shows you the map before it changes anything. The prompt is on each kit's
+            Restyling a site you already have? The agent matches each part of your pages to a kit
+            component. It shows you that map before it changes anything. The prompt is on each kit's
             Agentic Driven Development page: <a class="link" href={`${kits[0].agents}#restyle`}>Swiss Minimal</a>
             and <a class="link" href={`${kits[1].agents}#restyle`}>Verdigris</a>.
           </p>
@@ -269,8 +270,8 @@ const share = {
         <div class="min-w-0 sm:pl-[var(--step-inset)]">
           <p class="max-w-2xl">
             Building isn't passing. Look at each page on a phone and a desktop, in light and dark,
-            against the "Do not" list in the kit's DESIGN.md. The kit's accessibility tests catch
-            contrast and labelling problems.
+            against the "Do not" list in the kit's DESIGN.md. The kit's accessibility tests find
+            low contrast and missing labels.
           </p>
         </div>
       </li>
@@ -281,8 +282,8 @@ const share = {
     <h2 class="h2 mb-6" id="made-of">What a kit is made of</h2>
     <CardGrid cards={parts} columns={2} />
     <p class="mt-8 max-w-2xl">
-      An agent that reads the web instead of the repository can start at <a class="link" href="/llms.txt">/llms.txt</a>:
-      a plain-text index of both kits' docs, in the <a class="link" href="https://llmstxt.org/">llms.txt</a> format.
+      An agent that reads the web, not the repository, can start at <a class="link" href="/llms.txt">/llms.txt</a>.
+      It lists both kits' docs as plain text, in the <a class="link" href="https://llmstxt.org/">llms.txt</a> format.
     </p>
   </section>
 
