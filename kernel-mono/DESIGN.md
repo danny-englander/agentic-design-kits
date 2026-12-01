@@ -67,8 +67,8 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
 
 Light is the default. Dark keeps the same roles, with yellow and black trading places.
 
-- Page: `paper` ground (white, or near-black in dark), `ink` text, `h2` and rules, the accent for `h3` and `h4` (`--heading-color`: yellow in dark, ink in light), `muted` for secondary text, `rule` for thin dividers.
-- **Yellow never touches white.** `yellow` reads at 1.5:1 on white, which fails for text and for the 3:1 a focus ring or an icon needs. So in light, yellow sits only on black: the slab's mark, the primary button's text, the current page in the open menu, labels on `bar`. In dark it reads at 12.6:1 on `paper`, so it is text, links, icons and fills too.
+- Page: `paper` ground (white, or near-black in dark), `ink` text, `h2` and rules, the accent for `h3` and `h4` (yellow text in dark; ink on a yellow highlight in light), `muted` for secondary text, `rule` for thin dividers.
+- **Yellow never touches white.** `yellow` reads at 1.5:1 on white, which fails for text and for the 3:1 a focus ring or an icon needs. So in light, yellow sits only on black: the slab's mark, the primary button's text, the highlight behind `h3` and `h4`, the current page in the open menu, labels on `bar`. In dark it reads at 12.6:1 on `paper`, so it is text, links, icons and fills too.
 - **The accent follows that rule.** `accent`, `accent-text` and `accent-ink` are black, black and yellow in light, and yellow, yellow and black in dark. So the focus ring is black in light and yellow in dark, and the primary button (`accent-text` with `accent-ink` text) is black with yellow in light, yellow with black in dark, 13.2:1 either way.
 - **The slab** (`slab`, `slab-ink`, `slab-mark`, `slab-mark-ink`): the hero, a `PageTitle` with `tone="bar"`, and the open menu with the top bar over it. Black with white text and a yellow mark in light; yellow with black text and a black mark in dark.
 - **Dark surfaces stay dark in both themes:** the drawer, a bottom bar and the toast are `bar` with `bar-ink` text. The open menu is the exception: it is the slab, so it turns yellow in dark.
@@ -87,8 +87,8 @@ One family, `--font-sans` and `--font-mono` alike: Martian Mono, falling back to
 | `h2` | Section title, 2rem then 2.75rem from 768px, 800, width 112.5%, line height 1, -0.04em |
 | `title` | A list item's name, 1rem then 1.25rem, 600 |
 | `lead` | Intro paragraph, 1.125rem then 1.25rem from 768px, 300, line height 1.45. A post header's lead is the same style |
-| `h3` | A heading under a section's `h2`: a plain `h3`, or `.h3` on any element. A subheading is always `h3` or `.h3`, never `.title`, which is a name in a list. `size-600` (1.25rem) then `size-700` (1.5rem) from 768px, 600, line height 1.15. In the accent (`--heading-color`): yellow in dark, ink in light |
-| `h4` | A heading a step above body, in any context (`h4` or `.h4`): `size-500` (1.125rem), 600, line height 1.3. In the accent, like `h3` |
+| `h3` | A heading under a section's `h2`: a plain `h3`, or `.h3` on any element. A subheading is always `h3` or `.h3`, never `.title`, which is a name in a list. `size-600` (1.25rem) then `size-700` (1.5rem) from 768px, 600, line height 1.15. In the accent: yellow text in dark; in light, ink on a yellow highlight that hugs the words (`--heading-bg`) |
+| `h4` | A heading a step above body, in any context (`h4` or `.h4`): `size-500` (1.125rem), 600, line height 1.3. In the accent, with the light highlight, like `h3` |
 | `body` | Body copy, 0.9375rem (15px) then 1rem from 768px, 400, line height 1.7. Every paragraph, list item, card summary and post paragraph is set this way: no reading text has a size of its own |
 | `small` | Meta, sublines, counts, 0.875rem (14px), line height 1.5 |
 | `note` | Captions, footnotes and the footer note: `size-200` (0.9375rem), `muted`, line height 1.5 |
