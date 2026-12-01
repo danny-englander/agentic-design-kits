@@ -1,17 +1,17 @@
 // Packs each kit into the file that is published to npm: swiss-minimal.tgz
-// (@agentic-design-kits/swiss-minimal) and verdigris.tgz (@agentic-design-kits/verdigris). The
-// release script attaches both to the GitHub Release, and the Publish workflow
+// (@agentic-design-kits/swiss-minimal), verdigris.tgz (@agentic-design-kits/verdigris) and
+// kernel-mono.tgz (@agentic-design-kits/kernel-mono). The release script attaches them all to the GitHub Release, and the Publish workflow
 // (.github/workflows/publish.yml) packs them again from the tag and publishes them to npm. See
 // "Releases" in TOOLING.md.
-//   npm run pack -- --tag v2026.11.10            writes both files to ./packed
+//   npm run pack -- --tag v2026.11.10            writes every file to ./packed
 //   npm run pack -- --tag v2026.11.10 --out dir  writes them somewhere else
 //
 // Each file holds what the kit's package.json lists under "files", plus its README and the
 // license. Each kit's README here is its kit/README.md, written for someone installing the
 // package: it is the page npmjs.com shows. The READMEs at the repository's root and in
-// verdigris/ are about the repository, and their links only work there. The version is the release's date, and Verdigris's copy depends on the Swiss Minimal
+// verdigris/ and kernel-mono/ are about the repository, and their links only work there. The version is the release's date, and Verdigris's and Kernel Mono's copies depend on the Swiss Minimal
 // of the same release, so one install brings both. To try the files in a site before they are
-// published, install both at once: npm install ./swiss-minimal.tgz ./verdigris.tgz
+// published, install them together: npm install ./swiss-minimal.tgz ./verdigris.tgz (or ./kernel-mono.tgz)
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -25,6 +25,7 @@ const swissMinimal = '@agentic-design-kits/swiss-minimal';
 const kits = [
   { file: 'swiss-minimal', dir: '.', readme: 'kit/README.md' },
   { file: 'verdigris', dir: 'verdigris', readme: 'kit/README.md' },
+  { file: 'kernel-mono', dir: 'kernel-mono', readme: 'kit/README.md' },
 ];
 
 /**
@@ -42,7 +43,7 @@ export function versionFor(tag: string): string {
 /**
  * Each package's llms.txt lists its files for agents, by path. A path that is not in the package
  * stops the pack, so the index can't fall behind. A path that starts with ../swiss-minimal/ is
- * Swiss Minimal's package, installed beside Verdigris's, and is looked up in the repository.
+ * Swiss Minimal's package, installed beside the kit's, and is looked up in the repository.
  */
 function checkIndex(stage: string, file: string) {
   const index = readFileSync(join(stage, 'llms.txt'), 'utf8');
@@ -51,7 +52,7 @@ function checkIndex(stage: string, file: string) {
   if (missing.length) throw new Error(`${file}: llms.txt lists files that are not in the package: ${missing.join(', ')}`);
 }
 
-/** Writes swiss-minimal.tgz and verdigris.tgz for the release `tag` into `out`, and returns their paths. */
+/** Writes each kit's .tgz for the release `tag` into `out`, and returns their paths. */
 export function packKits(tag: string, out: string): string[] {
   const version = versionFor(tag);
   mkdirSync(out, { recursive: true });

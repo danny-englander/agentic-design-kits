@@ -1,11 +1,11 @@
-# Publishes both kits to npm when a release tag is pushed: @agentic-design-kits/swiss-minimal
-# and @agentic-design-kits/verdigris. `npm run release` pushes the tag (see "Releases" in
+# Publishes every kit to npm when a release tag is pushed: @agentic-design-kits/swiss-minimal,
+# @agentic-design-kits/verdigris and @agentic-design-kits/kernel-mono. `npm run release` pushes the tag (see "Releases" in
 # TOOLING.md).
 #
 # There is no npm token. Each package names this workflow as its trusted publisher (on
 # npmjs.com: the package, Settings, Trusted publishing), and npm accepts the publish from
 # GitHub's identity for this run. The file name is part of that setting: renaming this file
-# means setting the trusted publisher again on both packages.
+# means setting the trusted publisher again on every package.
 name: Publish
 
 on:
@@ -39,13 +39,13 @@ jobs:
       # Packing needs nothing installed: scripts/pack.ts only uses Node and npm.
       - run: npm run pack -- --tag "$TAG"
       # The path starts with ./ because npm reads a bare folder/file.tgz as a GitHub user/repo.
-      # Swiss Minimal first: Verdigris depends on the same version of it. A version that is
+      # Swiss Minimal first: Verdigris and Kernel Mono depend on the same version of it. A version that is
       # already on npm is skipped, so a run that failed after the first can be run again.
       # --loglevel verbose makes npm say why it refused GitHub's identity, if it does (the lines
       # marked "oidc"). Without it a refusal only shows as a 404 on the upload.
-      - name: Publish both kits
+      - name: Publish every kit
         run: |
-          for file in swiss-minimal verdigris; do
+          for file in swiss-minimal verdigris kernel-mono; do
             name="@agentic-design-kits/$file"
             version=$(tar -xOzf "packed/$file.tgz" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
             if npm view "$name@$version" version >/dev/null 2>&1; then

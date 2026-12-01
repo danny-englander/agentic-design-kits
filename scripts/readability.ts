@@ -1,7 +1,7 @@
 // Scores the prose of the three sites and the kits' docs with the Flesch-Kincaid grade level,
 // aiming at a sixth-grade reader. It only reports: nothing fails, whatever the scores.
 //   npm run readability                      all three sites and the docs
-//   npm run readability -- demo docs         only some (demo, verdigris, site, docs)
+//   npm run readability -- demo docs         only some (demo, verdigris, kernel-mono, site, docs)
 //   npm run readability -- --build           build the three sites first
 //   npm run readability -- --top 10          list ten hardest sentences per page (default 5)
 //   npm run readability -- --target 8        count sentences above grade 8 (default 6)
@@ -36,11 +36,12 @@ const wanted = args.filter((a, i) => !a.startsWith('--') && !['--top', '--target
 const sources = [
   { key: 'demo', name: 'Swiss Minimal demo', dir: 'demo' },
   { key: 'verdigris', name: 'Verdigris demo', dir: 'verdigris/demo' },
+  { key: 'kernel-mono', name: 'Kernel Mono demo', dir: 'kernel-mono/demo' },
   { key: 'site', name: 'Landing site', dir: 'site' },
   { key: 'docs', name: 'Docs', dir: '' },
 ].filter((s) => wanted.length === 0 || wanted.includes(s.key));
 
-const docs = ['README.md', 'USING.md', 'DESIGN.md', 'COMPONENTS.md'].flatMap((f) => [f, `verdigris/${f}`]);
+const docs = ['README.md', 'USING.md', 'DESIGN.md', 'COMPONENTS.md'].flatMap((f) => [f, `verdigris/${f}`, `kernel-mono/${f}`]);
 
 // --- Code names -----------------------------------------------------------------------------
 // Names of tools, files and tokens are long, or read as letters, and say nothing about how hard
@@ -50,7 +51,7 @@ const docs = ['README.md', 'USING.md', 'DESIGN.md', 'COMPONENTS.md'].flatMap((f)
 const NAMES = [
   'Astro', 'Tailwind', 'TailwindCSS', 'Netlify', 'Vercel', 'Cloudflare', 'GitHub', 'npm', 'npx', 'pnpm',
   'nvm', 'Node', 'JavaScript', 'TypeScript', 'Playwright', 'axe', 'Vale', 'LanguageTool', 'Shiki',
-  'Markdown', 'MDX', 'Verdigris', 'Cormorant', 'Garamond', 'Martian', 'Inter', 'Helvetica',
+  'Markdown', 'MDX', 'Verdigris', 'Kernel', 'Cormorant', 'Garamond', 'Martian', 'Inter', 'Helvetica',
   'Figma', 'Claude', 'Codex', 'Cursor', 'Copilot', 'VoiceOver', 'macOS', 'iOS', 'Safari', 'Chrome',
   'Firefox', 'WebKit', 'Chromium', 'OKLCH', 'oklch',
 ];
