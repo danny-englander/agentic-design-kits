@@ -20,7 +20,8 @@
     "shared:check": "node verdigris/scripts/shared.mjs --check",
     "pack": "node --experimental-strip-types --no-warnings scripts/pack.ts",
     "release": "node --experimental-strip-types --no-warnings scripts/release.ts",
-    "readme-art": "node --experimental-strip-types --no-warnings scripts/readme-art.ts"
+    "readme-art": "node --experimental-strip-types --no-warnings scripts/readme-art.ts",
+    "readability": "node --experimental-strip-types --no-warnings scripts/readability.ts"
   },
   "exports": {
     "./tailwind.css": "./kit/tailwind.css",
@@ -42,5 +43,11 @@
     "astro": { "optional": true },
     "astro-icon": { "optional": true },
     "tailwindcss": { "optional": true }
+  },
+  "devDependencies": {
+    "flesch-kincaid": "^2.0.1",
+    "marked": "^18.4.0",
+    "node-html-parser": "^9.0.7",
+    "syllable": "^5.0.1"
   }
 }
