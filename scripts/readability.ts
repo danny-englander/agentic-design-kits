@@ -144,10 +144,13 @@ const ABBREVIATIONS = /\b(e\.g|i\.e|etc|vs|cf|Mr|Ms|Dr|St|No)\./g;
 // A block is split at . ! ? followed by a space. A block with no closing mark (a heading, a list
 // item) is still one sentence of its own.
 function sentencesOf(block: string): string[] {
-  const kept = block.replace(ABBREVIATIONS, (m) => m.replace(/\./g, '․'));
+  // Inline code is kept whole: a full stop and a space inside it don't end a sentence.
+  const kept = block
+    .replace(ABBREVIATIONS, (m) => m.replace(/\./g, '․'))
+    .replace(/`[^`]*`/g, (m) => m.replace(/\s/g, '⁣'));
   return kept
     .split(/(?<=[.!?…]["'”’)]*)\s+/)
-    .map((s) => s.replace(/․/g, '.').trim())
+    .map((s) => s.replace(/․/g, '.').replace(/⁣/g, ' ').trim())
     .filter((s) => /[a-z]/i.test(s));
 }
 
