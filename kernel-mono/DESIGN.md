@@ -38,8 +38,8 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
 - **Structure is Swiss.** One grid, flat color, square corners, and rules that do real work. Everything else on this page sits on top of that.
 - **One family, one cell.** Martian Mono for everything: headings, text, labels and code. Weight, width and size tell the levels apart, never a second family.
 - **Wide for headings.** Every big line (display, `h2`, page and post titles, menu items) is set at Martian Mono's widest, 112.5% (`--wide`). Body text stays at 100%.
-- **One color, on black.** Yellow (`#f7d117`) is the only color. In dark it is the voice: text, icons, the focus ring, whole slabs. In light it only ever sits on black. See Color.
-- **The slab.** A block of solid color carries the home page's title, a page title on a block and the open menu. Black in light, yellow in dark, with one word on a block of its colors reversed.
+- **One color, on black.** Yellow (`#f7d117`) is the only color. In dark it is the voice: text, icons, the focus ring; whole slabs take a deeper gold (`#cfac00`). In light it only ever sits on black. See Color.
+- **The slab.** A block of solid color carries the home page's title, a page title on a block and the open menu. Black in light, gold in dark, with one word on a block of its colors reversed.
 - **Icons beside words.** Line icons carry the look: tiles, the top bar, metadata. They never carry the meaning alone. See Iconography.
 - **No capitals.** No all-caps text and no small caps, anywhere. See Content and voice.
 - **Flat.** No shadows, gradients or glass. The kit's six round marks stay.
@@ -55,7 +55,7 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
 
   ```html
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-    <style>.s{fill:#0b0b0b}.p{stroke:#f7d117}@media (prefers-color-scheme:dark){.s{fill:#f7d117}.p{stroke:#0b0b0b}}</style>
+    <style>.s{fill:#0b0b0b}.p{stroke:#f7d117}@media (prefers-color-scheme:dark){.s{fill:#cfac00}.p{stroke:#0b0b0b}}</style>
     <rect class="s" width="32" height="32"/>
     <path class="p" d="M8 9.5l6.5 6.5L8 22.5M16.5 22.5h7.5" fill="none" stroke-width="3.25" stroke-linecap="square"/>
   </svg>
@@ -71,8 +71,8 @@ Light is the default. Dark keeps the same roles, with yellow and black trading p
 - **Yellow is never text on white.** `yellow` reads at 1.5:1 on white, which fails for text and for the 3:1 a focus ring or an icon needs. So in light, yellow text and marks sit only on black (the slab's mark, `h3` and `h4` on their black block, the current page in the open menu, labels on `bar`), and yellow as a fill always carries black text (the primary button). In dark it reads at 12.6:1 on `paper`, so it is text, links, icons and fills too.
 - **The accent follows that rule.** `accent`, `accent-text` and `accent-ink` are black, black and yellow in light, and yellow, yellow and black in dark. So the focus ring and links are black in light and yellow in dark.
 - **The primary button is yellow with black text in both themes** (13.2:1), set with Swiss Minimal's `--btn-bg` and `--btn-fg` on `.btn`. In the open menu it takes the slab mark's colors, so it never sits yellow on yellow.
-- **The slab** (`slab`, `slab-ink`, `slab-mark`, `slab-mark-ink`): the hero, a `PageTitle` with `tone="bar"`, and the open menu with the top bar over it. Black with white text and a yellow mark in light; yellow with black text and a black mark in dark.
-- **Dark surfaces stay dark in both themes:** the drawer, a bottom bar and the toast are `bar` with `bar-ink` text. The open menu is the exception: it is the slab, so it turns yellow in dark.
+- **The slab** (`slab`, `slab-ink`, `slab-mark`, `slab-mark-ink`): the hero, a `PageTitle` with `tone="bar"`, and the open menu with the top bar over it. Black with white text and a yellow mark in light; gold (`#cfac00`, deeper than `yellow`, 8.9:1 under black text) with black text and a black mark with yellow text in dark.
+- **Dark surfaces stay dark in both themes:** the drawer, a bottom bar and the toast are `bar` with `bar-ink` text. The open menu is the exception: it is the slab, so it turns gold in dark.
 - Small labels on `bar` are semibold `accent-bright` (yellow), never faded white.
 - List rows fill on hover and when active: `row-hover-bg` / `row-active-bg` with every piece of text in `row-fg`. The active row also gets a 6px `row-edge`, yellow, on its left.
 - **Code colors are the exception.** Highlighted code keeps Swiss Minimal's magenta, teal and orange, only inside `pre` and `code`, each passing 4.5:1 in both themes (5.5:1 and up on white). See CodeBlock in `COMPONENTS.md`.

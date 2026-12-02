@@ -925,7 +925,7 @@ The top of a page: the name in `display`, a `lead` line, and an optional caption
 
 A title banner in place of a hero, for pages that need a name but not an introduction (a list, a form, a settings page): one `h1` across the full width of `.page`.
 
-**Markup.** `<header class="page-title"><h1 class="page-title-text">All work</h1></header>`. Add `page-title--bar` (`tone="bar"` in Astro) to set it on the slab: black with white text in light, yellow with black text in dark, with no rule under it.
+**Markup.** `<header class="page-title"><h1 class="page-title-text">All work</h1></header>`. Add `page-title--bar` (`tone="bar"` in Astro) to set it on the slab: black with white text in light, gold with black text in dark, with no rule under it.
 
 - Bold, tight, `clamp(3rem, 9vw, 7.5rem)`: smaller than `display`, still the biggest thing on the page. A long word wraps instead of pushing the page sideways.
 - Space like a hero's: `space-12` above, a little less below (more from 768px). No rule under it; the section below starts with its own 2px rule.
@@ -1205,7 +1205,7 @@ In Astro, `<PostNav prev={{ title, href }} next={{ title, href }} />` (`PostLink
 
 ## Slab
 
-A block of solid color: the slab. Black in light, yellow in dark. It carries the home page's title (`SlabHero`), a page title on a block (`PageTitle` with `tone="bar"`) and the open menu, with the top bar over it.
+A block of solid color: the slab. Black in light, gold in dark (`#cfac00`, deeper than the yellow type). It carries the home page's title (`SlabHero`), a page title on a block (`PageTitle` with `tone="bar"`) and the open menu, with the top bar over it.
 
 **Markup.** `<div class="slab">…</div>`. Inside, one word may sit on `.slab-mark`: the slab's colors reversed, yellow with black text in light and black with yellow text in dark.
 
