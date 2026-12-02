@@ -132,6 +132,9 @@
    (the open menu) it takes the slab mark's colors, so it never matches the ground. */
 .btn { --btn-bg: var(--yellow); --btn-fg: #0b0b0b; }
 .panel .btn { --btn-bg: var(--slab-mark); --btn-fg: var(--slab-mark-ink); }
+/* The "new" dot is the accent, yellow in dark: on the slab it takes the slab mark's color, so it
+   never sits yellow on gold. */
+:is(.panel, html[data-menu="open"] .topbar) .new-dot { background: var(--slab-mark); }
 
 /* ---------- Type ---------- */
 /* One family for everything, code included (fonts.css sets both). Ligatures stay off: in a
