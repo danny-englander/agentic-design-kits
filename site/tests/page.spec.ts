@@ -75,17 +75,17 @@ test('shows what every kit has, with the number of components from the docs, rou
   await expect(section.locator('.card')).toHaveCount(6);
   await expect(section).toContainText(components);
   // Each card has a button for each kit's page, named with the card's title.
-  await expect(section.getByRole('link', { name: `See them in Swiss Minimal: ${components}` })).toHaveAttribute(
+  await expect(section.getByRole('link', { name: `SM: See them in Swiss Minimal, ${components}` })).toHaveAttribute(
     'href',
     'https://www.swissminimal.ch/components/',
   );
-  await expect(section.getByRole('link', { name: 'See them in Verdigris: Elegant galleries' })).toHaveAttribute(
+  await expect(section.getByRole('link', { name: 'VG: See them in Verdigris, Elegant galleries' })).toHaveAttribute(
     'href',
     'https://www.verdigris.ch/gallery/',
   );
   // Kernel Mono's demo has no gallery, so that card has no Kernel Mono button.
-  await expect(section.getByRole('link', { name: 'See them in Kernel Mono: Elegant galleries' })).toHaveCount(0);
-  await expect(section.getByRole('link', { name: 'See it in Kernel Mono: Beautiful code' })).toHaveAttribute(
+  await expect(section.getByRole('link', { name: 'KM: See them in Kernel Mono, Elegant galleries' })).toHaveCount(0);
+  await expect(section.getByRole('link', { name: 'KM: See it in Kernel Mono, Beautiful code' })).toHaveAttribute(
     'href',
     'https://kernelmono.agenticdesignkits.com/beautiful-code/',
   );
@@ -119,11 +119,11 @@ test('a demo link carries the theme the visitor picked, and only then', async ({
     return opened.at(-1);
   };
   // No choice made: a plain link.
-  expect(await open('See it in Verdigris: Beautiful code')).toBe('https://www.verdigris.ch/beautiful-code/');
+  expect(await open('VG: See it in Verdigris, Beautiful code')).toBe('https://www.verdigris.ch/beautiful-code/');
   // Dark picked with the toggle: the demo is told.
   await page.goto('/');
   await page.getByRole('button', { name: /dark theme/i }).click();
-  expect(await open('See it in Swiss Minimal: Beautiful code')).toBe('https://www.swissminimal.ch/beautiful-code/?theme=dark');
+  expect(await open('SM: See it in Swiss Minimal, Beautiful code')).toBe('https://www.swissminimal.ch/beautiful-code/?theme=dark');
 });
 
 test('the infinity sign keeps flowing, and never moves with Reduce Motion on', async ({ page }) => {
