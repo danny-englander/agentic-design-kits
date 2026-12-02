@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 test('the site name links home, and says so on the home page', async ({ page }) => {
   await page.goto('/forms');
-  const home = page.locator('.topbar').getByRole('link', { name: 'Agentic design kits' });
+  const home = page.locator('.topbar').getByRole('link', { name: 'geek out on Monospace' });
   await expect(home).not.toHaveAttribute('aria-current', /.+/);
   await home.click();
   await expect(page).toHaveURL('/');
