@@ -27,7 +27,7 @@ A kit here is not a library of components to copy and paste. It is a set of rule
 
 Swiss Minimal is the base. Verdigris and Kernel Mono are built on it: each it uses Swiss Minimal's stylesheet, scripts and components as they are, and adds its own tokens, typeface and ornament on top. A fix to a shared component is made once, in Swiss Minimal, and every kit has it.
 
-Each demo site has an Agentic Driven Development page with prompts to start from: [swissminimal.ch/agentic-driven-development](https://www.swissminimal.ch/agentic-driven-development/) and [verdigris.ch/agentic-driven-development](https://www.verdigris.ch/agentic-driven-development/).
+Each demo site has an Agentic Driven Development page with prompts to start from: [swissminimal.ch/agentic-driven-development](https://www.swissminimal.ch/agentic-driven-development/), [verdigris.ch/agentic-driven-development](https://www.verdigris.ch/agentic-driven-development/) and [kernelmono.agenticdesignkits.com/agentic-driven-development](https://kernelmono.agenticdesignkits.com/agentic-driven-development/).
 
 ## What a kit is made of
 

@@ -2,13 +2,14 @@ import type { Card } from '@agentic-design-kits/swiss-minimal/types';
 
 const repo = 'https://github.com/danny-englander/agentic-design-kits';
 
-/** The two kits, in the order the page lists them. */
+/** The kits, in the order the page lists them. `code` is the initials on each kit's oval badge. */
 export const kits = [
   {
     name: 'Swiss Minimal',
     href: 'https://www.swissminimal.ch',
     agents: 'https://www.swissminimal.ch/agentic-driven-development/',
     pkg: 'swiss-minimal',
+    code: 'SM',
     // The demo's newSitePrompt (demo/src/data/prompts.ts): keep the two in step.
     prompt: `Start a new Astro site with the Swiss Minimal design kit.
 Follow "Starting a new site with the kit" in ${repo}/blob/main/USING.md
@@ -24,6 +25,7 @@ Add an AGENTS.md for the site that points at the kit's docs.`,
     href: 'https://www.verdigris.ch',
     agents: 'https://www.verdigris.ch/agentic-driven-development/',
     pkg: 'verdigris',
+    code: 'VG',
     // The demo's newSitePrompt (verdigris/demo/src/data/prompts.ts): keep the two in step.
     prompt: `Start a new Astro site with the Verdigris design kit.
 Follow "Starting a new site with the kit" in ${repo}/blob/main/verdigris/USING.md
@@ -33,6 +35,22 @@ Add an AGENTS.md for the site that points at the kit's docs.`,
       "Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. Light and dark modes are built in, following the visitor's system setting or a toggle.",
     // paper, ink, verdigris, copper
     swatches: ['#f2ede1', '#10201f', '#328f6c', '#b0612f'],
+  },
+  {
+    name: 'Kernel Mono',
+    href: 'https://kernelmono.agenticdesignkits.com',
+    agents: 'https://kernelmono.agenticdesignkits.com/agentic-driven-development/',
+    pkg: 'kernel-mono',
+    code: 'KM',
+    // The demo's newSitePrompt (kernel-mono/demo/src/data/prompts.ts): keep the two in step.
+    prompt: `Start a new Astro site with the Kernel Mono design kit.
+Follow "Starting a new site with the kit" in ${repo}/blob/main/kernel-mono/USING.md
+Pages: Home, Notes, About and Contact.
+Add an AGENTS.md for the site that points at the kit's docs.`,
+    description:
+      "Swiss Minimal's strict grid, set in one monospace, Martian Mono, in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. Light and dark modes are built in, following the visitor's system setting or a toggle.",
+    // paper, ink, yellow, the dark slab's gold
+    swatches: ['#ffffff', '#0b0b0b', '#f7d117', '#cfac00'],
   },
 ];
 
@@ -92,9 +110,10 @@ export const componentCount = {
   verdigris: sections('../../../verdigris/COMPONENTS.md'),
 };
 
-/** What both kits show off. Each has a page of the same name in both demos, at `path`; `see` starts
-    each button's text ("See it in Swiss Minimal"). */
-export const highlights = [
+/** What the kits show off. Each has a page of the same name in the demos, at `path`; `see` starts
+    each button's text ("See it in Swiss Minimal"). `skip` lists the kits whose demo has no such
+    page (Kernel Mono's demo is the lean one, with no gallery). */
+export const highlights: { title: string; path: string; see: string; summary: string; skip?: string[] }[] = [
   {
     title: 'Beautiful code',
     path: '/beautiful-code/',
@@ -112,6 +131,7 @@ export const highlights = [
   {
     title: 'Elegant galleries',
     path: '/gallery/',
+    skip: ['kernel-mono'],
     see: 'See them',
     summary:
       'Artwork shown whole, in columns or in rows of one height. Each image has alt text and a caption.',

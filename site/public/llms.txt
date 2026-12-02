@@ -2,7 +2,7 @@
 
 > Design kits your AI agent can implement, for Astro and Tailwind v4. Each kit is a set of rules written for AI coding agents to read and build from, not a library of components to copy and paste.
 
-There are two kits. Both come from npm under the `@agentic-design-kits` scope, and each has its own llms.txt with the full list of its files. Agents: pick a kit, read its llms.txt, then start with its USING.md. USING.md covers the two tasks most people bring, starting a new site with the kit and restyling an existing site, and says which other files to read for each one. It also comes with the npm package.
+The kits below all come from npm under the `@agentic-design-kits` scope, and each has its own llms.txt with the full list of its files. Agents: pick a kit, read its llms.txt, then start with its USING.md. USING.md covers the two tasks most people bring, starting a new site with the kit and restyling an existing site, and says which other files to read for each one. It also comes with the npm package.
 
 ## Swiss Minimal
 
@@ -22,7 +22,16 @@ Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with 
 - [Demo](https://www.verdigris.ch): A site built with the kit, showing every component.
 - [Agentic Driven Development](https://www.verdigris.ch/agentic-driven-development/): Prompts to start from when building or restyling a site with the kit.
 
+## Kernel Mono
+
+Swiss Minimal's strict grid, set in one monospace, Martian Mono, in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. Light and dark modes are built in. Install with `npm install @agentic-design-kits/kernel-mono`; Swiss Minimal, which it is built on, is installed with it.
+
+- [llms.txt](https://kernelmono.agenticdesignkits.com/llms.txt): Every doc and kit file for Kernel Mono, with what each is for.
+- [USING.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/USING.md): Starting a new site with the kit, or restyling an existing one. Start here.
+- [Demo](https://kernelmono.agenticdesignkits.com): A site built with the kit, showing every component.
+- [Agentic Driven Development](https://kernelmono.agenticdesignkits.com/agentic-driven-development/): Prompts to start from when building or restyling a site with the kit.
+
 ## Optional
 
-- [GitHub](https://github.com/danny-englander/agentic-design-kits): The repository holding both kits, their demos and this site.
-- [npm](https://www.npmjs.com/org/agentic-design-kits): Both packages.
+- [GitHub](https://github.com/danny-englander/agentic-design-kits): The repository holding every kit, their demos and this site.
+- [npm](https://www.npmjs.com/org/agentic-design-kits): Every kit's package.
