@@ -87,12 +87,24 @@ export const braceBands = [left, right].flatMap((s) => [band(s, 10, REACH, 22), 
 /** Path data, at rest: what the page draws at first. */
 export const bracePaths = braceBands.map((b) => b());
 
-// The view box: the strands' bounds, with the same margin on every side.
+// The strands' bounds, with the same margin on every side.
 const MARGIN = 6;
 const nums = bracePaths.join(' ').match(/-?\d+(\.\d+)?/g)!.map(Number);
 const xs = nums.filter((_, i) => i % 2 === 0);
 const ys = nums.filter((_, i) => i % 2 === 1);
 const [x0, y0] = [Math.min(...xs) - MARGIN, Math.min(...ys) - MARGIN];
-export const braceViewBox = [x0, y0, Math.max(...xs) + MARGIN - x0, Math.max(...ys) + MARGIN - y0]
-  .map((v) => Math.round(v))
-  .join(' ');
+const [w, h] = [Math.max(...xs) + MARGIN - x0, Math.max(...ys) + MARGIN - y0];
+
+// The art is a pair of braces facing each other across a gap: one as drawn, point up, and its
+// mirror under it, point down. Lying down, for under the hero's text, the pair is wide; stood up,
+// turned a quarter left, it is { }, for beside the text. Each layout is a view box and two
+// transforms, one per brace, that place the same paths.
+const GAP = 44;
+const mirror = `matrix(1 0 0 -1 0 ${(2 * y0 + 2 * h + GAP).toFixed(1)})`; // the lower brace, flipped
+const stand = `matrix(0 -1 1 0 ${(-y0).toFixed(1)} ${(x0 + w).toFixed(1)})`; // a quarter turn left
+const box = (...v: number[]) => v.map((n) => n.toFixed(1)).join(' ');
+
+/** Lying down, one brace over the other: for under the text. */
+export const braceLying = { viewBox: box(x0, y0, w, 2 * h + GAP), braces: ['', mirror] };
+/** Stood up, { }: for beside the text. */
+export const braceStanding = { viewBox: box(0, 0, 2 * h + GAP, w), braces: [stand, `${stand} ${mirror}`] };
