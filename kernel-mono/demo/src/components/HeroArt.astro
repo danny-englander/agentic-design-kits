@@ -1,0 +1,55 @@
+---
+// The home page hero's art, for SlabHero's `art` slot: a curly brace laid on its side, drawn as
+// engraved line work, bands of wavy strands that cross into a guilloché lattice (brace.ts). It is
+// in the slab mark's color: yellow on the black slab in light, black on the gold slab in dark.
+// Decorative: the h1 names the site, so it is hidden from assistive tech.
+import { bracePaths, braceViewBox } from './brace.ts';
+---
+
+<svg class="slab-hero-art" viewBox={braceViewBox} aria-hidden="true" focusable="false">
+  {bracePaths.map((d) => <path d={d} />)}
+</svg>
+
+<script>
+  // The brace's flow, as the landing site's infinity sign does it: each stroke stays put while the
+  // lattice inside slides along it, in from both hooked ends to meet at the point, for as long as
+  // the art is on screen. It eases in and out rather than jumping, rests while scrolled out of
+  // view, and never moves with Reduce Motion on.
+  import { braceBands } from './brace.ts';
+
+  const svg = document.querySelector<SVGSVGElement>('.slab-hero-art');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (svg) {
+    const paths = [...svg.querySelectorAll('path')];
+    const SPEED = 6; // units a second the crests travel, at full speed
+    const EASE = 500; // ms for the speed to get most of the way to its target
+    let s = 0;
+    let speed = 0; // 0 to 1
+    let target = 0;
+    let last = 0;
+    let frame = 0;
+    let inView = false;
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 100);
+      last = now;
+      speed += (target - speed) * (1 - Math.exp(-dt / EASE));
+      s += (SPEED * speed * dt) / 1000;
+      braceBands.forEach((band, i) => paths[i].setAttribute('d', band(s)));
+      frame = target === 0 && speed < 0.01 ? 0 : requestAnimationFrame(tick);
+    };
+    const update = () => {
+      target = inView && !reduce.matches ? 1 : 0;
+      if (target && !frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    }).observe(svg);
+    reduce.addEventListener('change', update);
+  }
+</script>

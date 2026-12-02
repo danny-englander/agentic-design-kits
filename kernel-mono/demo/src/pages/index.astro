@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Row from '@agentic-design-kits/kernel-mono/astro/Row.astro';
 import Section from '@agentic-design-kits/kernel-mono/astro/Section.astro';
 import SlabHero from '@agentic-design-kits/kernel-mono/astro/SlabHero.astro';
+import HeroArt from '../components/HeroArt.astro';
 import Tiles from '@agentic-design-kits/kernel-mono/astro/Tiles.astro';
 import Cta from '@agentic-design-kits/kernel-mono/astro/Cta.astro';
 import CardGrid from '@agentic-design-kits/kernel-mono/astro/CardGrid.astro';
@@ -57,7 +58,9 @@ const cards = [featured, ...rest].filter((post) => post !== undefined).slice(0, 
     title="Kernel"
     mark="Mono"
     lead="A design kit your AI agent can implement: one monospace, black and white, one yellow, and icons that carry the way."
-  />
+  >
+    <HeroArt slot="art" />
+  </SlabHero>
 
   <Tiles class="mb-16" tiles={[...tiles]} label="Sections" />
 
