@@ -58,19 +58,47 @@ html { scroll-padding-top: 6.75rem; }
 :root[data-theme="dark"] .kit-btn--verdigris { border-color: #3fc9c4; }
 :root[data-theme="dark"] .kit-btn--kernel-mono { border-color: #f7d117; }
 
-/* Each kit's mark in the list of kits: its initials in the oval badge, in that kit's own colors,
-   light and dark, so it reads as that kit's at a glance: Swiss Minimal's and Verdigris's primary
-   button, and Kernel Mono's slab (black in light, gold in dark) with the slab's text. Content,
-   like the swatches, so set as values. Every pair is 4.5:1 or more. */
-.ellipse.kit-badge { --el-bg: var(--b-bg); --el-fg: var(--b-fg); border-color: var(--b-bg); }
-.kit-badge--swiss-minimal { --b-bg: #cc2812; --b-fg: #ffffff; }
-.kit-badge--verdigris { --b-bg: #256a50; --b-fg: #ffffff; }
-.kit-badge--kernel-mono { --b-bg: #0b0b0b; --b-fg: #ffffff; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .kit-badge--swiss-minimal { --b-bg: #ff4b2b; --b-fg: #0c0c0c; }
-  :root:not([data-theme="light"]) .kit-badge--verdigris { --b-bg: #51c297; --b-fg: #0b1716; }
-  :root:not([data-theme="light"]) .kit-badge--kernel-mono { --b-bg: #cfac00; --b-fg: #0b0b0b; }
+/* Each kit's mark: its initials in the oval badge, in that kit's own colors, light and dark, so it
+   reads as that kit's at a glance: Swiss Minimal's and Verdigris's primary button, and Kernel
+   Mono's slab (black in light, gold in dark) with the slab's text. Content, like the swatches, so
+   set as values, once, here. Every pair is 4.5:1 or more. */
+:root {
+  --kit-sm-bg: #cc2812; --kit-sm-fg: #ffffff;
+  --kit-vg-bg: #256a50; --kit-vg-fg: #ffffff;
+  --kit-km-bg: #0b0b0b; --kit-km-fg: #ffffff;
 }
-:root[data-theme="dark"] .kit-badge--swiss-minimal { --b-bg: #ff4b2b; --b-fg: #0c0c0c; }
-:root[data-theme="dark"] .kit-badge--verdigris { --b-bg: #51c297; --b-fg: #0b1716; }
-:root[data-theme="dark"] .kit-badge--kernel-mono { --b-bg: #cfac00; --b-fg: #0b0b0b; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kit-sm-bg: #ff4b2b; --kit-sm-fg: #0c0c0c;
+    --kit-vg-bg: #51c297; --kit-vg-fg: #0b1716;
+    --kit-km-bg: #cfac00; --kit-km-fg: #0b0b0b;
+  }
+}
+:root[data-theme="dark"] {
+  --kit-sm-bg: #ff4b2b; --kit-sm-fg: #0c0c0c;
+  --kit-vg-bg: #51c297; --kit-vg-fg: #0b1716;
+  --kit-km-bg: #cfac00; --kit-km-fg: #0b0b0b;
+}
+/* In the list of kits and the key under Kit features: the kit's Ellipse badge. */
+.ellipse.kit-badge { --el-bg: var(--b-bg); --el-fg: var(--b-fg); border-color: var(--b-bg); }
+.kit-badge--swiss-minimal { --b-bg: var(--kit-sm-bg); --b-fg: var(--kit-sm-fg); }
+.kit-badge--verdigris { --b-bg: var(--kit-vg-bg); --b-fg: var(--kit-vg-fg); }
+.kit-badge--kernel-mono { --b-bg: var(--kit-km-bg); --b-fg: var(--kit-km-fg); }
+/* In the footer: the same badge before each kit's link. The shared Footer draws its links as
+   plain text, so the badge is drawn here, found by the link's address, in the Ellipse's shape at
+   the 14px floor. Its initials are hidden from screen readers (the "/ ''" alt text): the link's
+   name stays the kit's. */
+.site-footer-links :is(a[href^="https://www.swissminimal.ch"], a[href^="https://www.verdigris.ch"], a[href^="https://kernelmono.agenticdesignkits.com"])::before {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 2em; min-width: 3em; margin-right: 0.5rem; padding: 0 0.7em;
+  border-radius: 50%;
+  background: var(--b-bg); color: var(--b-fg);
+  font-size: var(--size-100); font-weight: var(--weight-strong); letter-spacing: var(--badge-tracking);
+  vertical-align: middle; text-decoration: none;
+}
+.site-footer-links a[href^="https://www.swissminimal.ch"] { --b-bg: var(--kit-sm-bg); --b-fg: var(--kit-sm-fg); }
+.site-footer-links a[href^="https://www.verdigris.ch"] { --b-bg: var(--kit-vg-bg); --b-fg: var(--kit-vg-fg); }
+.site-footer-links a[href^="https://kernelmono.agenticdesignkits.com"] { --b-bg: var(--kit-km-bg); --b-fg: var(--kit-km-fg); }
+.site-footer-links a[href^="https://www.swissminimal.ch"]::before { content: "SM" / ""; }
+.site-footer-links a[href^="https://www.verdigris.ch"]::before { content: "VG" / ""; }
+.site-footer-links a[href^="https://kernelmono.agenticdesignkits.com"]::before { content: "KM" / ""; }
