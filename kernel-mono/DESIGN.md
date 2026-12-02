@@ -148,6 +148,7 @@ Photos, artwork, screenshots and product shots are welcome. The test is whether 
 
 - Short and purposeful: 150ms hover swaps, 400 to 550ms slides with `--ease-out` (`cubic-bezier(0.22, 1, 0.36, 1)`).
 - Only the activity indicator, the spinner, the panel and drawer, a dialog, accordions and panel tabs, an overlong title, the jump flash and a cursor move. A title scrolls three rounds at most, then stops. A blinking cursor blinks three times, then holds still.
+- **One exception: the hero's art.** Drawn art in `SlabHero`'s `art` slot may move for as long as it is on screen, the way the landing site's infinity sign does: slowly (a crest takes about 40 seconds to travel the demo's braces from hook to point), easing in and out rather than starting or stopping at once, resting while scrolled out of view, and never moving with Reduce Motion on. Its script checks `prefers-reduced-motion` itself, since `theme.css` can't stop a redrawn path. Nothing else loops, and nothing with text in it.
 - Hover labels wait 350ms before they show, so passing the pointer over the top bar doesn't flicker them.
 - Always honor `prefers-reduced-motion`; `theme.css` switches slides, fades and loops off.
 
