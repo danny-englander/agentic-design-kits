@@ -95,16 +95,22 @@ const ys = nums.filter((_, i) => i % 2 === 1);
 const [x0, y0] = [Math.min(...xs) - MARGIN, Math.min(...ys) - MARGIN];
 const [w, h] = [Math.max(...xs) + MARGIN - x0, Math.max(...ys) + MARGIN - y0];
 
-// The art is a pair of braces facing each other across a gap: one as drawn, point up, and its
-// mirror under it, point down. Lying down, for under the hero's text, the pair is wide; stood up,
-// turned a quarter left, it is { }, for beside the text. Each layout is a view box and two
-// transforms, one per brace, that place the same paths.
+// The art is a pair of braces facing each other: one as drawn, point up, and its mirror, point
+// down. Beside the hero's text the pair stands up, turned a quarter left, as { }. Under it, on a
+// narrower screen, the two lie one above the lead and one below it, framing it: each its own
+// drawing, so the text between them can be any height. Each drawing is a view box and a transform
+// per brace that places the same paths.
 const GAP = 44;
-const mirror = `matrix(1 0 0 -1 0 ${(2 * y0 + 2 * h + GAP).toFixed(1)})`; // the lower brace, flipped
+const flip = (top: number) => `matrix(1 0 0 -1 0 ${(2 * top + h).toFixed(1)})`; // a brace turned point down, in place
 const stand = `matrix(0 -1 1 0 ${(-y0).toFixed(1)} ${(x0 + w).toFixed(1)})`; // a quarter turn left
 const box = (...v: number[]) => v.map((n) => n.toFixed(1)).join(' ');
 
-/** Lying down, one brace over the other: for under the text. */
-export const braceLying = { viewBox: box(x0, y0, w, 2 * h + GAP), braces: ['', mirror] };
 /** Stood up, { }: for beside the text. */
-export const braceStanding = { viewBox: box(0, 0, 2 * h + GAP, w), braces: [stand, `${stand} ${mirror}`] };
+export const braceStanding = { viewBox: box(0, 0, 2 * h + GAP, w), braces: [stand, `${stand} ${flip(y0 + (h + GAP) / 2)}`] };
+/** One brace, point up: above the lead. */
+export const braceAbove = { viewBox: box(x0, y0, w, h), braces: [''] };
+/** Its mirror, point down: below the lead. */
+export const braceBelow = { viewBox: box(x0, y0, w, h), braces: [flip(y0)] };
+/** How far each brace's hooks reach past its bar toward the lead, as a share of its width: the
+    lead tucks between them by that much. The bar runs along y = 80. */
+export const braceHook = (y0 + h - (80 + REACH)) / w;

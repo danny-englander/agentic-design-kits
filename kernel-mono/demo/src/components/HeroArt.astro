@@ -1,20 +1,22 @@
 ---
 // The home page hero's art, for SlabHero's `art` slot: a pair of curly braces facing each other,
 // drawn as engraved line work, bands of wavy strands that cross into a guilloché lattice
-// (brace.ts). Two drawings of the same pair: stood up, { }, beside the text on a wide screen, and
-// lying down, one over the other, under it on a narrower one; the kit's CSS shows the one that
-// fits. In the slab mark's color: yellow on the black slab in light, black on the gold slab in
-// dark. Decorative: the h1 names the site, so it is hidden from assistive tech.
-import { bracePaths, braceLying, braceStanding } from './brace.ts';
+// (brace.ts). Beside the text on a wide screen the pair stands up, { }; under it on a narrower one
+// the two lie one above the lead and one below it, framing it. The kit's CSS shows the drawings
+// that fit and tucks the lead between the hooks by --art-tuck. In the slab mark's color: yellow on
+// the black slab in light, black on the gold slab in dark. Decorative: the h1 names the site, so it
+// is hidden from assistive tech.
+import { bracePaths, braceStanding, braceAbove, braceBelow, braceHook } from './brace.ts';
 
-const layouts = [
+const drawings = [
   { cls: 'slab-hero-art--beside', ...braceStanding },
-  { cls: 'slab-hero-art--under', ...braceLying },
+  { cls: 'slab-hero-art--above-lead', ...braceAbove },
+  { cls: 'slab-hero-art--below-lead', ...braceBelow },
 ];
 ---
 
 {
-  layouts.map(({ cls, viewBox, braces }) => (
+  drawings.map(({ cls, viewBox, braces }) => (
     <svg class={`slab-hero-art ${cls}`} viewBox={viewBox} aria-hidden="true" focusable="false">
       {braces.map((transform) => (
         <g transform={transform || undefined}>
@@ -27,11 +29,13 @@ const layouts = [
   ))
 }
 
+<style is:global set:html={`.slab-hero { --art-tuck: ${braceHook.toFixed(3)}; }`}></style>
+
 <script>
   // The braces' flow, as the landing site's infinity sign does it: each stroke stays put while the
   // lattice inside slides along it, in from both hooked ends to meet at the point, for as long as
   // the art is on screen. It eases in and out rather than jumping, rests while scrolled out of
-  // view, and never moves with Reduce Motion on. Only the drawing on show is redrawn.
+  // view, and never moves with Reduce Motion on. Only the drawings on show are redrawn.
   import { braceBands } from './brace.ts';
 
   const svgs = [...document.querySelectorAll<SVGSVGElement>('.slab-hero-art')];
@@ -51,11 +55,12 @@ const layouts = [
       last = now;
       speed += (target - speed) * (1 - Math.exp(-dt / EASE));
       s += (SPEED * speed * dt) / 1000;
-      const shown = svgs.find((svg) => svg.getClientRects().length);
-      if (shown) {
-        const d = braceBands.map((band) => band(s));
-        shown.querySelectorAll<SVGPathElement>('path').forEach((p) => p.setAttribute('d', d[Number(p.dataset.band)]));
-      }
+      const d = braceBands.map((band) => band(s));
+      svgs
+        .filter((svg) => svg.getClientRects().length)
+        .forEach((svg) =>
+          svg.querySelectorAll<SVGPathElement>('path').forEach((p) => p.setAttribute('d', d[Number(p.dataset.band)])),
+        );
       frame = target === 0 && speed < 0.01 ? 0 : requestAnimationFrame(tick);
     };
     const update = () => {
