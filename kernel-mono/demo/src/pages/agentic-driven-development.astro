@@ -5,6 +5,7 @@ import NumCircle from '@agentic-design-kits/kernel-mono/astro/NumCircle.astro';
 import Asks from '../components/Asks.astro';
 import { repo, doc, newSitePrompt, requests, skillCommand } from '../data/prompts';
 import Command from '../components/Command.astro';
+import Prompt from '../components/Prompt.astro';
 
 // A starting AGENTS.md for a site built on the kit. Kept short: it points at the kit's own docs.
 const siteAgents = `# Notes for AI agents
@@ -70,7 +71,7 @@ Start with the survey, and show me the map of our pages to kit components before
           <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={2} class="text-xl" />Describe your site</h3>
           <div class="min-w-0 sm:pl-[var(--step-inset)] [&>p]:mb-5">
             <p>Name the pages and the accent. The agent sets up Astro with Tailwind, installs the kit from npm and builds each page from the components.</p>
-            <pre class="pre--wrap mb-6"><code>{newSitePrompt}</code></pre>
+            <pre class="pre--wrap mb-6"><code><Prompt text={newSitePrompt} /></code></pre>
             <details class="page-acc scroll-mt-28" id="restyle">
               <summary>
                 <span>

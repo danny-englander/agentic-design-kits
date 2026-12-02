@@ -11,6 +11,7 @@ import { getIndex, href } from '../data/blog';
 import Asks from '../components/Asks.astro';
 import { newSitePrompt, requests, skillCommand } from '../data/prompts';
 import Command from '../components/Command.astro';
+import Prompt from '../components/Prompt.astro';
 
 const principles = [
   { title: 'One family, one cell', meta: 'Martian Mono for text, headings and code alike' },
@@ -88,8 +89,8 @@ const cards = [featured, ...rest].filter((post) => post !== undefined).slice(0, 
     <p class="mb-5 max-w-2xl">Install the skill once, in Claude Code, Cursor or any agent that takes skills:</p>
     <pre class="pre--bar pre--wrap mb-8"><code><Command cmd={skillCommand} /></code></pre>
     <p class="mb-5 max-w-2xl">Then describe your site to the agent. Start from this prompt, and change the pages to suit:</p>
-    <pre class="pre--wrap mb-5"><code data-prompt>{newSitePrompt}</code></pre>
-    <button type="button" class="btn-outline" data-copy-prompt>Copy prompt</button>
+    <pre class="pre--wrap mb-5"><code data-prompt><Prompt text={newSitePrompt} /></code></pre>
+    <button type="button" class="btn" data-copy-prompt>Copy prompt</button>
     <h3 class="h3 mt-12 mb-3">Keep prompting in plain words</h3>
     <p class="mb-5 max-w-2xl">Each page or feature after that is another request. The agent knows which component fits:</p>
     <Asks class="mb-5 max-w-4xl" requests={requests.slice(0, 4)} />
