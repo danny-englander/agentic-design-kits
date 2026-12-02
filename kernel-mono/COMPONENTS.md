@@ -1,6 +1,6 @@
 # Kernel Mono components
 
-Markup and rules for each component. Kernel Mono uses Swiss Minimal's components as they are: their classes live in Swiss Minimal's `theme.css`, and `kit/kernel-mono.css` sets the type, colors and sizes through tokens (14px floor; 400, 600 and 800; every big heading at width 112.5%; no capitals anywhere). Where a note below gives a size, read it as that token's role; the values are in `tokens.json`. Kernel Mono's own parts are in the sections at the end: Slab, SlabHero, Tiles, Mark and SiteMark. A Tailwind site loads everything through `@agentic-design-kits/kernel-mono/tailwind.css`. Where these notes name a shared file as `kit/panel.js` or `kit/astro/Hero.astro`, it is Swiss Minimal's, and a site imports it as `@agentic-design-kits/kernel-mono/panel.js` or `@agentic-design-kits/kernel-mono/astro/Hero.astro`. Add Tailwind utilities beside a kit class for layout and spacing (`class="field mb-7"`); the utility wins.
+Markup and rules for each component. Kernel Mono uses Swiss Minimal's components as they are: their classes live in Swiss Minimal's `theme.css`, and `kit/kernel-mono.css` sets the type, colors and sizes through tokens (14px floor; 400, 600 and 800; every big heading at width 112.5%; no capitals anywhere). Where a note below gives a size, read it as that token's role; the values are in `tokens.json`. Kernel Mono's own parts are in the sections at the end: Slab, SlabHero, Tiles, Mark, SiteMark and Terminal. A Tailwind site loads everything through `@agentic-design-kits/kernel-mono/tailwind.css`. Where these notes name a shared file as `kit/panel.js` or `kit/astro/Hero.astro`, it is Swiss Minimal's, and a site imports it as `@agentic-design-kits/kernel-mono/panel.js` or `@agentic-design-kits/kernel-mono/astro/Hero.astro`. Add Tailwind utilities beside a kit class for layout and spacing (`class="field mb-7"`); the utility wins.
 
 ## TopBar
 
@@ -1085,6 +1085,8 @@ In Astro, `<PostFeature post={post} image={art} alt="What it shows" />`, with th
 - Split crops the image square (`.media--1x1`); wide crops it 16:9 (`.media--16x9`) and adds `post-feature--wide` to the article, which also gives the summary a longer measure. Either way it loads eagerly, like a hero's. Give wide a landscape original and split a square or portrait one, so the crop takes little.
 - Only one per page. Don't repeat the featured post in the list below it.
 
+**In Kernel Mono** the feature sits on the slab, like the home page's `SlabHero`: across the page on a phone, black in light and gold in dark, with the label and the button in the slab mark's colors and the meta in `slab-ink`. Its media is a `Terminal` showing the post's first paragraph, so a post needs no cover to be featured: `<PostFeature post={post}><Terminal slot="media" title="slug.md" command="head slug.md"><p>…</p></Terminal></PostFeature>`. An image still works.
+
 **Other media.** `image` and `alt` are optional. To show something other than a raster image, such as an SVG that follows the theme, leave them out and fill the `media` slot: `<PostFeature post={post}><svg slot="media" …></svg></PostFeature>`. Keep it square, or 16:9 with `layout="wide"`, and give it its own text alternative if it says anything.
 
 ## Pager
@@ -1265,3 +1267,21 @@ import Mark from '@agentic-design-kits/kernel-mono/astro/Mark.astro';
 
 The small mark before the site's name in the top bar: a `>_` prompt (`Mark name="prompt"`) on a square of the slab's colors, `.site-mark`. While the menu is open it reverses, so it shows on the slab. It goes in `BaseLayout`'s `mark` slot and is `aria-hidden`: the link's name is the site's name.
 
+## Terminal
+
+A small terminal window in the slab mark's colors (yellow with black text in light, black with yellow text in dark): a title bar, a prompt line with a command, the output, and a prompt with a block cursor. The featured post's media; it reads on the slab and on the page.
+
+```astro
+---
+import Terminal from '@agentic-design-kits/kernel-mono/astro/Terminal.astro';
+---
+<Terminal title="one-cell.md" command="head one-cell.md">
+  <p>Most kits pair a text face with a monospace for code.</p>
+</Terminal>
+```
+
+- `command` is the prompt line, without the `$`; `title` (optional) is a file name or a path in the title bar. The slot is the output: a paragraph or two of real text, read by screen readers. The title bar, the prompt lines and the cursor are `aria-hidden`.
+- The cursor blinks three times, then holds still; with reduced motion it never blinks.
+- Text in it is `size-100`, the floor.
+
+**Don't.** Use it for code a reader should copy: that is a `pre` block. Or put more than a few lines in it.

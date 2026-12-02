@@ -16,7 +16,7 @@ This file is the index of what the npm package holds (`node_modules/@agentic-des
 
 - [kit/tailwind.css](kit/tailwind.css): The one stylesheet a Tailwind v4 site imports, as `@agentic-design-kits/kernel-mono/tailwind.css`. It loads Swiss Minimal's, then Kernel Mono's typeface and theme.
 - [kit/kernel-mono.css](kit/kernel-mono.css): Everything that makes this Kernel Mono: token overrides, type, the slab, the square icon buttons and the tiles.
-- [kit/astro/](kit/astro/): The components written for Kernel Mono: BaseLayout, Mark (the line icons), SlabHero and Tiles. Every other component is Swiss Minimal's, imported as `@agentic-design-kits/kernel-mono/astro/Name.astro`.
+- [kit/astro/](kit/astro/): The components written for Kernel Mono: BaseLayout, Mark (the line icons), SlabHero, Terminal and Tiles. Every other component is Swiss Minimal's, imported as `@agentic-design-kits/kernel-mono/astro/Name.astro`.
 - [theme.css](../swiss-minimal/kit/theme.css): Swiss Minimal's stylesheet, which Kernel Mono builds on: the shared tokens, base styles and component classes.
 - [kit/example.html](kit/example.html): A one-page example without Astro or Tailwind.
 

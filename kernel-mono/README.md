@@ -28,7 +28,7 @@ Swiss Minimal comes with it. To update, run `npm update`. Versions follow the re
 - [`USING.md`](USING.md): notes for AI agents on starting a new site with the kit and restyling an existing one. It comes with the npm package.
 - [`llms.txt`](llms.txt): the index of the npm package's files for AI agents. (The demo site serves its own, from `demo/public/`.)
 - [`AGENTS.md`](AGENTS.md): notes for AI agents (also `CLAUDE.md`) on working on this repository.
-- [`kit/`](kit): [`README.md`](kit/README.md) (the package's page on npm), and what makes this Kernel Mono: `tailwind.css`, `kernel-mono.css`, `fonts.css` and the components written here (`BaseLayout`, `Mark`, `SlabHero`, `Tiles`). `kit/shared/` passes on Swiss Minimal's components and scripts, so a site imports all of them from `@agentic-design-kits/kernel-mono`.
+- [`kit/`](kit): [`README.md`](kit/README.md) (the package's page on npm), and what makes this Kernel Mono: `tailwind.css`, `kernel-mono.css`, `fonts.css` and the components written here (`BaseLayout`, `Mark`, `SlabHero`, `Terminal`, `Tiles`). `kit/shared/` passes on Swiss Minimal's components and scripts, so a site imports all of them from `@agentic-design-kits/kernel-mono`.
 - [`fonts/`](fonts): Martian Mono (SIL OFL 1.1): the variable WOFF2 that sites load, and the static OTFs in `fonts/otf/` for design tools such as Affinity Designer. The OTFs stay out of the npm package.
 - [`demo/`](demo): a small Astro site that uses every component. It installs the kit as the `@agentic-design-kits/kernel-mono` package, through the npm workspace in the repository's root [`package.json`](../package.json).
 
