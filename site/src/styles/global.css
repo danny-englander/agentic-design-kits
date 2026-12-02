@@ -58,16 +58,19 @@ html { scroll-padding-top: 6.75rem; }
 :root[data-theme="dark"] .kit-btn--verdigris { border-color: #3fc9c4; }
 :root[data-theme="dark"] .kit-btn--kernel-mono { border-color: #f7d117; }
 
-/* Each kit's mark in the list of kits: its initials in the oval badge, filled in that kit's own
-   primary button colors, light and dark, so it reads as that kit's at a glance. Content, like the
-   swatches, so set as values. Every pair is 4.5:1 or more. */
+/* Each kit's mark in the list of kits: its initials in the oval badge, in that kit's own colors,
+   light and dark, so it reads as that kit's at a glance: Swiss Minimal's and Verdigris's primary
+   button, and Kernel Mono's slab (black in light, gold in dark) with the slab's text. Content,
+   like the swatches, so set as values. Every pair is 4.5:1 or more. */
 .ellipse.kit-badge { --el-bg: var(--b-bg); --el-fg: var(--b-fg); border-color: var(--b-bg); }
 .kit-badge--swiss-minimal { --b-bg: #cc2812; --b-fg: #ffffff; }
 .kit-badge--verdigris { --b-bg: #256a50; --b-fg: #ffffff; }
-.kit-badge--kernel-mono { --b-bg: #f7d117; --b-fg: #0b0b0b; }
+.kit-badge--kernel-mono { --b-bg: #0b0b0b; --b-fg: #ffffff; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .kit-badge--swiss-minimal { --b-bg: #ff4b2b; --b-fg: #0c0c0c; }
   :root:not([data-theme="light"]) .kit-badge--verdigris { --b-bg: #51c297; --b-fg: #0b1716; }
+  :root:not([data-theme="light"]) .kit-badge--kernel-mono { --b-bg: #cfac00; --b-fg: #0b0b0b; }
 }
 :root[data-theme="dark"] .kit-badge--swiss-minimal { --b-bg: #ff4b2b; --b-fg: #0c0c0c; }
 :root[data-theme="dark"] .kit-badge--verdigris { --b-bg: #51c297; --b-fg: #0b1716; }
+:root[data-theme="dark"] .kit-badge--kernel-mono { --b-bg: #cfac00; --b-fg: #0b0b0b; }
