@@ -2,7 +2,7 @@
    from the kit's Tailwind entry. Page layout is utilities in the markup; site-only CSS below. */
 @import "@agentic-design-kits/swiss-minimal/tailwind.css";
 
-/* The page's own links ("Kits", "See the two kits", the prompts' install link) glide to their
+/* The page's own links ("Kits", "See the kits", the prompts' install link) glide to their
    section rather than jump, unless Reduce Motion is on (the kit then sets scroll-behavior back to
    auto). The padding stops the sticky top bar covering where they land: the section's rule shows
    under it. */
@@ -43,13 +43,31 @@ html { scroll-padding-top: 6.75rem; }
    palette), so they are set as values, not as this site's tokens. */
 .swatch { width: 1.5rem; height: 1.5rem; border: 1px solid var(--rule); }
 
-/* The kit buttons under "In both kits": each outlined in a color of its own, so the two ways into
-   the demos stand out and tell apart. Swiss Minimal's is the site's vermilion; Verdigris's is
-   azure, a value like the hero art's (not this site's accent), the lighter one on the dark page.
-   Both are at least 3:1 on the page. Text and the hover fill stay the kit's. */
-.kit-btn--swiss { border-color: var(--accent-text); }
+/* The kit buttons under "In every kit": each outlined in a color of its own, so the ways into the
+   demos stand out and tell apart. Swiss Minimal's is the site's vermilion; Verdigris's is azure,
+   a value like the hero art's (not this site's accent), the lighter one on the dark page; Kernel
+   Mono's is its black, and its yellow on the dark page, since yellow on the light page would be
+   too faint. Each is at least 3:1 on the page. Text and the hover fill stay the kit's. */
+.kit-btn--swiss-minimal { border-color: var(--accent-text); }
 .kit-btn--verdigris { border-color: #0f8f8c; }
+.kit-btn--kernel-mono { border-color: #0b0b0b; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .kit-btn--verdigris { border-color: #3fc9c4; }
+  :root:not([data-theme="light"]) .kit-btn--kernel-mono { border-color: #f7d117; }
 }
 :root[data-theme="dark"] .kit-btn--verdigris { border-color: #3fc9c4; }
+:root[data-theme="dark"] .kit-btn--kernel-mono { border-color: #f7d117; }
+
+/* Each kit's mark in the list of kits: its initials in the oval badge, filled in that kit's own
+   primary button colors, light and dark, so it reads as that kit's at a glance. Content, like the
+   swatches, so set as values. Every pair is 4.5:1 or more. */
+.ellipse.kit-badge { --el-bg: var(--b-bg); --el-fg: var(--b-fg); border-color: var(--b-bg); }
+.kit-badge--swiss-minimal { --b-bg: #cc2812; --b-fg: #ffffff; }
+.kit-badge--verdigris { --b-bg: #256a50; --b-fg: #ffffff; }
+.kit-badge--kernel-mono { --b-bg: #f7d117; --b-fg: #0b0b0b; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .kit-badge--swiss-minimal { --b-bg: #ff4b2b; --b-fg: #0c0c0c; }
+  :root:not([data-theme="light"]) .kit-badge--verdigris { --b-bg: #51c297; --b-fg: #0b1716; }
+}
+:root[data-theme="dark"] .kit-badge--swiss-minimal { --b-bg: #ff4b2b; --b-fg: #0c0c0c; }
+:root[data-theme="dark"] .kit-badge--verdigris { --b-bg: #51c297; --b-fg: #0b1716; }

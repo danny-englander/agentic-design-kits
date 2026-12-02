@@ -1,20 +1,21 @@
 import { test, expect } from './fixtures';
 
-// What the landing page promises: both kits, both install commands for each, and the
+// What the landing page promises: every kit, both install commands for each, and the
 // theme toggle switching the page.
 
-test('lists both kits, each linking to its demo', async ({ page }) => {
+test('lists every kit, each linking to its demo', async ({ page }) => {
   await page.goto('/');
   const kits = page.locator('section[aria-labelledby="kits"] li');
-  await expect(kits).toHaveCount(2);
+  await expect(kits).toHaveCount(3);
   await expect(kits.getByRole('link', { name: 'Swiss Minimal' })).toHaveAttribute('href', 'https://www.swissminimal.ch');
   await expect(kits.getByRole('link', { name: 'Verdigris' })).toHaveAttribute('href', 'https://www.verdigris.ch');
+  await expect(kits.getByRole('link', { name: 'Kernel Mono' })).toHaveAttribute('href', 'https://kernelmono.agenticdesignkits.com');
 });
 
 test('gives the npm and skills commands for each kit', async ({ page }) => {
   await page.goto('/');
   const install = page.locator('section[aria-labelledby="install"]');
-  for (const pkg of ['swiss-minimal', 'verdigris']) {
+  for (const pkg of ['swiss-minimal', 'verdigris', 'kernel-mono']) {
     await expect(install).toContainText(`npm i @agentic-design-kits/${pkg}`);
     await expect(install).toContainText(`npx skills add danny-englander/agentic-design-kits --skill ${pkg}`);
   }
@@ -32,7 +33,7 @@ test('the theme toggle switches to dark and remembers it', async ({ page }) => {
 test('a kit row links its name and its arrow, and leaves its description as selectable text', async ({ page }) => {
   await page.goto('/');
   const rows = page.locator('section[aria-labelledby="kits"] li');
-  for (const [i, href] of ['https://www.swissminimal.ch/', 'https://www.verdigris.ch/'].entries()) {
+  for (const [i, href] of ['https://www.swissminimal.ch/', 'https://www.verdigris.ch/', 'https://kernelmono.agenticdesignkits.com/'].entries()) {
     const row = rows.nth(i);
     await row.scrollIntoViewIfNeeded();
     /** The link, if any, under the middle of a part of the row. */
@@ -65,12 +66,12 @@ test('a link preview gets the share card, at its full address', async ({ page, r
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 });
 
-test('shows what both kits have, with the number of components from the docs, rounded down', async ({ page }) => {
+test('shows what every kit has, with the number of components from the docs, rounded down', async ({ page }) => {
   const { readFileSync } = await import('node:fs');
   const count = (path: string) => (readFileSync(new URL(path, import.meta.url), 'utf8').match(/^## /gm) ?? []).length;
   const components = `${Math.floor(count('../../COMPONENTS.md') / 10) * 10}+ components`;
   await page.goto('/');
-  const section = page.locator('section[aria-labelledby="in-both"]');
+  const section = page.locator('section[aria-labelledby="in-every-kit"]');
   await expect(section.locator('.card')).toHaveCount(6);
   await expect(section).toContainText(components);
   // Each card has a button for each kit's page, named with the card's title.
@@ -82,7 +83,13 @@ test('shows what both kits have, with the number of components from the docs, ro
     'href',
     'https://www.verdigris.ch/gallery/',
   );
-  await expect(section.getByRole('link')).toHaveCount(12);
+  // Kernel Mono's demo has no gallery, so that card has no Kernel Mono button.
+  await expect(section.getByRole('link', { name: 'See them in Kernel Mono: Elegant galleries' })).toHaveCount(0);
+  await expect(section.getByRole('link', { name: 'See it in Kernel Mono: Beautiful code' })).toHaveAttribute(
+    'href',
+    'https://kernelmono.agenticdesignkits.com/beautiful-code/',
+  );
+  await expect(section.getByRole('link')).toHaveCount(17);
 });
 
 test('every button to another site ends with ↗, and none within the page does', async ({ page }) => {
@@ -142,7 +149,7 @@ test('the infinity sign keeps flowing, and never moves with Reduce Motion on', a
 test('each kit has a prompt to copy, and Copy prompt puts it on the clipboard', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
-  for (const name of ['Swiss Minimal', 'Verdigris']) {
+  for (const name of ['Swiss Minimal', 'Verdigris', 'Kernel Mono']) {
     await page.getByRole('button', { name: `Copy prompt for ${name}` }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Prompt copied.' })).toBeVisible();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
