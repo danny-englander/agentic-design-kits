@@ -218,6 +218,17 @@ html[data-menu="open"] .site-mark { background: var(--slab-mark); color: var(--s
 @media (min-width: 640px) { .slab-hero { margin: 1.5rem 0 0; padding: 3.5rem 2.5rem 3rem; } }
 .slab-hero-label { margin: 0; font-size: var(--size-100); font-weight: var(--weight-strong); color: var(--slab-mark); }
 .slab-hero-lead { max-width: 34rem; margin: 0; font-size: var(--size-400); }
+.slab-hero-text { display: grid; gap: 1.25rem; }
+/* Drawn art in the `art` slot, made wide (about 2.5:1) so it keeps its size wherever it sits:
+   under the text, across up to 36rem, then from 1200px beside it, the text column as wide as the
+   title or the lead needs and the art taking the rest. Line work in the slab mark's color; dark
+   lines on gold read thinner, so dark draws them heavier. */
+@media (min-width: 1200px) { .slab-hero--art { grid-template-columns: max-content minmax(0, 1fr); gap: 3rem; align-items: center; } }
+.slab-hero-art { --art-line: 0.3; display: block; width: 100%; max-width: 36rem; height: auto; margin-top: 1rem; color: var(--slab-mark); }
+@media (min-width: 1200px) { .slab-hero-art { margin-top: 0; } }
+.slab-hero-art path { fill: none; stroke: currentColor; stroke-width: var(--art-line); stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .slab-hero-art { --art-line: 0.4; } }
+:root[data-theme="dark"] .slab-hero-art { --art-line: 0.4; }
 /* Tiles.astro: icon links in a grid, ruled like a table. */
 .tiles {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));

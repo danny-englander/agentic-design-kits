@@ -1,7 +1,9 @@
 ---
 // The home page's hero: one slab across the page, with the title in two lines, the second on a
 // block in the slab's colors reversed ("Kernel" / "Mono"). Black with yellow in light, yellow
-// with black in dark. Use it once, on the home page; other pages take a PageTitle.
+// with black in dark. Use it once, on the home page; other pages take a PageTitle. Drawn art goes
+// in the `art` slot: under the text, then beside it from 1200px, in the slab mark's color. Make
+// it wide (about 2.5:1), so it keeps its size in both places. It is decoration: aria-hidden.
 interface Props {
   /** The first line of the title, on the slab. */
   title: string;
@@ -14,9 +16,12 @@ interface Props {
 const { title, mark, label, lead } = Astro.props;
 ---
 
-<header class="slab slab-hero">
-  {label && <p class="slab-hero-label">{label}</p>}
-  <h1 class="display">{title}{mark && <><br /><span class="slab-mark">{mark}</span></>}</h1>
-  {lead && <p class="lead slab-hero-lead">{lead}</p>}
-  <slot />
+<header class:list={['slab slab-hero', { 'slab-hero--art': Astro.slots.has('art') }]}>
+  <div class="slab-hero-text">
+    {label && <p class="slab-hero-label">{label}</p>}
+    <h1 class="display">{title}{mark && <><br /><span class="slab-mark">{mark}</span></>}</h1>
+    {lead && <p class="lead slab-hero-lead">{lead}</p>}
+    <slot />
+  </div>
+  <slot name="art" />
 </header>
