@@ -4,6 +4,7 @@ import Hero from '@agentic-design-kits/kernel-mono/astro/Hero.astro';
 import NumCircle from '@agentic-design-kits/kernel-mono/astro/NumCircle.astro';
 import Asks from '../components/Asks.astro';
 import { repo, doc, newSitePrompt, requests, skillCommand } from '../data/prompts';
+import Command from '../components/Command.astro';
 
 // A starting AGENTS.md for a site built on the kit. Kept short: it points at the kit's own docs.
 const siteAgents = `# Notes for AI agents
@@ -62,7 +63,7 @@ Start with the survey, and show me the map of our pages to kit components before
           <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={1} class="text-xl" />Install the skill</h3>
           <div class="min-w-0 sm:pl-[var(--step-inset)] [&>p]:mb-5">
             <p>Once, in any agent that takes skills. After that it reaches for the kit whenever a task calls for it.</p>
-            <pre class="pre--bar pre--wrap"><code><span class="pre-cmd">$ {skillCommand}</span></code></pre>
+            <pre class="pre--bar pre--wrap"><code><Command cmd={skillCommand} /></code></pre>
           </div>
         </li>
         <li class="min-w-0">

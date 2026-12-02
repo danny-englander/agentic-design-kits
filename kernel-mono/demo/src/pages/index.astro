@@ -10,6 +10,7 @@ import CardGrid from '@agentic-design-kits/kernel-mono/astro/CardGrid.astro';
 import { getIndex, href } from '../data/blog';
 import Asks from '../components/Asks.astro';
 import { newSitePrompt, requests, skillCommand } from '../data/prompts';
+import Command from '../components/Command.astro';
 
 const principles = [
   { title: 'One family, one cell', meta: 'Martian Mono for text, headings and code alike' },
@@ -85,7 +86,7 @@ const cards = [featured, ...rest].filter((post) => post !== undefined).slice(0, 
   <section class="mb-16 rule-thick pt-8" aria-labelledby="prompt">
     <h2 class="h2 pb-6" id="prompt">Use it with your agent</h2>
     <p class="mb-5 max-w-2xl">Install the skill once, in Claude Code, Cursor or any agent that takes skills:</p>
-    <pre class="pre--bar pre--wrap mb-8"><code><span class="pre-cmd">$ {skillCommand}</span></code></pre>
+    <pre class="pre--bar pre--wrap mb-8"><code><Command cmd={skillCommand} /></code></pre>
     <p class="mb-5 max-w-2xl">Then describe your site to the agent. Start from this prompt, and change the pages to suit:</p>
     <pre class="pre--wrap mb-5"><code data-prompt>{newSitePrompt}</code></pre>
     <button type="button" class="btn-outline" data-copy-prompt>Copy prompt</button>

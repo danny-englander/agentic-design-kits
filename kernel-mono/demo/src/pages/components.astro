@@ -23,6 +23,7 @@ import MenuItems from '@agentic-design-kits/kernel-mono/astro/MenuItems.astro';
 import type { MenuItem } from '@agentic-design-kits/kernel-mono/types';
 import { features } from '../data/features';
 import shapes from '../assets/shapes.jpg';
+import Command from '../components/Command.astro';
 
 // Entries number themselves in the order they appear, so adding one never means renumbering.
 // Only the group ranges below are written by hand.
@@ -213,7 +214,7 @@ const noteCode = [
       <ComponentEntry num={n()} name="Output panel" classes=".output, .output-log">
         <Fragment slot="about">A task's live output: a status beside the heading, a spinner while it runs, and the log in a dark block that scrolls. See it run on <a class="link" href="/forms/">Forms</a>.</Fragment>
         <!-- Inside an entry, so its heading is an h4 under the entry's h3. -->
-        <OutputPanel id="cmp-output" title="Output" status="Finished" headingLevel="h4" height="9rem"><span class="pre-cmd">$ export 2026-10-01 2026-10-15</span>{'\n'}Saved exports/2026-10-01-item-01.jpg{'\n'}Saved exports/2026-10-01-item-02.jpg{'\n'}Saved exports/2026-10-01-item-03.jpg{'\n'}<span class="pre-err">Skipped notes.txt: not an image</span></OutputPanel>
+        <OutputPanel id="cmp-output" title="Output" status="Finished" headingLevel="h4" height="9rem"><Command cmd="export 2026-10-01 2026-10-15" />{'\n'}Saved exports/2026-10-01-item-01.jpg{'\n'}Saved exports/2026-10-01-item-02.jpg{'\n'}Saved exports/2026-10-01-item-03.jpg{'\n'}<span class="pre-err">Skipped notes.txt: not an image</span></OutputPanel>
       </ComponentEntry>
       <ComponentEntry num={n()} name="Toast" classes=".toast">
         <Fragment slot="about">A one-line confirmation at the bottom left, gone after a few seconds.</Fragment>
@@ -432,7 +433,7 @@ const noteCode = [
     <ComponentEntry num={n()} name="Code block" classes="pre, .pre--bar">
       <Fragment slot="about">Code in Martian Mono, the text’s own family. Terminal output and logs go on the dark block, the same in both themes.</Fragment>
       <pre class="mb-4" tabindex="0"><code>@import "@agentic-design-kits/kernel-mono/tailwind.css";</code></pre>
-      <pre class="pre--bar" tabindex="0"><code><span class="pre-cmd">$ npm test</span>
+      <pre class="pre--bar" tabindex="0"><code><Command cmd="npm test" />
 52 passed (15.7s)
 <span class="pre-err">1 failed: tests/forms.spec.ts</span></code></pre>
     </ComponentEntry>
