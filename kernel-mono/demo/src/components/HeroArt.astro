@@ -1,0 +1,81 @@
+---
+// The home page hero's art, for SlabHero's `art` slot: a pair of curly braces facing each other,
+// drawn as engraved line work, bands of wavy strands that cross into a guilloché lattice
+// (brace.ts). Beside the text on a wide screen the pair stands up, { }; under it on a narrower one
+// the two lie one above the lead and one below it, framing it. The kit's CSS shows the drawings
+// that fit and tucks the lead between the hooks by --art-tuck. In the slab mark's color: yellow on
+// the black slab in light, black on the gold slab in dark. Decorative: the h1 names the site, so it
+// is hidden from assistive tech.
+import { bracePaths, braceStanding, braceAbove, braceBelow, braceHook } from './brace.ts';
+
+const drawings = [
+  { cls: 'slab-hero-art--beside', ...braceStanding },
+  { cls: 'slab-hero-art--above-lead', ...braceAbove },
+  { cls: 'slab-hero-art--below-lead', ...braceBelow },
+];
+---
+
+{
+  drawings.map(({ cls, viewBox, braces }) => (
+    <svg class={`slab-hero-art ${cls}`} viewBox={viewBox} aria-hidden="true" focusable="false">
+      {braces.map((transform) => (
+        <g transform={transform || undefined}>
+          {bracePaths.map((d, i) => (
+            <path d={d} data-band={i} />
+          ))}
+        </g>
+      ))}
+    </svg>
+  ))
+}
+
+<style is:global set:html={`.slab-hero { --art-tuck: ${braceHook.toFixed(3)}; }`}></style>
+
+<script>
+  // The braces' flow, as the landing site's infinity sign does it: each stroke stays put while the
+  // lattice inside slides along it, in from both hooked ends to meet at the point, for as long as
+  // the art is on screen. It eases in and out rather than jumping, rests while scrolled out of
+  // view, and never moves with Reduce Motion on. Only the drawings on show are redrawn.
+  import { braceBands } from './brace.ts';
+
+  const svgs = [...document.querySelectorAll<SVGSVGElement>('.slab-hero-art')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (svgs.length) {
+    const SPEED = 6; // units a second the crests travel, at full speed
+    const EASE = 500; // ms for the speed to get most of the way to its target
+    let s = 0;
+    let speed = 0; // 0 to 1
+    let target = 0;
+    let last = 0;
+    let frame = 0;
+    const seen = new Set<Element>();
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 100);
+      last = now;
+      speed += (target - speed) * (1 - Math.exp(-dt / EASE));
+      s += (SPEED * speed * dt) / 1000;
+      const d = braceBands.map((band) => band(s));
+      svgs
+        .filter((svg) => svg.getClientRects().length)
+        .forEach((svg) =>
+          svg.querySelectorAll<SVGPathElement>('path').forEach((p) => p.setAttribute('d', d[Number(p.dataset.band)])),
+        );
+      frame = target === 0 && speed < 0.01 ? 0 : requestAnimationFrame(tick);
+    };
+    const update = () => {
+      target = seen.size && !reduce.matches ? 1 : 0;
+      if (target && !frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      update();
+    });
+    svgs.forEach((svg) => io.observe(svg));
+    reduce.addEventListener('change', update);
+  }
+</script>

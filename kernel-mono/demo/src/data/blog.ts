@@ -16,13 +16,12 @@ export const PER_PAGE = 5;
 export const pageUrl = (page: number) => (page === 1 ? '/blog/' : `/blog/page/${page}/`);
 
 /**
- * The featured post and the rest, newest first. The newest post marked featured with a cover
- * wins; with none, the newest post with a cover.
+ * The featured post and the rest, newest first. The newest post marked featured wins; with none,
+ * the newest post. It needs no cover: the feature shows its opening lines in a Terminal.
  */
 export async function getIndex(): Promise<{ featured?: BlogEntry; rest: BlogEntry[]; pages: number }> {
   const posts = await getPosts();
-  const art = (p: BlogEntry) => Boolean(p.data.cover);
-  const featured = posts.find((p) => p.data.featured && art(p)) ?? posts.find(art);
+  const featured = posts.find((p) => p.data.featured) ?? posts[0];
   const rest = posts.filter((p) => p !== featured);
   return { featured, rest, pages: Math.max(1, Math.ceil(rest.length / PER_PAGE)) };
 }
@@ -41,3 +40,12 @@ export const toPost = (entry: BlogEntry): Post => ({
   summary: entry.data.summary,
   meta: [...entry.data.tags, `${minutes(entry)} min read`].join(' · '),
 });
+
+/** The post's first paragraph as plain text, for the featured post's Terminal. */
+export const opening = (entry: BlogEntry) => {
+  const para = (entry.body ?? '').split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !/^(#|```|[-*>]|\d+\.)/.test(p)) ?? '';
+  return para
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[`*_]/g, '')
+    .replace(/\s+/g, ' ');
+};

@@ -3,9 +3,10 @@
 // pager. /blog/ is page 1; /blog/page/2/ and on come from pages/blog/page/[page].astro.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PostFeature from '@agentic-design-kits/kernel-mono/astro/PostFeature.astro';
+import Terminal from '@agentic-design-kits/kernel-mono/astro/Terminal.astro';
 import PostList from '@agentic-design-kits/kernel-mono/astro/PostList.astro';
 import Pager from '@agentic-design-kits/kernel-mono/astro/Pager.astro';
-import { getIndex, pageUrl, toPost, PER_PAGE } from '../data/blog';
+import { getIndex, opening, pageUrl, toPost, PER_PAGE } from '../data/blog';
 
 interface Props {
   page: number;
@@ -20,8 +21,12 @@ const title = page === 1 ? 'Blog' : `Blog · Page ${page}`;
   <!-- The feature opens the page in place of a hero, so the page's name is for screen readers. -->
   <h1 class="sr-only">{page === 1 ? 'Blog' : `Blog, page ${page} of ${pages}`}</h1>
   {
-    featured?.data.cover && (
-      <PostFeature post={toPost(featured)} image={featured.data.cover} alt={featured.data.coverAlt ?? ''} />
+    featured && (
+      <PostFeature post={toPost(featured)}>
+        <Terminal slot="media" title={`${featured.id}.md`} command={`head ${featured.id}.md`}>
+          <p>{opening(featured)}</p>
+        </Terminal>
+      </PostFeature>
     )
   }
   <PostList posts={shown.map(toPost)} />

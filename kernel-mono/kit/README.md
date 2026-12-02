@@ -39,7 +39,7 @@ To update, run `npm update`. Versions follow the release date: `2026.1113.0` is 
 - `DESIGN.md`: the rules (color, type, layout, images, motion, accessibility, the Tailwind setup) and a "Do not" list. Read it first.
 - `COMPONENTS.md`: the markup, behavior and do's and don'ts for each component.
 - `tokens.json`: every token value, light and dark.
-- `kit/`: what makes this Kernel Mono: `tailwind.css`, `kernel-mono.css`, `fonts.css` and the components written here (`BaseLayout`, `Mark`, `SlabHero`, `Tiles`). `kit/shared/` passes on Swiss Minimal's components and scripts.
+- `kit/`: what makes this Kernel Mono: `tailwind.css`, `kernel-mono.css`, `fonts.css` and the components written here (`BaseLayout`, `Mark`, `SlabHero`, `Terminal`, `Tiles`). `kit/shared/` passes on Swiss Minimal's components and scripts.
 - `fonts/`: Martian Mono, one variable file for text and code alike.
 
 Recipes for accessibility tests (Playwright and axe) and a manual checklist are in Swiss Minimal's `TOOLING.md`, at `node_modules/@agentic-design-kits/swiss-minimal/TOOLING.md`.

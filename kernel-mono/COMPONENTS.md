@@ -1,6 +1,6 @@
 # Kernel Mono components
 
-Markup and rules for each component. Kernel Mono uses Swiss Minimal's components as they are: their classes live in Swiss Minimal's `theme.css`, and `kit/kernel-mono.css` sets the type, colors and sizes through tokens (14px floor; 400, 600 and 800; every big heading at width 112.5%; no capitals anywhere). Where a note below gives a size, read it as that token's role; the values are in `tokens.json`. Kernel Mono's own parts are in the sections at the end: Slab, SlabHero, Tiles, Mark and SiteMark. A Tailwind site loads everything through `@agentic-design-kits/kernel-mono/tailwind.css`. Where these notes name a shared file as `kit/panel.js` or `kit/astro/Hero.astro`, it is Swiss Minimal's, and a site imports it as `@agentic-design-kits/kernel-mono/panel.js` or `@agentic-design-kits/kernel-mono/astro/Hero.astro`. Add Tailwind utilities beside a kit class for layout and spacing (`class="field mb-7"`); the utility wins.
+Markup and rules for each component. Kernel Mono uses Swiss Minimal's components as they are: their classes live in Swiss Minimal's `theme.css`, and `kit/kernel-mono.css` sets the type, colors and sizes through tokens (14px floor; 400, 600 and 800; every big heading at width 112.5%; no capitals anywhere). Where a note below gives a size, read it as that token's role; the values are in `tokens.json`. Kernel Mono's own parts are in the sections at the end: Slab, SlabHero, Tiles, Mark, SiteMark and Terminal. A Tailwind site loads everything through `@agentic-design-kits/kernel-mono/tailwind.css`. Where these notes name a shared file as `kit/panel.js` or `kit/astro/Hero.astro`, it is Swiss Minimal's, and a site imports it as `@agentic-design-kits/kernel-mono/panel.js` or `@agentic-design-kits/kernel-mono/astro/Hero.astro`. Add Tailwind utilities beside a kit class for layout and spacing (`class="field mb-7"`); the utility wins.
 
 ## TopBar
 
@@ -925,7 +925,7 @@ The top of a page: the name in `display`, a `lead` line, and an optional caption
 
 A title banner in place of a hero, for pages that need a name but not an introduction (a list, a form, a settings page): one `h1` across the full width of `.page`.
 
-**Markup.** `<header class="page-title"><h1 class="page-title-text">All work</h1></header>`. Add `page-title--bar` (`tone="bar"` in Astro) to set it on the slab: black with white text in light, yellow with black text in dark, with no rule under it.
+**Markup.** `<header class="page-title"><h1 class="page-title-text">All work</h1></header>`. Add `page-title--bar` (`tone="bar"` in Astro) to set it on the slab: black with white text in light, gold with black text in dark, with no rule under it.
 
 - Bold, tight, `clamp(3rem, 9vw, 7.5rem)`: smaller than `display`, still the biggest thing on the page. A long word wraps instead of pushing the page sideways.
 - Space like a hero's: `space-12` above, a little less below (more from 768px). No rule under it; the section below starts with its own 2px rule.
@@ -1085,6 +1085,8 @@ In Astro, `<PostFeature post={post} image={art} alt="What it shows" />`, with th
 - Split crops the image square (`.media--1x1`); wide crops it 16:9 (`.media--16x9`) and adds `post-feature--wide` to the article, which also gives the summary a longer measure. Either way it loads eagerly, like a hero's. Give wide a landscape original and split a square or portrait one, so the crop takes little.
 - Only one per page. Don't repeat the featured post in the list below it.
 
+**In Kernel Mono** the feature sits on the slab, like the home page's `SlabHero`: across the page on a phone, black in light and gold in dark, with the label and the button in the slab mark's colors and the meta in `slab-ink`. Its media is a `Terminal` showing the post's first paragraph, so a post needs no cover to be featured: `<PostFeature post={post}><Terminal slot="media" title="slug.md" command="head slug.md"><p>…</p></Terminal></PostFeature>`. An image still works.
+
 **Other media.** `image` and `alt` are optional. To show something other than a raster image, such as an SVG that follows the theme, leave them out and fill the `media` slot: `<PostFeature post={post}><svg slot="media" …></svg></PostFeature>`. Keep it square, or 16:9 with `layout="wide"`, and give it its own text alternative if it says anything.
 
 ## Pager
@@ -1205,7 +1207,7 @@ In Astro, `<PostNav prev={{ title, href }} next={{ title, href }} />` (`PostLink
 
 ## Slab
 
-A block of solid color: the slab. Black in light, yellow in dark. It carries the home page's title (`SlabHero`), a page title on a block (`PageTitle` with `tone="bar"`) and the open menu, with the top bar over it.
+A block of solid color: the slab. Black in light, gold in dark (`#cfac00`, deeper than the yellow type). It carries the home page's title (`SlabHero`), a page title on a block (`PageTitle` with `tone="bar"`) and the open menu, with the top bar over it.
 
 **Markup.** `<div class="slab">…</div>`. Inside, one word may sit on `.slab-mark`: the slab's colors reversed, yellow with black text in light and black with yellow text in dark.
 
@@ -1227,6 +1229,7 @@ import SlabHero from '@agentic-design-kits/kernel-mono/astro/SlabHero.astro';
 
 - `title` is the first line, in `display`; `mark` the second, one short word reads best. `label` is a small line above (the site's or the kit's name, but not the same words as the top bar's), `lead` a line below. The default slot adds anything under the lead.
 - The title is the page's `h1`. One per site, on the home page; other pages take a `Hero` or a `PageTitle`.
+- **Drawn art** goes in the `art` slot: `<SlabHero …><svg slot="art" class="slab-hero-art" viewBox="…" aria-hidden="true">…</svg></SlabHero>`. It runs under the text, up to 36rem across, and from 1200px sits beside it, taking the width the title and lead leave. Draw it wide, about 2.5:1, so it keeps its size in both places. `.slab-hero-art` strokes its paths in the slab mark's color, finer in light than in dark. It is decoration: `aria-hidden`, since the `h1` names the site. For art drawn for each place, put every drawing in the slot and mark it: `slab-hero-art--beside` shows only from 1200px; below that, `slab-hero-art--under` shows under the text, at most 24rem across, or a pair frames the lead, `slab-hero-art--above-lead` and `slab-hero-art--below-lead`, with the lead moved between them (still the one element, so it is read once). Set `--art-tuck` on `.slab-hero` to how far the pair reaches toward the lead, as a share of its width, and the lead tucks in by that much. The demo's is a pair of curly braces in engraved guilloché line work (`demo/src/components/brace.ts`): stood up as `{ }` beside the text, and one above and one below the lead under it.
 
 ## Tiles
 
@@ -1265,3 +1268,21 @@ import Mark from '@agentic-design-kits/kernel-mono/astro/Mark.astro';
 
 The small mark before the site's name in the top bar: a `>_` prompt (`Mark name="prompt"`) on a square of the slab's colors, `.site-mark`. While the menu is open it reverses, so it shows on the slab. It goes in `BaseLayout`'s `mark` slot and is `aria-hidden`: the link's name is the site's name.
 
+## Terminal
+
+A small terminal window in the slab mark's colors (yellow with black text in light, black with yellow text in dark): a title bar, a prompt line with a command, the output, and a prompt with a block cursor. The featured post's media; it reads on the slab and on the page.
+
+```astro
+---
+import Terminal from '@agentic-design-kits/kernel-mono/astro/Terminal.astro';
+---
+<Terminal title="one-cell.md" command="head one-cell.md">
+  <p>Most kits pair a text face with a monospace for code.</p>
+</Terminal>
+```
+
+- `command` is the prompt line, without the `$`; `title` (optional) is a file name or a path in the title bar. The slot is the output: a paragraph or two of real text, read by screen readers. The title bar, the prompt lines and the cursor are `aria-hidden`.
+- The cursor blinks three times, then holds still; with reduced motion it never blinks.
+- Text in it is `size-100`, the floor.
+
+**Don't.** Use it for code a reader should copy: that is a `pre` block. Or put more than a few lines in it.

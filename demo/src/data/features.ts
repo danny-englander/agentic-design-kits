@@ -7,6 +7,14 @@ import type { Feature } from '@agentic-design-kits/swiss-minimal/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-02',
+    title: 'Colored commands and prompts',
+    body: 'The command that installs the skill, and the other commands in the demo’s terminal blocks, are colored with the kit’s code colors, like the code on Beautiful Code: the prompt muted, the program, its flags and the names it takes each in their own color. The prompt to copy into your agent takes a lighter touch of the same colors, and Copy prompt is now the filled primary button.',
+    details: [
+      'Copying the prompt still copies it word for word: the colors are only on the page.',
+    ],
+  },
+  {
     date: '2026-12-01',
     title: 'The home page shows how to prompt your agent',
     body: 'The home page now follows the same three steps as Agentic Driven Development: install the skill, describe your site, check the result. “Use it with your agent” starts with the command that installs the skill, then the prompt to copy, then “Keep prompting in plain words”: four example prompts, beside the components the agent builds for each.',

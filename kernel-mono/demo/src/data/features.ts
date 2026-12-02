@@ -7,6 +7,41 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-02',
+    title: 'A pair of braces in the home page’s hero',
+    body: 'The hero now carries a pair of curly braces drawn as engraved guilloché line work, in the slab mark’s color, the lattice inside them slowly flowing in from their ends. On a wide screen they stand beside the title as { }; on a narrower one they lie one above and one below the lead, framing it. The motion rests while the hero is out of view and never runs with Reduce Motion on.',
+    details: [
+      '`SlabHero` has an `art` slot. Art marked `slab-hero-art--beside` shows beside the text from 1200px; below that, `slab-hero-art--under` shows under the text, or a pair marked `slab-hero-art--above-lead` and `slab-hero-art--below-lead` frames the lead.',
+      'The hero’s title runs larger on a phone, up to 5rem, so “Kernel” fills the slab.',
+      'The top bar now says “geek out on Monospace”.',
+    ],
+  },
+  {
+    date: '2026-12-02',
+    title: 'A featured post on the slab, with a terminal',
+    body: 'The blog opens with its newest post on the slab, like the home page’s hero, and beside it a small terminal showing the post’s first lines: “head” and the file’s name, the paragraph, and a cursor that blinks three times and holds still. A post no longer needs a cover image to be featured, and the featured post leaves the list below it.',
+    details: [
+      '`Terminal` is a new component: a window in the slab mark’s colors with a title bar, a command, its output and the cursor. The prompts and the cursor are hidden from screen readers; the output is read as text.',
+    ],
+  },
+  {
+    date: '2026-12-02',
+    title: 'A deeper gold slab in the dark theme',
+    body: 'In the dark theme the slab (the hero, page titles on a block, the open menu) is now a deeper gold, #cfac00, so a whole block of it sits calmer than the yellow type. Black text on it still reads at 8.9:1. Yellow type, icons and buttons keep #f7d117, and the light theme is unchanged.',
+    details: [
+      'The “new” dot in the open menu takes the slab mark’s color, so it no longer sits yellow on gold.',
+      'The dark favicon and share card use the gold too.',
+    ],
+  },
+  {
+    date: '2026-12-02',
+    title: 'Colored commands and prompts',
+    body: 'The command that installs the skill, and the other commands in the demo’s terminal blocks, are colored with the kit’s code colors, like the code on Beautiful Code: the prompt muted, the program, its flags and the names it takes each in their own color. The prompt to copy into your agent takes a lighter touch of the same colors, and Copy prompt is now the yellow primary button.',
+    details: [
+      'Copying the prompt still copies it word for word: the colors are only on the page.',
+    ],
+  },
+  {
     date: '2026-12-01',
     title: 'Kernel Mono',
     body: 'A new theme on the Swiss Minimal kit: everything in Martian Mono, headings at its widest, black and white with one yellow, a slab of color for the hero and the open menu, and a set of line icons. No capitals anywhere.',
