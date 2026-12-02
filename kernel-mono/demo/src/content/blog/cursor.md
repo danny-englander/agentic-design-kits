@@ -7,7 +7,7 @@ tags: [Motion]
 
 A blinking cursor says "type here". On a page nobody types into, it only says "look at me", again and again, while you try to read.
 
-Swiss Minimal's rule covers it: nothing you read moves forever, and nothing moves at all when the reader has asked for less motion. So a cursor in Kernel Mono blinks three times and then stays on.
+Swiss Minimal's rule covers it: text never keeps moving, and nothing moves at all when the reader has asked for less motion. So a cursor in Kernel Mono blinks three times and then stays on.
 
 ```css
 .cursor {
