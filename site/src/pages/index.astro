@@ -10,6 +10,7 @@ import Footer from '@agentic-design-kits/swiss-minimal/astro/Footer.astro';
 import type { MenuItem, PanelTab } from '@agentic-design-kits/swiss-minimal/types';
 import GoatCounter from '../components/GoatCounter.astro';
 import HeroArt from '../components/HeroArt.astro';
+import Prompt from '../components/Prompt.astro';
 import SiteMark from '../components/SiteMark.astro';
 import { highlights, kits, parts, repo, requests } from '../data/kits';
 
@@ -257,8 +258,8 @@ const share = {
             kits.map((kit) => (
               <div class="border-t border-rule py-5">
                 <h4 class="title mb-3">{kit.name}</h4>
-                <pre class="pre--wrap mb-5"><code data-prompt={kit.pkg}>{kit.prompt}</code></pre>
-                <button type="button" class="btn-outline" data-copy-prompt={kit.pkg} aria-label={`Copy prompt for ${kit.name}`}>
+                <pre class="pre--wrap mb-5"><code data-prompt={kit.pkg}><Prompt text={kit.prompt} /></code></pre>
+                <button type="button" class="btn" data-copy-prompt={kit.pkg} aria-label={`Copy prompt for ${kit.name}`}>
                   Copy prompt
                 </button>
               </div>
