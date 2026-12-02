@@ -1,8 +1,8 @@
 import type { RelatedSite } from '@agentic-design-kits/verdigris/types';
 
-// The footer's related column (Footer in COMPONENTS.md): the landing page for both kits, and the
-// other kit's demo, each with the mark from its own top bar, in its own colors. The ∞ is Overused
-// Grotesk Bold's and the ❦ Cormorant's, as paths, since neither site loads the other's typeface.
+// The footer's related column (Footer in COMPONENTS.md): the landing page for the kits, and the
+// other kits' demos, each with the mark from its own top bar, in its own colors. The ∞ is Overused
+// Grotesk Bold's, as a path, since no site loads another's typeface.
 export const related: RelatedSite[] = [
   {
     label: 'Agentic Design Kits',
@@ -15,5 +15,13 @@ export const related: RelatedSite[] = [
     href: 'https://www.swissminimal.ch',
     mark: 'M9 2h6v7h7v6h-7v7H9v-7H2V9h7z',
     color: { light: '#cc2812', dark: '#ff4b2b' },
+  },
+  {
+    label: 'Kernel Mono',
+    href: 'https://kernelmono.agenticdesignkits.com',
+    // Its top bar's mark: the >_ prompt on a small slab, as one path, the prompt cut out of the
+    // square. Black in light, the dark slab's gold in dark.
+    mark: 'M2 2L22 2L22 22L2 22ZM7.41 9.26L10.15 12L7.41 14.74L8.59 15.92L12.51 12L8.59 8.08ZM12.67 16.17L16 16.17L16 14.5L12.67 14.5Z',
+    color: { light: '#0b0b0b', dark: '#cfac00' },
   },
 ];
