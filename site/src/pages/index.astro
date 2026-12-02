@@ -184,10 +184,23 @@ const share = {
 
   <section class="rule-thick mb-16 pt-8" aria-labelledby="kit-features">
     <h2 class="h2 mb-3" id="kit-features">Kit features</h2>
-    <p class="mb-8 max-w-2xl">
+    <p class="mb-5 max-w-2xl">
       Each demo shows all of it working, in light and dark, so you can see what your agent will
       build before it builds it.
     </p>
+    {/* The key to the initials on the buttons below, in the same oval badges as the list of kits,
+        since a phone has no hover to show a button's label. Hidden from screen readers: each
+        button's accessible name already says its kit in full. */}
+    <ul class="mb-8 flex flex-wrap gap-x-6 gap-y-3" aria-hidden="true">
+      {
+        kits.map((kit) => (
+          <li class="small flex items-center gap-2">
+            <Ellipse code={kit.code} solid class={`kit-badge kit-badge--${kit.pkg}`} />
+            {kit.name}
+          </li>
+        ))
+      }
+    </ul>
     {/* The kit's CardGrid markup, by hand: each card has a page in the demos, so it ends with a
         tertiary button for each kit that has the page, in place of one, and its title is plain
         text. The buttons sit side by side. Each shows only the kit's initials, as on its oval
