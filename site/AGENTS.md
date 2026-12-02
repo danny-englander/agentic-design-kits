@@ -1,15 +1,16 @@
 # Notes for AI agents
 
-This is agenticdesignkits.com, the landing page for both kits. It uses the Swiss Minimal design
+This is agenticdesignkits.com, the landing page for the kits. It uses the Swiss Minimal design
 kit, installed through the repository's npm workspace as @agentic-design-kits/swiss-minimal (a
 link to ../kit and ../fonts). Before changing the page, read the repository's AGENTS.md, then
 USING.md, DESIGN.md (the rules, and its "Do not" list) and the parts of COMPONENTS.md you will use.
 
 - Use the Node version in .nvmrc.
 - Page layout is Tailwind utilities; components are kit classes.
-- Colors only through the token utilities, never Tailwind's palette. Three exceptions, all in
-  src/styles/global.css: the hero art's azure ampersand, each kit's swatches, which show that
-  kit's own colors, and the azure outline on the Verdigris buttons under "In both kits".
+- Colors only through the token utilities, never Tailwind's palette. The exceptions, all in
+  src/styles/global.css: the hero art's azure ampersand; each kit's swatches and oval badge, which
+  show that kit's own colors; and the outlines on the Verdigris and Kernel Mono buttons under
+  "In every kit".
 - The kits' names, descriptions and links are in src/data/kits.ts. Keep them in step with the
   README's table of kits, and with public/llms.txt, which lists the same kits and links for agents.
 - A fix to a component belongs in ../kit, never here.
