@@ -2,19 +2,23 @@ import { test, expect } from '@playwright/test';
 
 // The blog: PostList on the index; PostHeader, the post body and PostNav on each post.
 
-test('the index lists every post, newest first', async ({ page }) => {
+test('the index features the newest post, then lists the rest, newest first', async ({ page }) => {
   await page.goto('/blog');
+  const feature = page.locator('.post-feature');
+  await expect(feature.locator('.post-feature-title')).toHaveText('Icons need words');
+  await expect(feature.getByRole('link', { name: 'Read post: Icons need words' })).toHaveAttribute('href', '/blog/icons-need-words/');
+  // Its Terminal shows the post's first paragraph.
+  await expect(feature.locator('.terminal-out')).toContainText('The kit draws its own line icons');
   const titles = page.locator('.post-list-title a');
   await expect(titles).toHaveText([
-    'Icons need words →',
     'Why the cursor stops blinking →',
     'Yellow on black, never on white →',
     'One family, one cell →',
   ]);
-  await expect(titles.first()).toHaveAttribute('href', '/blog/icons-need-words/');
+  await expect(titles.first()).toHaveAttribute('href', '/blog/cursor/');
   // The arrow is for the eye: screen readers get the title alone.
   await expect(page.getByRole('link', { name: 'One family, one cell', exact: true })).toBeVisible();
-  await expect(page.locator('.post-list time').first()).toHaveAttribute('datetime', '2026-11-30');
+  await expect(page.locator('.post-list time').first()).toHaveAttribute('datetime', '2026-11-28');
 });
 
 test('a post has one h1, a way back to the blog, and links to the posts either side', async ({ page }) => {
