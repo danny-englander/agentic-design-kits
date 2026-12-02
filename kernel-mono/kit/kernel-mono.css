@@ -216,6 +216,10 @@ html[data-menu="open"] .site-mark { background: var(--slab-mark); color: var(--s
   margin: 0 calc(var(--gutter) * -1); padding: 2.5rem var(--gutter) 2.25rem;
 }
 @media (min-width: 640px) { .slab-hero { margin: 1.5rem 0 0; padding: 3.5rem 2.5rem 3rem; } }
+/* The title runs larger on a phone than display's 3rem floor: "Kernel" at 18vw still fits the
+   slab down to 320px. From 640px it takes display's own size again, from 5rem, so it never jumps. */
+.slab-hero .display { font-size: clamp(3rem, 18vw, 5rem); }
+@media (min-width: 640px) { .slab-hero .display { font-size: clamp(5rem, 10vw, 8rem); } }
 .slab-hero-label { margin: 0; font-size: var(--size-100); font-weight: var(--weight-strong); color: var(--slab-mark); }
 .slab-hero-lead { max-width: 34rem; margin: 0; font-size: var(--size-400); }
 .slab-hero-text { display: grid; gap: 1.25rem; }
