@@ -10,7 +10,7 @@ USING.md, DESIGN.md (the rules, and its "Do not" list) and the parts of COMPONEN
 - Colors only through the token utilities, never Tailwind's palette. The exceptions, all in
   src/styles/global.css: the hero art's azure ampersand; each kit's swatches and oval badge, which
   show that kit's own colors; and the outlines on the Verdigris and Kernel Mono buttons under
-  "In every kit".
+  "Kit features".
 - The kits' names, descriptions and links are in src/data/kits.ts. Keep them in step with the
   README's table of kits, and with public/llms.txt, which lists the same kits and links for agents.
 - A fix to a component belongs in ../kit, never here.

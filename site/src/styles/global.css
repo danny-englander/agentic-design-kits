@@ -43,7 +43,7 @@ html { scroll-padding-top: 6.75rem; }
    palette), so they are set as values, not as this site's tokens. */
 .swatch { width: 1.5rem; height: 1.5rem; border: 1px solid var(--rule); }
 
-/* The kit buttons under "In every kit": each outlined in a color of its own, so the ways into the
+/* The kit buttons under "Kit features": each outlined in a color of its own, so the ways into the
    demos stand out and tell apart. Swiss Minimal's is the site's vermilion; Verdigris's is azure,
    a value like the hero art's (not this site's accent), the lighter one on the dark page; Kernel
    Mono's is its black, and its yellow on the dark page, since yellow on the light page would be

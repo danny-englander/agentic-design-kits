@@ -71,7 +71,7 @@ test('shows what every kit has, with the number of components from the docs, rou
   const count = (path: string) => (readFileSync(new URL(path, import.meta.url), 'utf8').match(/^## /gm) ?? []).length;
   const components = `${Math.floor(count('../../COMPONENTS.md') / 10) * 10}+ components`;
   await page.goto('/');
-  const section = page.locator('section[aria-labelledby="in-every-kit"]');
+  const section = page.locator('section[aria-labelledby="kit-features"]');
   await expect(section.locator('.card')).toHaveCount(6);
   await expect(section).toContainText(components);
   // Each card has a button for each kit's page, named with the card's title.
