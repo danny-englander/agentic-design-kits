@@ -1,0 +1,24 @@
+---
+// One shell command, as the first line of a terminal block: "$ npx skills add …", colored with
+// the kit's code tokens (the .tok-* classes, which take their -bright values on a .pre--bar block)
+// the way highlighted code on the Beautiful Code page is. The prompt is muted like a comment, the
+// program is a keyword, a flag and a number are constants, and a flag's value, a package, a path
+// or a file is a string. Subcommands and other words stay in the text color. Put it inside
+// <pre><code>; it keeps .pre-cmd's weight.
+interface Props {
+  /** The command, without the "$". */
+  cmd: string;
+}
+const { cmd } = Astro.props;
+
+const words = cmd.split(' ');
+const kind = (word: string, i: number) => {
+  if (i === 0) return 'tok-keyword';
+  if (word.startsWith('-')) return 'tok-constant';
+  if (/^\d/.test(word)) return 'tok-constant';
+  if (words[i - 1]?.startsWith('-') || /[/@.]/.test(word)) return 'tok-string';
+  return undefined;
+};
+---
+
+<span class="pre-cmd"><span class="tok-comment">$</span>{words.map((word, i) => [' ', <span class={kind(word, i)}>{word}</span>])}</span>
