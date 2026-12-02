@@ -1229,6 +1229,7 @@ import SlabHero from '@agentic-design-kits/kernel-mono/astro/SlabHero.astro';
 
 - `title` is the first line, in `display`; `mark` the second, one short word reads best. `label` is a small line above (the site's or the kit's name, but not the same words as the top bar's), `lead` a line below. The default slot adds anything under the lead.
 - The title is the page's `h1`. One per site, on the home page; other pages take a `Hero` or a `PageTitle`.
+- **Drawn art** goes in the `art` slot: `<SlabHero …><svg slot="art" class="slab-hero-art" viewBox="…" aria-hidden="true">…</svg></SlabHero>`. It runs under the text, up to 36rem across, and from 1200px sits beside it, taking the width the title and lead leave. Draw it wide, about 2.5:1, so it keeps its size in both places. `.slab-hero-art` strokes its paths in the slab mark's color, finer in light than in dark. It is decoration: `aria-hidden`, since the `h1` names the site. The demo's is a curly brace laid on its side, in engraved guilloché line work (`demo/src/components/brace.ts`).
 
 ## Tiles
 
