@@ -1,0 +1,23 @@
+---
+// A small terminal window: a prompt line with a command, its output, and a cursor that blinks
+// three times and then holds still. In the slab mark's colors, so it reads on the slab (the
+// featured post's media) and on the page. The prompt and the cursor are decoration, hidden from
+// screen readers; the output is read as text.
+interface Props {
+  /** The command on the prompt line, without the "$". */
+  command: string;
+  /** The window's title: a file name or a path. */
+  title?: string;
+  class?: string;
+}
+const { command, title, class: className } = Astro.props;
+---
+
+<figure class:list={['terminal', className]}>
+  {title && <figcaption class="terminal-title" aria-hidden="true">{title}</figcaption>}
+  <div class="terminal-body">
+    <p class="terminal-cmd" aria-hidden="true">$ {command}</p>
+    <div class="terminal-out"><slot /></div>
+    <p class="terminal-cmd" aria-hidden="true">$ <span class="terminal-cursor"></span></p>
+  </div>
+</figure>

@@ -45,6 +45,7 @@
     "./astro/BaseLayout.astro": "./kit/astro/BaseLayout.astro",
     "./astro/Mark.astro": "./kit/astro/Mark.astro",
     "./astro/SlabHero.astro": "./kit/astro/SlabHero.astro",
+    "./astro/Terminal.astro": "./kit/astro/Terminal.astro",
     "./astro/Tiles.astro": "./kit/astro/Tiles.astro",
     "./astro/*.astro": "./kit/shared/astro/*.ts",
     "./fonts/*": "./fonts/*",
