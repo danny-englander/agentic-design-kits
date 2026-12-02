@@ -10,10 +10,10 @@ const dataUrl = (path: string, type: string) =>
   `data:${type};base64,${readFileSync(new URL(path, import.meta.url)).toString('base64')}`;
 const font = dataUrl('../../fonts/MartianMono-VF.woff2', 'font/woff2');
 
-// The slab's colors from tokens.json: black with yellow in light, yellow with black in dark.
+// The slab's colors from tokens.json: black with yellow in light, gold with black in dark.
 const themes = {
   light: { slab: '#0b0b0b', ink: '#ffffff', mark: '#f7d117', markInk: '#0b0b0b' },
-  dark: { slab: '#f7d117', ink: '#0b0b0b', mark: '#0b0b0b', markInk: '#f7d117' },
+  dark: { slab: '#cfac00', ink: '#0b0b0b', mark: '#0b0b0b', markInk: '#f7d117' },
 };
 
 const card = ({ slab, ink, mark, markInk }: (typeof themes)['light']) => `<!doctype html>
