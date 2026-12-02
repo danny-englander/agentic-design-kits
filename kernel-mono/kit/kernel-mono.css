@@ -7,7 +7,7 @@
 /* The [data-accent] selectors let these beat theme.css's accent blocks. Kernel Mono has one
    palette, so the attribute changes nothing.
    Light: black and white, and yellow only on black (13.2:1); on white it would be 1.5:1.
-   Dark: yellow is the voice, on near-black text and as whole slabs (12.6:1). */
+   Dark: yellow is the voice, on near-black text (12.6:1); whole slabs take a deeper gold (8.5:1). */
 :root, :root[data-accent] {
   --paper: #ffffff;        /* page background */
   --ink: #0b0b0b;          /* text, 2px rules, slabs (19.7:1) */
@@ -78,7 +78,7 @@
     --accent-bright: var(--yellow);
     --bar: #1c1c1b;
     --bar-ink: #f1f1f1;
-    --slab: var(--yellow);
+    --slab: #cfac00;         /* deeper than --yellow: a whole block of it, under black text (8.9:1) */
     --slab-ink: #0b0b0b;
     --slab-mark: #0b0b0b;
     --slab-mark-ink: var(--yellow);
@@ -103,7 +103,7 @@
   --accent-bright: var(--yellow);
   --bar: #1c1c1b;
   --bar-ink: #f1f1f1;
-  --slab: var(--yellow);
+  --slab: #cfac00;         /* deeper than --yellow: a whole block of it, under black text (8.9:1) */
   --slab-ink: #0b0b0b;
   --slab-mark: #0b0b0b;
   --slab-mark-ink: var(--yellow);
