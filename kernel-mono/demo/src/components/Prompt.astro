@@ -1,15 +1,15 @@
 ---
 // A prompt for a coding agent, inside <pre><code>, lightly colored with the kit's code tokens like
-// a Command: a label that opens a line ("Pages:") is a keyword, a quoted title and a link are
-// strings, and names (Astro, Kernel Mono, a .md file) are constants. Everything else stays in the
-// text color, since a prompt is mostly prose. The text is unchanged, so copying the block copies
-// the prompt as written.
+// a Command: a label ("Pages:", "Accent:") is a keyword, a quoted title and a link are strings,
+// and names (Astro, the kit's name before "design kit", a .md file) are constants. Everything
+// else stays in the text color, since a prompt is mostly prose. The text is unchanged, so copying
+// the block copies the prompt as written.
 interface Props {
   text: string;
 }
 const { text } = Astro.props;
 
-const pattern = /(^[A-Z][\w ]*:(?= ))|("[^"\n]*")|(https?:\/\/\S+)|(\b[\w-]+\.md\b|\bKernel Mono\b|\bAstro\b)/gm;
+const pattern = /(\b[A-Z][a-z]+:(?= ))|("[^"\n]*")|(https?:\/\/\S+)|(\b[\w-]+\.md\b|\bAstro\b|(?<=the )[A-Z][\w ]*?(?= design kit))/g;
 const parts: { text: string; cls?: string }[] = [];
 let at = 0;
 for (const m of text.matchAll(pattern)) {
