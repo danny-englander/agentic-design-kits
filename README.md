@@ -71,7 +71,8 @@ The repository is one npm workspace. Each demo installs its kit as a package thr
 
 **For every kit:**
 
-- [`TOOLING.md`](TOOLING.md): recipes for accessibility tests (Playwright and axe) and date-tagged releases, and a manual checklist.
+- [`TOOLING.md`](TOOLING.md): the design check each kit ships (`npx swiss-minimal-check`, `verdigris-check`, `kernel-mono-check`), recipes for accessibility tests (Playwright and axe) and date-tagged releases, and a manual checklist.
+- [`check/`](check): the design check itself, with its tests in [`tests/check/`](tests/check).
 - [`scripts/`](scripts): the release and packing scripts, and `readme-art.ts`, which draws the infinity sign at the top of this README from the landing site's.
 - [`site/`](site): the landing site at agenticdesignkits.com, one page that introduces both kits, built with Swiss Minimal.
 

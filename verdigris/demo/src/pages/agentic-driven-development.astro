@@ -110,7 +110,8 @@ Start with the survey, and show me the map of our pages to kit components before
         <li class="min-w-0">
           <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={4} class="text-xl" />Check the result</h3>
           <div class="min-w-0 sm:pl-[var(--step-inset)] [&>p]:mb-5">
-            <p>Building isn't passing. Look at each page on a phone and a desktop, in light and dark, against the "Do not" list in <a class="link" href={doc('DESIGN.md')}>DESIGN.md</a>. The axe tests in <a class="link" href={doc('TOOLING.md')}>TOOLING.md</a> catch contrast and labelling problems.</p>
+            <p>Building isn't passing. Have your agent run the kit's check first: <code>npx verdigris-check</code> reads the site against the rules and lists each break, with its file and line, to fix.</p>
+            <p>Then look at each page on a phone and a desktop, in light and dark, against the "Do not" list in <a class="link" href={doc('DESIGN.md')}>DESIGN.md</a>. The axe tests in <a class="link" href={doc('TOOLING.md')}>TOOLING.md</a> catch contrast and labelling problems.</p>
           </div>
         </li>
       </ol>

@@ -7,7 +7,18 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
  */
 export const features: Feature[] = [
   {
-    date: '2026-12-02',
+    date: '2026-12-03',
+    title: 'A check for your site against the kit’s rules',
+    body: '`npx kernel-mono-check` comes with the kit. It reads your site’s source and lists each place that breaks a rule, with its file and line: a shadow, a weight the kit doesn’t use, text under its smallest size, a color from outside the kit, a hidden focus ring. Your agent fixes what it finds and runs it again until nothing fails. It needs only Node, and it doesn’t replace looking at the pages or the accessibility tests.',
+    details: [
+      'Each kit has its own rules: Kernel Mono is Martian Mono at 300, 400, 600 and 800, nothing under 14px, no capitals.',
+      'A line that breaks a rule on purpose says so in a comment, `kit-allow`, with the rule and the reason, and the check lets it pass.',
+      'Step 4 of Agentic Driven Development, “Check the result”, now starts with it.',
+      'In this demo, the questions under “Agent builds” and the labels in the Contact panel are now semibold, Kernel Mono’s label weight. They were bold, a weight the kit doesn’t use; the check found them.',
+    ],
+  },
+  {
+    date: '2026-12-03',
     title: 'A pair of braces in the home page’s hero',
     body: 'The hero now carries a pair of curly braces drawn as engraved guilloché line work, in the slab mark’s color, the lattice inside them slowly flowing in from their ends. On a wide screen they stand beside the title as { }; on a narrower one they lie one above and one below the lead, framing it. The motion rests while the hero is out of view and never runs with Reduce Motion on.',
     details: [
@@ -17,7 +28,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-02',
+    date: '2026-12-03',
     title: 'A featured post on the slab, with a terminal',
     body: 'The blog opens with its newest post on the slab, like the home page’s hero, and beside it a small terminal showing the post’s first lines: “head” and the file’s name, the paragraph, and a cursor that blinks three times and holds still. A post no longer needs a cover image to be featured, and the featured post leaves the list below it.',
     details: [
@@ -25,7 +36,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-02',
+    date: '2026-12-03',
     title: 'A deeper gold slab in the dark theme',
     body: 'In the dark theme the slab (the hero, page titles on a block, the open menu) is now a deeper gold, #cfac00, so a whole block of it sits calmer than the yellow type. Black text on it still reads at 8.9:1. Yellow type, icons and buttons keep #f7d117, and the light theme is unchanged.',
     details: [
@@ -34,7 +45,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-02',
+    date: '2026-12-03',
     title: 'Colored commands and prompts',
     body: 'The command that installs the skill, and the other commands in the demo’s terminal blocks, are colored with the kit’s code colors, like the code on Beautiful Code: the prompt muted, the program, its flags and the names it takes each in their own color. The prompt to copy into your agent takes a lighter touch of the same colors, and Copy prompt is now the yellow primary button.',
     details: [

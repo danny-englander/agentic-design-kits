@@ -129,7 +129,7 @@ Write them with Playwright's role locators (`page.getByRole('tab', { name: /Cont
 
 ## The design check
 
-The kit comes with a check that reads a site's source against its rules: `npx swiss-minimal-check` (`npx verdigris-check` in a Verdigris site, `npx kernel-mono-check` in a Kernel Mono one; each holds that kit's weights, type floor and rules on capitals). It needs nothing but Node: no build, no browser. It reads everything under `src/`, and a few files beside it: `package.json`, `astro.config.mjs`, `AGENTS.md`, `public/favicon.svg`.
+The kit comes with a check that reads a site's source against its rules: `npx swiss-minimal-check` (`npx verdigris-check` in a Verdigris site, `npx kernel-mono-check` in a Kernel Mono one; each holds that kit's weights, type floor and rules on capitals). A Verdigris or Kernel Mono site has Swiss Minimal installed too, so `swiss-minimal-check` is there as well. Run in such a site, it says so and checks against that site's own kit. It needs nothing but Node: no build, no browser. It reads everything under `src/`, and a few files beside it: `package.json`, `astro.config.mjs`, `AGENTS.md`, `public/favicon.svg`.
 
 ```bash
 npx swiss-minimal-check
@@ -173,7 +173,14 @@ In Astro markup, write it as `{/* kit-allow: muted-paragraph — a sample of the
 | `code-theme` | FAIL | Markdown in the site, and no `css-variables` code theme in `astro.config.mjs` |
 | `compress-html`, `nvmrc`, `agents-md`, `no-layout`, `no-kit` | WARN | The setup in `USING.md`: `compressHTML`, `.nvmrc`, the kit in `AGENTS.md`, a page with no layout, the kit not installed |
 
-It reads patterns in the source; it doesn't render the page. It can't see contrast, an accessible name, focus order, text set on a picture or whether the accent marks the one thing that matters: the axe scan and the manual checks below are for those.
+It reads patterns in the source; it doesn't render the page. So it catches the rules that can be read in the code, and only those. It can't see:
+
+- contrast, an accessible name or focus order: the axe scan is for those;
+- whether the layout keeps to the grid, whether an image is content or filler, or whether text sits on a picture;
+- whether the accent marks the one thing that matters on a screen;
+- how a page looks on a phone and a desktop, in light and dark.
+
+The manual checks below cover the last three. So a site is checked in this order: the design check, until nothing fails; then the tests (`npx astro check`, `npm run build`, `npm test` with the axe scan); then the manual checks, by eye.
 
 ## Manual checks
 
