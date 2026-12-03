@@ -61,7 +61,7 @@ test('the sitemap lists every page with its slash, and robots.txt points to it',
 
 test('the home page title says what the kit is, and Recent still calls it Home', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Swiss Minimal · An agentic design kit for Astro and Tailwind');
+  await expect(page).toHaveTitle('Swiss Minimal · An agentic design kit for any web stack');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /agentic design kit/);
   await expect(page.locator('meta[name="page-name"]')).toHaveAttribute('content', 'Home');
 });

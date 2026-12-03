@@ -1,8 +1,8 @@
 # Swiss Minimal
 
-> An agentic design kit, made for AI coding agents to read and build from. A Swiss / Bauhaus kit for Astro and Tailwind v4: type-led, flat color, thick rules and one typeface (Overused Grotesk) on a cream page, with black ink and one accent, vermilion or azure.
+> An agentic design kit, made for AI coding agents to read and build from. A Swiss / Bauhaus kit for any web stack, in plain CSS: type-led, flat color, thick rules and one typeface (Overused Grotesk) on a cream page, with black ink and one accent, vermilion or azure.
 
-The kit is plain CSS (`kit/theme.css`, loaded through `kit/tailwind.css` on a Tailwind v4 site), a few small plain scripts and some Astro components. A site without Tailwind or Astro can link `theme.css` as a stylesheet and copy the components' markup. To use it, install it from npm (`npm install @agentic-design-kits/swiss-minimal`) and import from `@agentic-design-kits/swiss-minimal`: `@agentic-design-kits/swiss-minimal/tailwind.css`, `@agentic-design-kits/swiss-minimal/astro/Hero.astro`.
+The kit is plain CSS (`kit/theme.css`, loaded through `kit/tailwind.css` on a Tailwind v4 site), a few small plain scripts and some Astro components. A site without Tailwind or Astro links `theme.css` as a stylesheet, loads the scripts and copies the components' markup: USING.md's "A new site on any stack" has the steps. The Astro components are Astro-only. To use it, install it from npm (`npm install @agentic-design-kits/swiss-minimal`) and import from `@agentic-design-kits/swiss-minimal`: `@agentic-design-kits/swiss-minimal/tailwind.css`, `@agentic-design-kits/swiss-minimal/astro/Hero.astro`.
 
 The kit is written for agents to follow: a set of rules, not a library of components to copy and paste. Agents: start with USING.md. It covers the two tasks most people bring, starting a new site with the kit and restyling an existing site, and says which other files to read for each one. It also comes with the npm package. AGENTS.md is for changing the kit itself. Every token value is in tokens.json; if theme.css disagrees, tokens.json wins.
 
