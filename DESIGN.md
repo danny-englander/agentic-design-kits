@@ -12,7 +12,7 @@ Swiss Minimal is a package, built for **Astro with Tailwind v4** (no React neede
 - `kit/astro/`: BaseLayout, Hero, PageTitle, Section, Row, PostList, PostFeature, Pager, PostHeader, PostNav, Footer, BottomBar, FilePicker, SummaryList, OutputPanel, Dialog, Ellipse, NumCircle, MenuButton, MenuPanel, MenuItems, ThemeToggle, Drawer, DrawerButton, FavoriteButton, FeaturesList, Gallery, IconTemplates (needs `astro-icon`) and the types (`MenuItem`, `PanelTab`, `NewDot`, `Feature`, `Post`, `PostLink`, `GalleryItem`, `RelatedSite`). They use Tailwind utilities for layout and the kit classes for components.
 - `kit/example.html`: a one-page demo using only `theme.css`. Open it to see what "correct" looks like.
 - `fonts/OverusedGrotesk-VF.woff2` and `fonts/LICENSE.txt`, and `fonts/SourceCodePro-VF.woff2` (for code) and `fonts/SourceCodePro-LICENSE.txt`, all SIL OFL 1.1. Keep each license beside its font.
-- `tokens.json`: the token values as data. If a value in `theme.css` ever differs, `tokens.json` wins.
+- `tokens.json`: the token values as data. The token block at the top of `theme.css` is written from it, so the two match.
 
 Put this in `<head>` before first paint so a saved theme does not flash:
 
