@@ -1,6 +1,6 @@
 # Tooling recipes
 
-Two setups that came from Dial Hopping and suit any site built on this kit: accessibility tests that run against the built site, and a release script that tags each release with the date. These are recipes to copy, not kit code. Between them sits the manual checklist, for what the tests can't see.
+Two setups that came from Dial Hopping and suit any site built on this kit: accessibility tests that run against the built site, and a release script that tags each release with the date. These are recipes to copy, not kit code. Between them sit the design check, which comes with the kit, and the manual checklist, for what the tests can't see.
 
 ## Accessibility tests: Playwright and axe
 
@@ -126,6 +126,54 @@ axe finds missing names, bad contrast and broken ARIA. It can't tell whether thi
 - **No sideways scroll:** at a 375px viewport, a scrolling list of icon rows has `scrollWidth <= clientWidth` (the demo's `tests/drawer.spec.ts`).
 
 Write them with Playwright's role locators (`page.getByRole('tab', { name: /Contact/ })`), so a test also proves the accessible name is right.
+
+## The design check
+
+The kit comes with a check that reads a site's source against its rules: `npx swiss-minimal-check` (`npx verdigris-check` in a Verdigris site, `npx kernel-mono-check` in a Kernel Mono one; each holds that kit's weights, type floor and rules on capitals). It needs nothing but Node: no build, no browser. It reads everything under `src/`, and a few files beside it: `package.json`, `astro.config.mjs`, `AGENTS.md`, `public/favicon.svg`.
+
+```bash
+npx swiss-minimal-check
+```
+
+Each finding names its rule, its file and line, and what it found. **FAIL** is a rule from the "Do not" list in `DESIGN.md` or a hard accessibility rule; **WARN** is a strong default, or something a script can only guess at (a raw hex color may be a swatch of another kit's accent). It exits with 1 when anything fails, so an agent can fix and run it again until it passes, and CI can run it as a step. `--json` prints the findings as JSON. Add it to the site's scripts beside the tests: `"check:design": "swiss-minimal-check"`.
+
+A line that breaks a rule on purpose says so, on that line or the one above it, with the rule's id and a reason, and the check passes it:
+
+```css
+/* kit-allow: round-mark — the footer's oval badge, drawn in CSS since a link can't hold the component */
+```
+
+In Astro markup, write it as `{/* kit-allow: muted-paragraph — a sample of the muted color */}`. A note with no reason doesn't count.
+
+| Rule | Level | Finds |
+| --- | --- | --- |
+| `shadow`, `gradient`, `rounded`, `glass` | FAIL | `box-shadow`, gradients, a radius, a backdrop blur, in CSS or as Tailwind classes |
+| `round-mark` | WARN | A circle or oval (`50%`, `rounded-full`): one of the kit's six marks, or not |
+| `weight` | FAIL | A weight the kit doesn't use (`font-semibold`, `font-weight: 600` in Swiss Minimal) |
+| `second-family` | FAIL | A `font-family` other than the kit's, `font-serif`, a web font from a service |
+| `mono-outside-code` | WARN | `font-mono` on something that isn't code (Kernel Mono, all monospace, skips it) |
+| `tiny-text` | FAIL | Text under the kit's floor: 14px, or 18px in Verdigris |
+| `muted-paragraph` | FAIL | A `p` set in `muted` (a label is fine) |
+| `capitals` | FAIL | Verdigris and Kernel Mono: `uppercase`, small caps |
+| `tailwind-palette` | FAIL | Tailwind's own colors: `text-gray-900`, `bg-black`, `bg-[#fff]` |
+| `raw-color` | WARN | A hex, `rgb()`, `hsl()` or `oklch()` color in CSS, outside an inline SVG |
+| `accent-small-text` | FAIL | Plain `text-accent` (or Verdigris's `text-copper`) on small text |
+| `long-caps`, `exclamation`, `emoji` | WARN | Capitals typed into text, exclamation marks, emoji |
+| `image-filter`, `image-motion` | FAIL | A filter on an image, a hover that scales it, a fixed background |
+| `img-alt` | FAIL | An image with no `alt` |
+| `img-size` | WARN | An `img` with no `width` and `height` |
+| `endless-motion` | WARN | An animation that loops forever |
+| `focus-hidden`, `cursor-dropped` | FAIL | `outline: none`, `outline-none`; a default cursor on a button or link |
+| `new-tab-unannounced` | WARN | A link to a new tab that doesn't say "(opens in a new tab)" |
+| `icon-font` | FAIL | An icon font or icon CDN |
+| `three-value-box` | WARN | Padding or margin with three values |
+| `one-plate`, `one-fleuron-rule`, `one-slab-hero` | FAIL | Verdigris's plate and fleuron rule, Kernel Mono's slab hero: more than one on a page |
+| `kit-css`, `double-tailwind` | FAIL | No stylesheet imports the kit's `tailwind.css`; `@import "tailwindcss"` beside it |
+| `favicon` | FAIL | No `public/favicon.svg`, the starter's Astro logo, a rounded or gradient one |
+| `code-theme` | FAIL | Markdown in the site, and no `css-variables` code theme in `astro.config.mjs` |
+| `compress-html`, `nvmrc`, `agents-md`, `no-layout`, `no-kit` | WARN | The setup in `USING.md`: `compressHTML`, `.nvmrc`, the kit in `AGENTS.md`, a page with no layout, the kit not installed |
+
+It reads patterns in the source; it doesn't render the page. It can't see contrast, an accessible name, focus order, text set on a picture or whether the accent marks the one thing that matters: the axe scan and the manual checks below are for those.
 
 ## Manual checks
 

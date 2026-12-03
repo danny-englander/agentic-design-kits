@@ -40,6 +40,7 @@ To update, run `npm update`. Versions follow the release date: `2026.1113.0` is 
 - `COMPONENTS.md`: the markup, behavior and do's and don'ts for each component.
 - `tokens.json`: every token value, light and dark.
 - `kit/`: what makes this Verdigris: `tailwind.css`, `verdigris.css`, `fonts.css` and the components written here (`BaseLayout`, `Mark`, `Rosette`). `kit/shared/` passes on Swiss Minimal's components and scripts.
+- `check/`: the design check, `npx verdigris-check`. It reads a site's source against this kit's rules and lists each break with its file and line, so an agent can fix them and run it again.
 - `fonts/`: Cormorant. Source Code Pro, for code, comes with Swiss Minimal.
 
 Recipes for accessibility tests (Playwright and axe) and a manual checklist are in Swiss Minimal's `TOOLING.md`, at `node_modules/@agentic-design-kits/swiss-minimal/TOOLING.md`.

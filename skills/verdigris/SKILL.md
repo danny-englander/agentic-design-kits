@@ -36,4 +36,6 @@ Paths are inside `node_modules/@agentic-design-kits/verdigris/` unless they say 
 
 ## Before you finish
 
-Check each page against the "Do not" list in `DESIGN.md`, at about 375px and 1280px wide, in light and dark. Run the site's type check and tests, and the axe tests from `TOOLING.md` if the site has them.
+Run `npx verdigris-check` in the site. It reads the source against the kit's rules and lists each break with its file and line. Fix every FAIL and run it again until there are none; fix each WARN or leave it on purpose with a `kit-allow` note (`USING.md`, step 12, says how).
+
+Then check each page against the "Do not" list in `DESIGN.md`, at about 375px and 1280px wide, in light and dark. Run the site's type check and tests, and the axe tests from `TOOLING.md` if the site has them.

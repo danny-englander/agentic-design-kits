@@ -76,7 +76,8 @@ Everything these steps need is in the package or written out below; nothing has 
     - Colors only through the token utilities, never Tailwind's palette.
     - No capitals anywhere, and no text under 14px. Yellow never on white.
     - Don't edit the kit in node_modules/. A fix belongs in the kit's repository.
-    - Before calling a change done: npx astro check, npm run build and npm test.
+    - Before calling a change done: npx kernel-mono-check, npx astro check, npm run build
+      and npm test.
     ```
 
 11. **Add the tests** from Swiss Minimal's `TOOLING.md` (`node_modules/@agentic-design-kits/swiss-minimal/TOOLING.md`): its Set up, the config, and the scan under "What to scan". For a new site, scan:
@@ -85,7 +86,9 @@ Everything these steps need is in the package or written out below; nothing has 
     - a filtered list or a starred favorite, only if the site has them.
 
     Add the no-capitals test below as `tests/no-capitals.spec.ts`. Add a behavior test only for a component the site uses that has behavior ("Beyond axe" lists them). A site of plain pages needs the scan alone. The tests need a browser: that file says what to do when `npx playwright install chromium` can't be run.
-12. **Check before calling it done:** `npx astro check` (no errors), `npm run build` (no errors or warnings) and `npm test`. If the tests could not run, say so and why; don't report them as passing. Then go down the "Do not" list in `DESIGN.md` and the manual checks in Swiss Minimal's `TOOLING.md`, at about 375px and 1280px wide, in light and dark.
+12. **Check before calling it done:** `npx kernel-mono-check` (no FAIL), `npx astro check` (no errors), `npm run build` (no errors or warnings) and `npm test`. If the tests could not run, say so and why; don't report them as passing. Then go down the "Do not" list in `DESIGN.md` and the manual checks in Swiss Minimal's `TOOLING.md`, at about 375px and 1280px wide, in light and dark.
+
+    `npx kernel-mono-check` comes with the kit. It reads the site's source and lists each place that breaks a rule in `DESIGN.md`, with its file and line. FAIL is a break of the "Do not" list or a hard accessibility rule. WARN is a strong default, or something a script can only guess at. Fix every FAIL and run it again until there are none; read each WARN and fix it or leave it on purpose. Some lines break a rule on purpose: the owner asked for it, or the line shows the rule being broken. Mark each one on that line or the one above it, with the rule's id and a reason: `/* kit-allow: round-mark — the avatar is the owner's photo */`. In Astro markup, wrap it as `{/* … */}`. It doesn't render the page, so it is no substitute for the tests or for looking. See "The design check" in Swiss Minimal's `TOOLING.md`.
 
 Don't edit either kit's files in `node_modules/`; a fix belongs back in [the kit's repository](https://github.com/danny-englander/agentic-design-kits).
 
@@ -140,4 +143,4 @@ Restyling is mostly removing: the kit only works when it is the site's only visu
 6. **Remove the old system as each part moves over:** its color palette and custom properties, other font families and weights, shadows, rounded corners, gradients, icon fonts, and a UI library's components. `theme.css` sits in a CSS layer (under Tailwind) or loads before the site's own CSS, so leftover unlayered site CSS wins every conflict and quietly undoes the kit.
 7. **Go a page type at a time:** tokens, type and the top bar first (they touch every page), then lists and forms, then the rest. Commit after each step, so a problem can be traced to one step.
 8. **Leave the content as it is:** don't rewrite copy, change URLs, or remove features to fit a component. Where the content and a rule conflict (an image with text set on it, a three-word all-caps label), raise it with the owner.
-9. **Check** each page against the "Do not" list in `DESIGN.md`, add the axe tests from Swiss Minimal's `TOOLING.md` (`node_modules/@agentic-design-kits/swiss-minimal/TOOLING.md`), and run the manual checks in both themes at phone and desktop widths.
+9. **Check:** run `npx kernel-mono-check` and fix every FAIL (see step 12 of a new site). Then check each page against the "Do not" list in `DESIGN.md`, add the axe tests from Swiss Minimal's `TOOLING.md` (`node_modules/@agentic-design-kits/swiss-minimal/TOOLING.md`), and run the manual checks in both themes at phone and desktop widths.
