@@ -91,6 +91,7 @@ html { scroll-padding-top: 6.75rem; }
 .site-footer-links :is(a[href^="https://www.swissminimal.ch"], a[href^="https://www.verdigris.ch"], a[href^="https://kernelmono.agenticdesignkits.com"])::before {
   display: inline-flex; align-items: center; justify-content: center;
   height: 2em; min-width: 3em; margin-right: 0.5rem; padding: 0 0.7em;
+  /* kit-allow: round-mark — the Ellipse badge's shape, drawn in CSS since a link can't hold the component */
   border-radius: 50%;
   background: var(--b-bg); color: var(--b-fg);
   font-size: var(--size-100); font-weight: var(--weight-strong); letter-spacing: var(--badge-tracking);

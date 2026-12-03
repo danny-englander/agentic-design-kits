@@ -32,6 +32,13 @@ jobs:
       - name: verdigris/kit/shared and kernel-mono/kit/shared match Swiss Minimal's components and scripts
         run: npm run shared:check
         working-directory: .
+      - name: The design check's own tests
+        if: matrix.site == 'demo'
+        run: npm run test:check
+        working-directory: .
+      # Each site against its kit's rules (check/check.mjs): swiss-minimal-check, verdigris-check
+      # or kernel-mono-check, as a site outside this repository runs it.
+      - run: npm run check:design
       - run: npx astro check
       - run: npx playwright install --with-deps chromium
       - run: npm test

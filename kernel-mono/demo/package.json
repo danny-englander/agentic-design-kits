@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "playwright test",
+    "check:design": "kernel-mono-check",
     "share-images": "node --experimental-strip-types --no-warnings scripts/share-images.ts",
     "astro": "astro"
   },
