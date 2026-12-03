@@ -23,6 +23,7 @@ export const features: Feature[] = [
     body: 'The command that installs the skill, and the other commands in the demo’s terminal blocks, are colored with the kit’s code colors, like the code on Beautiful Code: the prompt muted, the program, its flags and the names it takes each in their own color. The prompt to copy into your agent takes a lighter touch of the same colors, and Copy prompt is now the filled primary button.',
     details: [
       'Copying the prompt still copies it word for word: the colors are only on the page.',
+      'The footer now links to Kernel Mono too, the newest kit, with its >_ mark in black, or gold in dark.',
     ],
   },
   {

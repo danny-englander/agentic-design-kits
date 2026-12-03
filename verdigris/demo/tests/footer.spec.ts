@@ -37,12 +37,13 @@ test('the footer stacks on a phone, splits in two from 768px and in three from 1
   expect(await columns()).toBe(3);
 });
 
-test('the footer links to the landing page and the other kit, each with its mark', async ({ page }) => {
+test('the footer links to the landing page and the other kits, each with its mark', async ({ page }) => {
   await page.goto('/');
   const related = page.getByRole('contentinfo').getByRole('navigation', { name: 'Related sites' });
   await expect(related.getByRole('link', { name: 'Agentic Design Kits' })).toHaveAttribute('href', 'https://www.agenticdesignkits.com');
   await expect(related.getByRole('link', { name: 'Swiss Minimal' })).toHaveAttribute('href', 'https://www.swissminimal.ch');
-  await expect(related.locator('svg.site-footer-mark')).toHaveCount(2);
+  await expect(related.getByRole('link', { name: 'Kernel Mono' })).toHaveAttribute('href', 'https://kernelmono.agenticdesignkits.com');
+  await expect(related.locator('svg.site-footer-mark')).toHaveCount(3);
 });
 
 for (const path of WITHOUT_BAR) {
