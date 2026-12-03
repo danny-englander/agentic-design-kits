@@ -1,6 +1,6 @@
 # Verdigris: notes for AI agents
 
-A design kit (CSS, a few plain scripts, Astro components) plus a demo site that uses all of it, built on Swiss Minimal. It lives in the `verdigris/` folder of Swiss Minimal's repository; paths in this file start from that folder unless they say otherwise. This file is for changing the kit. Starting a new site with it, or restyling an existing one, is in [`USING.md`](USING.md), which also comes with the npm package.
+A design kit (plain CSS and a few vanilla scripts for any web stack, with Astro components and a Tailwind v4 entry point as optional extras) plus a demo site that uses all of it, built on Swiss Minimal. It lives in the `verdigris/` folder of Swiss Minimal's repository; paths in this file start from that folder unless they say otherwise. This file is for changing the kit. Starting a new site with it, or restyling an existing one, is in [`USING.md`](USING.md), which also comes with the npm package.
 
 Read first, whatever the task: [`DESIGN.md`](DESIGN.md) (the rules, and its "Do not" list) and the parts of [`COMPONENTS.md`](COMPONENTS.md) you will touch. [`tokens.json`](tokens.json) holds every token value; if `theme.css` disagrees, `tokens.json` wins.
 

@@ -4,7 +4,9 @@
 
 # Verdigris Design Kit
 
-A design kit your AI agent can implement, for Astro and Tailwind v4: Swiss Minimal's strict grid, set in Cormorant, in verdigris and copper, with ornament that earns its place. No capitals anywhere, for accessibility.
+A design kit your AI agent can implement, in plain CSS for any web stack: Swiss Minimal's strict grid, set in Cormorant, in verdigris and copper, with ornament that earns its place. No capitals anywhere, for accessibility.
+
+The kit is stylesheets and a few small vanilla scripts, for any site that serves HTML. Astro components and a Tailwind v4 entry point come with it, as optional extras.
 
 It is not a library of components to copy and paste. It is a set of rules, and an agent that follows them: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Prompt what you want to implement, and a coding agent picks the components, writes the code and checks it against the rules. See [Agentic Driven Development](https://www.verdigris.ch/agentic-driven-development/) on the demo site.
 
@@ -16,11 +18,24 @@ Verdigris is one of the [Agentic Design Kits](https://github.com/danny-englander
 npm install @agentic-design-kits/verdigris
 ```
 
+**Any stack.** Link Swiss Minimal's stylesheet, then this kit's fonts and its own stylesheet, in that order, and load the scripts the page uses (they are Swiss Minimal's, installed with this package). Each stylesheet finds its fonts in the `fonts/` beside its `kit/`:
+
+```html
+<link rel="stylesheet" href="/node_modules/@agentic-design-kits/swiss-minimal/kit/theme.css">
+<link rel="stylesheet" href="/node_modules/@agentic-design-kits/verdigris/kit/fonts.css">
+<link rel="stylesheet" href="/node_modules/@agentic-design-kits/verdigris/kit/verdigris.css">
+<script type="module" src="/node_modules/@agentic-design-kits/swiss-minimal/kit/panel.js"></script>
+```
+
+Serve those paths however the site serves files, or copy each package's `kit/` and `fonts/` side by side into the site. The markup for each component is in `COMPONENTS.md`, and `kit/example.html` is a whole page built this way. `USING.md` has the steps, the no-flash theme script among them.
+
+**Tailwind v4.** One import, at the top of the site's global stylesheet, loads Tailwind, Swiss Minimal and the Verdigris look:
+
 ```css
 @import "@agentic-design-kits/verdigris/tailwind.css";
 ```
 
-That one import, at the top of the site's global stylesheet, loads Tailwind, Swiss Minimal and the Verdigris look. Components, types and scripts are imported by name, all from this package:
+**Astro.** Components, types and scripts are imported by name, all from this package. The components are Astro-only:
 
 ```astro
 ---

@@ -1,8 +1,8 @@
 # Verdigris
 
-> An agentic design kit for Astro and Tailwind v4, built on Swiss Minimal and written as rules for an AI coding agent to read and build from. A strict grid, one family (Cormorant), copper green and copper, and ornament that earns its place. No capitals anywhere.
+> An agentic design kit for any web stack (plain CSS and a few small vanilla scripts, with Astro components and a Tailwind v4 entry point as optional extras), built on Swiss Minimal and written as rules for an AI coding agent to read and build from. A strict grid, one family (Cormorant), copper green and copper, and ornament that earns its place. No capitals anywhere.
 
-This file is the index of what the npm package holds (`node_modules/@agentic-design-kits/verdigris/`). Every path below is in the package, at the version that is installed. Start with USING.md. Swiss Minimal is installed with this package, beside it (`node_modules/@agentic-design-kits/swiss-minimal/`); import everything from `@agentic-design-kits/verdigris`, never from Swiss Minimal. Don't edit these files in `node_modules`; a fix belongs in the kit's repository.
+This file is the index of what the npm package holds (`node_modules/@agentic-design-kits/verdigris/`). Every path below is in the package, at the version that is installed. Start with USING.md. Swiss Minimal is installed with this package, beside it (`node_modules/@agentic-design-kits/swiss-minimal/`); in Astro, import everything from `@agentic-design-kits/verdigris`, never from Swiss Minimal. A site on any other stack loads Swiss Minimal's `kit/theme.css` and scripts, then this kit's stylesheets: USING.md says how. Don't edit these files in `node_modules`; a fix belongs in the kit's repository.
 
 ## Docs
 

@@ -4,13 +4,44 @@ How to start a new site with the kit, and how to restyle an existing site with i
 
 Read first, whichever the task: [`DESIGN.md`](DESIGN.md) (the rules, and its "Do not" list) and the parts of [`COMPONENTS.md`](COMPONENTS.md) you will use. [`tokens.json`](tokens.json) holds every token value; if `theme.css` disagrees, `tokens.json` wins.
 
-Verdigris is built on Swiss Minimal (`@agentic-design-kits/swiss-minimal`), which is installed with it. A site imports everything from `@agentic-design-kits/verdigris` and never names Swiss Minimal.
+Verdigris is built on Swiss Minimal (`@agentic-design-kits/swiss-minimal`), which is installed with it. An Astro site imports everything from `@agentic-design-kits/verdigris` and never names Swiss Minimal. A site on any other stack loads Swiss Minimal's `theme.css` and scripts itself, beside this kit's own stylesheets (see "A new site on any stack").
 
-Check the Node version before running `node`, `npm` or `npx` in the site: look for an `.nvmrc` and use the version it names (`nvm use` in that folder). Don't rely on whichever Node the shell happens to have. A new site has no `.nvmrc` yet; step 1 below makes one.
+Check the Node version before running `node`, `npm` or `npx` in the site: look for an `.nvmrc` and use the version it names (`nvm use` in that folder). Don't rely on whichever Node the shell happens to have. A new site has no `.nvmrc` yet; its first step makes one.
 
 **As a skill.** The kit is also an agent skill that points here: `npx skills add danny-englander/agentic-design-kits --skill verdigris` (it lives in [`skills/verdigris/`](https://github.com/danny-englander/agentic-design-kits/tree/main/skills/verdigris) in the kit's repository). With it installed, an agent comes to this file by itself when a task calls for Verdigris.
 
 ## Starting a new site with the kit
+
+The kit is plain CSS and a few small vanilla scripts, so it works on any stack that serves HTML. It comes with Astro components and a Tailwind v4 entry point as extras, and there are two routes:
+
+- **Any stack** (plain HTML, a static site generator, a server that renders templates, or a framework the kit has no components for): link the stylesheets and the scripts, and write each component's markup from `COMPONENTS.md`. See "A new site on any stack", just below.
+- **Astro:** the kit's Astro components, with Tailwind v4. See "A new Astro site".
+
+The Astro components work only in Astro. There are no React, Vue or other framework components; on those stacks, write the markup the components would make, as the first route does.
+
+### A new site on any stack
+
+1. **Get the files.** With npm (Node 24 or later; write the version down with `node --version > .nvmrc`): `npm install @agentic-design-kits/verdigris`. Swiss Minimal comes with it, in `node_modules/@agentic-design-kits/swiss-minimal/`. Without npm, copy two pairs of folders into the site: Swiss Minimal's `kit/` and `fonts/`, side by side, and Verdigris's `kit/` and `fonts/`, side by side. Each stylesheet finds its fonts in the `fonts/` beside its `kit/`, so keep each pair together. Both are in the packages on npm, and in the kit's repository.
+2. **Link the stylesheets** in every page's `<head>`, before the site's own CSS:
+
+   ```html
+   <link rel="stylesheet" href="/node_modules/@agentic-design-kits/swiss-minimal/kit/theme.css">
+   <link rel="stylesheet" href="/node_modules/@agentic-design-kits/verdigris/kit/fonts.css">
+   <link rel="stylesheet" href="/node_modules/@agentic-design-kits/verdigris/kit/verdigris.css">
+   <link rel="stylesheet" href="/styles/site.css">
+   ```
+
+   In that order: Swiss Minimal's `theme.css` (the tokens, base styles and every component class), then Verdigris's typefaces, then its own stylesheet on top. The paths are wherever the site serves the files from; with a bundler, import them by name instead (`@agentic-design-kits/swiss-minimal/theme.css`, `@agentic-design-kits/verdigris/fonts.css`, `@agentic-design-kits/verdigris/verdigris.css`).
+
+   The site's own stylesheet comes last and holds page layout only (grids, widths, spacing). Since it isn't in a CSS layer, it wins every conflict with the kit, so it never restyles a kit class. Colors only through the tokens (`var(--ink)`, `var(--muted)`, `var(--accent-text)`, …), never a color of its own. See "What to load" in `DESIGN.md`.
+3. **Stop the theme flashing.** Put the no-flash script from `DESIGN.md` in `<head>`, before the stylesheets, so a saved light or dark theme is set before the first paint. Dark mode follows the system unless `<html data-theme="light|dark">` is set.
+4. **Load the scripts the page uses,** from Swiss Minimal's `kit/` (the scripts are its own; this package passes them on only to Astro and bundlers), at the end of `<body>`: `<script type="module" src="/node_modules/@agentic-design-kits/swiss-minimal/kit/panel.js"></script>`. Each one runs the behavior of one component (the menu panel, the drawer, the "new" dot, a dialog, a scrolling title); "What to load" in `DESIGN.md` lists them, and each file's opening comment gives the markup it expects. A few also export helpers for rows and output built in the browser (`favorites.js`, `output.js`, `icon-controls.js`, `marquee.js`): import those from a module script. With a bundler, import them by name (`@agentic-design-kits/swiss-minimal/panel.js`).
+5. **Write the markup from `COMPONENTS.md`.** Each component's section gives its classes and its markup; where a section shows only the Astro component, read the markup it makes off the `.astro` file in `kit/astro/`. `kit/example.html` is a whole page built this way, with the top bar, the menu panel, the theme toggle, a numbered list and a form: start from it. Every page still opens with a hero or a page title and ends with the footer.
+6. **Replace any starter favicon** with the site's own, drawn as Favicon in `DESIGN.md` describes, and link it from every page.
+7. **The site's `AGENTS.md`:** add the part from step 10 of "A new Astro site", with these lines in place of the Astro ones: the kit is linked as plain CSS and scripts (say from where), the Astro components don't apply and markup comes from `COMPONENTS.md`, and page layout is the site's own CSS. Keep the line about running the check.
+8. **Check before calling it done:** run `npx verdigris-check` in the site and fix every FAIL (step 12 of "A new Astro site" says how to read it). It needs Node but no build, and it skips the rules about the Astro setup on a site that isn't Astro. The axe tests in Swiss Minimal's `TOOLING.md` work on any site a browser can open: point the config's `webServer` at the command that serves the site. The no-capitals test under "A new Astro site" works too: its page test as it is, and its CSS test once it reads the folder where the site's built CSS lands, not `dist/_astro/`. Then go down the "Do not" list in `DESIGN.md` and the manual checks in Swiss Minimal's `TOOLING.md`, at about 375px and 1280px wide, in light and dark.
+
+### A new Astro site
 
 Everything these steps need is in the package or written out below; nothing has to be fetched from the kit's repository.
 
@@ -92,7 +123,7 @@ Everything these steps need is in the package or written out below; nothing has 
 
 Don't edit either kit's files in `node_modules/`; a fix belongs back in [the kit's repository](https://github.com/danny-englander/agentic-design-kits).
 
-### The no-capitals test
+#### The no-capitals test
 
 Verdigris has no all-caps text and no small caps (see Content and voice in `DESIGN.md`). The kit's own stylesheet never sets them; this test catches a site's own CSS doing it. It reads the build, which `npm test` has just made, then looks at every element on each page. List the site's pages in `PAGES`.
 
@@ -132,15 +163,15 @@ The kit's demo site is a worked example of all of this, for a person to look at;
 
 Restyling is mostly removing: the kit only works when it is the site's only visual system.
 
-1. **Survey before changing anything.** Note the framework, how CSS is loaded (Tailwind and its version, CSS modules, a preprocessor, a UI library), how dark mode works, the fonts, the icon set, and the pieces each page uses (navigation, forms, lists, cards, modals). Map each piece to a kit component, and list the ones with no match. Show that map to the owner before restyling. On Astro 7 or later, add `compressHTML: true` to `astro.config.mjs` if it isn't there, or words beside links and inline code may run together (see step 2 of a new site).
+1. **Survey before changing anything.** Note the framework, how CSS is loaded (Tailwind and its version, CSS modules, a preprocessor, a UI library), how dark mode works, the fonts, the icon set, and the pieces each page uses (navigation, forms, lists, cards, modals). Map each piece to a kit component, and list the ones with no match. Show that map to the owner before restyling. On Astro 7 or later, add `compressHTML: true` to `astro.config.mjs` if it isn't there, or words beside links and inline code may run together (see step 2 of a new Astro site).
 2. **Check for class name clashes.** The kit uses short, generic class names, including `.page`, `.row`, `.title`, `.label`, `.lead`, `.small`, `.muted`, `.num`, `.link`, `.btn`, `.chip`, `.field`, `.media`, `.figure`, `.icon`, `.panel`, `.drawer`, `.toast` and `.pager`. Search the site for each one first; an existing `.btn` or `.title` picks up the kit's styles the moment `theme.css` loads. Rename the site's own class, or move that markup onto the kit component. A code highlighter (Prism, highlight.js, a Shiki theme) clashes the same way, bringing its own colors and background: switch it to Shiki's css-variables theme, or remove it.
 3. **Know what `theme.css` does globally:** `box-sizing` on everything, the `html`/`body` background, font and color, a 3px accent focus ring on every focusable element, and the hand cursor on buttons, summaries and labels. Expect every page to shift a little the moment it loads.
 4. **Load it in the way that fits the site:**
    - *Tailwind v4:* replace the site's `@import "tailwindcss"` with the kit's `tailwind.css`, as for a new site.
    - *Tailwind v3:* `tailwind.css` needs v4. Upgrade (`npx @tailwindcss/upgrade`) first, or load `theme.css` on its own and leave the site's Tailwind alone.
-   - *No Tailwind, or not Astro:* link Swiss Minimal's `theme.css` (`node_modules/@agentic-design-kits/swiss-minimal/kit/theme.css`, with its `fonts/` beside its `kit/`) and then `kit/verdigris.css` and `kit/fonts.css` as plain stylesheets (with this package's `fonts/` beside its `kit/`). The plain scripts (`panel.js`, `drawer.js`, …) work in any framework. The Astro components don't, so copy their markup from `COMPONENTS.md` or read it off the `.astro` files.
+   - *No Tailwind, or not Astro:* link Swiss Minimal's `theme.css`, then this package's `kit/fonts.css` and `kit/verdigris.css`, as plain stylesheets, in that order, and load Swiss Minimal's scripts (`panel.js`, `drawer.js`, …), which work in any framework. The Astro components are Astro-only, so copy their markup from `COMPONENTS.md` or read it off the `.astro` files. Steps 1 to 5 of "A new site on any stack" give the paths and the order.
 5. **Set up theming:** add the no-flash script from `DESIGN.md` to `<head>`, and replace the site's dark mode switch (a `.dark` class, say) with `<html data-theme>`; the kit's colors only follow `data-theme` and the system setting. 
 6. **Remove the old system as each part moves over:** its color palette and custom properties, other font families and weights, shadows, rounded corners, gradients, icon fonts, and a UI library's components. `theme.css` sits in a CSS layer (under Tailwind) or loads before the site's own CSS, so leftover unlayered site CSS wins every conflict and quietly undoes the kit.
 7. **Go a page type at a time:** tokens, type and the top bar first (they touch every page), then lists and forms, then the rest. Commit after each step, so a problem can be traced to one step.
 8. **Leave the content as it is:** don't rewrite copy, change URLs, or remove features to fit a component. Where the content and a rule conflict (an image with text set on it, a three-word all-caps label), raise it with the owner.
-9. **Check:** run `npx verdigris-check` and fix every FAIL (see step 12 of a new site). Then check each page against the "Do not" list in `DESIGN.md`, add the axe tests from Swiss Minimal's `TOOLING.md` (`node_modules/@agentic-design-kits/swiss-minimal/TOOLING.md`), and run the manual checks in both themes at phone and desktop widths.
+9. **Check:** run `npx verdigris-check` and fix every FAIL (see step 12 of a new Astro site). Then check each page against the "Do not" list in `DESIGN.md`, add the axe tests from Swiss Minimal's `TOOLING.md` (`node_modules/@agentic-design-kits/swiss-minimal/TOOLING.md`), and run the manual checks in both themes at phone and desktop widths.

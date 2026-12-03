@@ -13,7 +13,9 @@
 [![License: MIT](https://img.shields.io/github/license/danny-englander/agentic-design-kits)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/danny-englander/agentic-design-kits)](https://github.com/danny-englander/agentic-design-kits/commits/main)
 
-Design kits your AI agent can implement, for Astro and Tailwind v4.
+Design kits your AI agent can implement, in plain CSS for any web stack.
+
+Each kit is a stylesheet and a few small vanilla scripts, so it works in any site that serves HTML. Astro components and a Tailwind v4 entry point come with it, as optional extras for sites built that way. There are no React or Vue components yet.
 
 A kit here is not a library of components to copy and paste. It is a set of rules, and an agent that follows them: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Prompt what you want to implement, and a coding agent picks the components, writes the code and checks it against the rules.
 

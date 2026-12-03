@@ -129,7 +129,9 @@ Write them with Playwright's role locators (`page.getByRole('tab', { name: /Cont
 
 ## The design check
 
-The kit comes with a check that reads a site's source against its rules: `npx swiss-minimal-check` (`npx verdigris-check` in a Verdigris site, `npx kernel-mono-check` in a Kernel Mono one; each holds that kit's weights, type floor and rules on capitals). A Verdigris or Kernel Mono site has Swiss Minimal installed too, so `swiss-minimal-check` is there as well. Run in such a site, it says so and checks against that site's own kit. It needs nothing but Node: no build, no browser. It reads everything under `src/`, and a few files beside it: `package.json`, `astro.config.mjs`, `AGENTS.md`, `public/favicon.svg`.
+The kit comes with a check that reads a site's source against its rules: `npx swiss-minimal-check` (`npx verdigris-check` in a Verdigris site, `npx kernel-mono-check` in a Kernel Mono one; each holds that kit's weights, type floor and rules on capitals). A Verdigris or Kernel Mono site has Swiss Minimal installed too, so `swiss-minimal-check` is there as well. Run in such a site, it says so and checks against that site's own kit. It needs nothing but Node: no build, no browser. It reads everything under `src/` (or the whole folder, in a site with no `src/`), and a few files beside it: `package.json`, `astro.config.mjs`, `AGENTS.md`, `public/favicon.svg` (or `favicon.svg`). A copy of the kit's own `kit/` folder, in a site that copied it in, is the kit's and isn't read.
+
+It works on any stack. The design rules hold everywhere; the rules about the Astro setup (`compress-html`, `code-theme`, `kit-css`, `no-layout`) apply only to an Astro site: one with an `astro.config.*`, or `astro` in its `package.json`. In a site with no `package.json`, `no-kit` and `nvmrc` are skipped too: it has no npm.
 
 ```bash
 npx swiss-minimal-check
@@ -168,10 +170,10 @@ In Astro markup, write it as `{/* kit-allow: muted-paragraph — a sample of the
 | `icon-font` | FAIL | An icon font or icon CDN |
 | `three-value-box` | WARN | Padding or margin with three values |
 | `one-plate`, `one-fleuron-rule`, `one-slab-hero` | FAIL | Verdigris's plate and fleuron rule, Kernel Mono's slab hero: more than one on a page |
-| `kit-css`, `double-tailwind` | FAIL | No stylesheet imports the kit's `tailwind.css`; `@import "tailwindcss"` beside it |
-| `favicon` | FAIL | No `public/favicon.svg`, the starter's Astro logo, a rounded or gradient one |
-| `code-theme` | FAIL | Markdown in the site, and no `css-variables` code theme in `astro.config.mjs` |
-| `compress-html`, `nvmrc`, `agents-md`, `no-layout`, `no-kit` | WARN | The setup in `USING.md`: `compressHTML`, `.nvmrc`, the kit in `AGENTS.md`, a page with no layout, the kit not installed |
+| `kit-css`, `double-tailwind` | FAIL | Astro: no stylesheet imports the kit's `tailwind.css`. Any site: `@import "tailwindcss"` beside it |
+| `favicon` | FAIL | No `public/favicon.svg` (or `favicon.svg` in a site with no `public/`), the starter's Astro logo, a rounded or gradient one |
+| `code-theme` | FAIL | Astro: Markdown in the site, and no `css-variables` code theme in `astro.config.mjs` |
+| `compress-html`, `nvmrc`, `agents-md`, `no-layout`, `no-kit` | WARN | The setup in `USING.md`: `compressHTML` and a page with no layout (Astro only), `.nvmrc` and the kit not installed (a site with a `package.json`), the kit in `AGENTS.md` |
 
 It reads patterns in the source; it doesn't render the page. So it catches the rules that can be read in the code, and only those. It can't see:
 

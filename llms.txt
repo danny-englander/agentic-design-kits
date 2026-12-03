@@ -1,6 +1,6 @@
 # Swiss Minimal
 
-> An agentic design kit for Astro and Tailwind v4: a Swiss / Bauhaus look, written as rules for an AI coding agent to read and build from. Type-led, flat color, thick rules and one typeface (Overused Grotesk), with one accent, vermilion or azure.
+> An agentic design kit for any web stack (plain CSS and a few small vanilla scripts, with Astro components and a Tailwind v4 entry point as optional extras): a Swiss / Bauhaus look, written as rules for an AI coding agent to read and build from. Type-led, flat color, thick rules and one typeface (Overused Grotesk), with one accent, vermilion or azure.
 
 This file is the index of what the npm package holds (`node_modules/@agentic-design-kits/swiss-minimal/`). Every path below is in the package, at the version that is installed. Start with USING.md. Don't edit these files in `node_modules`; a fix belongs in the kit's repository.
 

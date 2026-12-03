@@ -2,7 +2,7 @@
   "name": "@agentic-design-kits/swiss-minimal",
   "version": "0.1.0",
   "private": true,
-  "description": "A type-led design kit: plain CSS, a few small scripts and Astro components, for Tailwind v4 sites.",
+  "description": "A type-led design kit for any web stack: plain CSS and a few small vanilla scripts, with Astro components and a Tailwind v4 entry point as optional extras.",
   "license": "MIT",
   "author": "Danny Englander",
   "homepage": "https://www.swissminimal.ch",
@@ -10,7 +10,7 @@
     "type": "git",
     "url": "git+https://github.com/danny-englander/agentic-design-kits.git"
   },
-  "keywords": ["design-kit", "css", "astro", "astro-component", "tailwindcss"],
+  "keywords": ["design-kit", "css", "vanilla-js", "html", "astro", "astro-component", "tailwindcss"],
   "publishConfig": { "access": "public" },
   "type": "module",
   "bin": { "swiss-minimal-check": "check/cli.mjs" },
