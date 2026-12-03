@@ -296,9 +296,12 @@ const share = {
         <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={3} class="text-xl" />Check the result</h3>
         <div class="min-w-0 sm:pl-[var(--step-inset)]">
           <p class="max-w-2xl">
-            Building isn't passing. Look at each page on a phone and a desktop, in light and dark,
-            against the "Do not" list in the kit's DESIGN.md. The kit's accessibility tests find
-            low contrast and missing labels.
+            Building isn't passing. Have your agent run the kit's check first:
+            <code>npx swiss-minimal-check</code> (or <code>verdigris-check</code>,
+            <code>kernel-mono-check</code>) reads the site against the rules and lists each break to
+            fix. Then look at each page on a phone and a desktop, in light and dark, against the "Do
+            not" list in the kit's DESIGN.md. The kit's accessibility tests find low contrast and
+            missing labels.
           </p>
         </div>
       </li>
