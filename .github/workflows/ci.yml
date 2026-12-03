@@ -32,6 +32,10 @@ jobs:
       - name: verdigris/kit/shared and kernel-mono/kit/shared match Swiss Minimal's components and scripts
         run: npm run shared:check
         working-directory: .
+      - name: kit/theme.css's token block matches tokens.json
+        if: matrix.site == 'demo'
+        run: npm run tokens:check
+        working-directory: .
       - name: The design check's own tests
         if: matrix.site == 'demo'
         run: npm run test:check
