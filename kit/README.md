@@ -43,6 +43,7 @@ Each site picks one accent: vermilion (the default, a red leaning toward orange)
 - `TOOLING.md`: recipes for accessibility tests (Playwright and axe), and a manual checklist.
 - `tokens.json`: every token value, light and dark, for both accents.
 - `kit/`: `tailwind.css`, `theme.css`, a few small plain scripts and the Astro components.
+- `check/`: the design check, `npx swiss-minimal-check`. It reads a site's source against the rules and lists each break with its file and line, so an agent can fix them and run it again.
 - `fonts/`: Overused Grotesk, and Source Code Pro for code.
 
 ## For AI agents

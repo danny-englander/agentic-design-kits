@@ -13,11 +13,13 @@
   "keywords": ["design-kit", "css", "astro", "astro-component", "tailwindcss"],
   "publishConfig": { "access": "public" },
   "type": "module",
+  "bin": { "swiss-minimal-check": "check/cli.mjs" },
   "workspaces": ["demo", "verdigris", "verdigris/demo", "kernel-mono", "kernel-mono/demo", "site"],
-  "files": ["kit", "fonts", "DESIGN.md", "COMPONENTS.md", "USING.md", "TOOLING.md", "tokens.json", "llms.txt"],
+  "files": ["kit", "check", "fonts", "DESIGN.md", "COMPONENTS.md", "USING.md", "TOOLING.md", "tokens.json", "llms.txt"],
   "scripts": {
     "shared": "node verdigris/scripts/shared.mjs && node kernel-mono/scripts/shared.mjs",
     "shared:check": "node verdigris/scripts/shared.mjs --check && node kernel-mono/scripts/shared.mjs --check",
+    "test:check": "node --test tests/check/check.test.mjs",
     "pack": "node --experimental-strip-types --no-warnings scripts/pack.ts",
     "release": "node --experimental-strip-types --no-warnings scripts/release.ts",
     "readme-art": "node --experimental-strip-types --no-warnings scripts/readme-art.ts",
@@ -32,7 +34,8 @@
     "./fonts/*": "./fonts/*",
     "./tokens.json": "./tokens.json",
     "./package.json": "./package.json",
-    "./*.js": "./kit/*.js"
+    "./*.js": "./kit/*.js",
+    "./check": "./check/check.mjs"
   },
   "peerDependencies": {
     "astro": ">=7.0.0",

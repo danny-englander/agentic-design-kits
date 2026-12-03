@@ -23,8 +23,10 @@
     "access": "public"
   },
   "type": "module",
+  "bin": { "kernel-mono-check": "check/cli.mjs" },
   "files": [
     "kit",
+    "check",
     "fonts/MartianMono-VF.woff2",
     "fonts/MartianMono-LICENSE.txt",
     "DESIGN.md",

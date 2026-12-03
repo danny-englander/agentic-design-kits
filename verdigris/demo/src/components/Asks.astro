@@ -18,7 +18,7 @@ const { requests, class: className } = Astro.props;
     {
       requests.map((r) => (
         <div class="grid gap-1 border-b border-rule py-4 last:border-b-0 sm:grid-cols-[1fr_1fr] sm:gap-6">
-          <dt class="font-bold">“{r.ask}”</dt>
+          <dt class="font-semibold">“{r.ask}”</dt>
           <dd class="muted">{r.gets}</dd>
         </div>
       ))

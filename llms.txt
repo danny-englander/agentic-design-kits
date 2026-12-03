@@ -18,6 +18,7 @@ This file is the index of what the npm package holds (`node_modules/@agentic-des
 - [kit/theme.css](kit/theme.css): Every token, the base styles and every component class, in plain CSS.
 - [kit/astro/](kit/astro/): The Astro components, imported as `@agentic-design-kits/swiss-minimal/astro/Name.astro`. `BaseLayout.astro` is the one every page is built on.
 - [kit/example.html](kit/example.html): A one-page example using only theme.css, for a site without Astro or Tailwind.
+- [check/check.mjs](check/check.mjs): The design check, run in a site as `npx swiss-minimal-check`: reads the source against DESIGN.md's rules and lists each break with its file and line. See "The design check" in TOOLING.md.
 
 ## Optional
 

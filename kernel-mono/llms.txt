@@ -19,6 +19,7 @@ This file is the index of what the npm package holds (`node_modules/@agentic-des
 - [kit/astro/](kit/astro/): The components written for Kernel Mono: BaseLayout, Mark (the line icons), SlabHero, Terminal and Tiles. Every other component is Swiss Minimal's, imported as `@agentic-design-kits/kernel-mono/astro/Name.astro`.
 - [theme.css](../swiss-minimal/kit/theme.css): Swiss Minimal's stylesheet, which Kernel Mono builds on: the shared tokens, base styles and component classes.
 - [kit/example.html](kit/example.html): A one-page example without Astro or Tailwind.
+- [check/cli.mjs](check/cli.mjs): The design check, run in a site as `npx kernel-mono-check`: reads the source against this kit's rules and lists each break with its file and line. See "The design check" in Swiss Minimal's [TOOLING.md](../swiss-minimal/TOOLING.md).
 
 ## Optional
 
