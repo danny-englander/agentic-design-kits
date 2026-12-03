@@ -8,84 +8,92 @@
    Dark mode follows the system. Force one with <html data-theme="light|dark">.
    The fonts live in ../fonts (SIL OFL 1.1, keep LICENSE.txt and SourceCodePro-LICENSE.txt beside them).
 
-   The design system's tokens.json is the source of truth for every token value.
-   If the two drift, tokens.json wins. */
+   The token block below is written from the design system's tokens.json by `npm run tokens`
+   (in the kit's repository). To change a value, change tokens.json. */
 
 @import "./fonts.css";
 
-/* ---------- Tokens ---------- */
+/* ---------- Tokens (generated: edit tokens.json, then `npm run tokens`) ---------- */
+/* Every value here comes from tokens.json, where each token's full usage note is. CI fails
+   if this block and tokens.json differ. Hand-written tokens follow the block. */
 :root {
-  --paper: #f3f0e9;        /* page background, warm cream */
-  --ink: #0e0e0e;          /* text, rules, hover fill */
-  --muted: #6a665d;        /* secondary text */
-  --rule: #cfcabd;         /* thin row dividers */
-  --accent: #e5301b;       /* brand vermilion: BIG shapes only (hero shapes, primary play/action icon, tiles) */
-  --accent-ink: #ffffff;   /* text on a vermilion fill */
-  --accent-text: #cc2812;  /* vermilion for small text on cream (4.7:1) */
-  --accent-bright: #ff5b3c;/* vermilion for small text on the dark panel (6.3:1) */
-  --bar: #0e0e0e;          /* dark surfaces: player bar, slide-down panel, toast */
-  --bar-ink: #f3f0e9;      /* text on dark surfaces */
-  --row-hover-bg: var(--ink);   /* list row fill on hover */
-  --row-active-bg: var(--ink);  /* list row fill when active */
-  --row-fg: var(--paper);       /* text on a filled row */
-  --row-edge: var(--ink);       /* 6px left edge of the active row (invisible in light) */
-  --row-meta: var(--muted);     /* a list row's subline: muted in both themes; a kit built on this one may set its own */
-  /* Code colors: the one place more color is allowed, and only inside pre and code (see
-     "Code colors" in DESIGN.md). -bright is for a dark .pre--bar block, the same in both themes. */
-  --code-keyword: #b3197c;      /* magenta: keywords (5.5:1 on paper) */
-  --code-string: #00727c;       /* teal: strings, tags (5.0:1) */
-  --code-constant: #a85000;     /* orange: numbers, constants, names (4.8:1) */
-  --code-comment: var(--muted); /* comments */
-  --code-keyword-bright: #ff6fc4;
-  --code-string-bright: #4fd3dc;
-  --code-constant-bright: #ffa04a;
-  --code-comment-bright: #b9b5ab;
+  --paper: #f3f0e9;                /* Page background */
+  --ink: #0e0e0e;                  /* Body text, headings and the 2px thick rules on `paper` */
+  --muted: #6a665d;                /* Secondary text */
+  --rule: #cfcabd;                 /* Thin 1px row dividers on `paper` */
+  --accent: #e5301b;               /* Brand vermilion for LARGE shapes only */
+  --accent-ink: #ffffff;           /* Text on a vermilion fill */
+  --accent-text: #cc2812;          /* Vermilion for small text on `paper` */
+  --accent-bright: #ff5b3c;        /* Vermilion for small text and marks on a dark `bar` surface */
+  --bar: #0e0e0e;                  /* Dark surfaces that stay dark in both themes */
+  --bar-ink: #f3f0e9;              /* Text on `bar` (17:1 light, 15:1 dark) */
+  --row-hover-bg: var(--ink);      /* List row fill on hover */
+  --row-active-bg: var(--ink);     /* List row fill when the row is the active/current one */
+  --row-fg: var(--paper);          /* All text on a filled row, muted text included */
+  --row-meta: var(--muted);        /* The subline under a list row's name: `muted` in both themes */
+  --row-edge: var(--ink);          /* 6px left edge of the active row */
+  --code-keyword: #b3197c;         /* Code only: magenta for keywords */
+  --code-string: #00727c;          /* Code only: teal for strings */
+  --code-constant: #a85000;        /* Code only: orange for numbers */
+  --code-comment: var(--muted);    /* Code only: comments, in `muted` (5.0:1 light, 9.6:1 dark) */
+  --code-keyword-bright: #ff6fc4;  /* Code only: magenta on a dark `bar` block */
+  --code-string-bright: #4fd3dc;   /* Code only: teal on a dark `bar` block */
+  --code-constant-bright: #ffa04a; /* Code only: orange on a dark `bar` block */
+  --code-comment-bright: #b9b5ab;  /* Code only: comments on a dark `bar` block */
+  --font-mono: "Source Code Pro", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
-  --font-mono: "Source Code Pro", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; /* code only */
+  /* Type */
+  --size-100: 0.875rem;            /* The floor: labels, meta */
+  --size-200: 1rem;                /* Chrome: top bar, panel, drawer, toast */
+  --size-300: 1.125rem;            /* Body on phones */
+  --size-400: 1.25rem;             /* Body from 768px; list titles */
+  --size-500: 1.375rem;            /* H4; lead on phones; pull quotes */
+  --size-600: 1.5rem;              /* Lead from 768px; list titles from 768px */
+  --size-700: 1.75rem;             /* Small headings */
+  --size-800: 2rem;                /* Large list and card titles from 768px */
+  --size-900: 2.25rem;             /* H2 on phones; menu items */
+  --size-1000: 3rem;               /* H2 from 768px */
+  --size-display: clamp(4rem, 13vw, 10.5rem); /* Hero title */
+  --size-display-split: clamp(3.5rem, 8vw, 8rem); /* Hero title beside an image */
+  --size-page-title: clamp(3rem, 9vw, 7.5rem); /* Page title, fluid */
+  --size-post-feature: clamp(2.5rem, 5.5vw, 5rem); /* Post feature title, fluid */
+  --size-post-title: clamp(2.5rem, 6vw, 5rem); /* Post header title, fluid */
+  --weight-body: 400;              /* Body copy */
+  --weight-medium: 500;            /* Small labels, chrome */
+  --weight-strong: 700;            /* Names and small bold text */
+  --weight-display: 700;           /* Big headings */
+  --leading-body: 1.8;             /* Body line height */
+  --leading-lead: 1.375;           /* The lead paragraph, on a page or a post header */
+  --leading-small: 1.375;          /* Small text: meta, captions, footnotes, notes */
+  --leading-tight: 1.3;            /* Controls, fields, panel sub-items, h4, pull quote */
+  --heading-color: currentColor;   /* h3 and h4 headings */
+  --heading-color-bar: currentColor; /* The same on a dark surface */
+  --label-case: uppercase;         /* Every small label; set to none for a theme with no capitals */
+  --label-tracking: 0.08em;        /* Labels */
+  --label-tracking-wide: 0.1em;    /* Field labels, top-bar buttons */
+  --badge-tracking: 0.04em;        /* The ellipse badge */
 
-  /* Type: every size, weight and label style below reads these, so a theme built on this kit
-     can change its type here rather than rule by rule. */
-  --size-100: 0.875rem;    /* the floor: labels, meta */
-  --size-200: 1rem;        /* chrome: top bar, panel, drawer, toast; captions, footnotes, footer note */
-  --size-300: 1.125rem;    /* body on phones */
-  --size-400: 1.25rem;     /* body from 768px; list titles */
-  --size-500: 1.375rem;    /* h4; lead on phones; pull quotes */
-  --size-600: 1.5rem;      /* lead from 768px; list titles from 768px */
-  --size-700: 1.75rem;     /* small headings */
-  --size-800: 2rem;
-  --size-900: 2.25rem;     /* h2 on phones; menu items */
-  --size-1000: 3rem;       /* h2 from 768px */
-  --size-display: clamp(4rem, 13vw, 10.5rem);       /* hero title */
-  --size-display-split: clamp(3.5rem, 8vw, 8rem);   /* hero title beside an image */
-  --size-page-title: clamp(3rem, 9vw, 7.5rem);
-  --size-post-feature: clamp(2.5rem, 5.5vw, 5rem);
-  --size-post-title: clamp(2.5rem, 6vw, 5rem);
-  --weight-body: 400;      /* body copy */
-  --weight-medium: 500;    /* small labels, chrome */
-  --weight-strong: 700;    /* names and small bold text */
-  --weight-display: 700;   /* big headings */
-  /* Line heights, by role. Headings keep their own, set rule by rule for their size. */
-  --leading-body: 1.8;     /* body: every paragraph, list item and card summary */
-  --leading-lead: 1.375;   /* the lead paragraph */
-  --leading-small: 1.375;  /* small text: meta, captions, footnotes, notes */
-  --leading-tight: 1.3;    /* controls, fields, panel sub-items, h4, pull quote */
-  --heading-color: currentColor;  /* h3 and h4: the text's own color; a theme may set its own */
-  --heading-color-bar: currentColor;  /* the same on a dark surface (panel, drawer, bars) */
-  --label-case: uppercase;       /* every small label; set to none for a theme with no capitals */
-  --label-tracking: 0.08em;      /* labels */
-  --label-tracking-wide: 0.1em;  /* field labels, top-bar buttons */
-  --badge-tracking: 0.04em;      /* the ellipse badge */
-  --page-max: 88rem;       /* content width */
-  --gutter: 1rem;          /* page side padding; 2rem from 640px up */
-  --row-num: 3rem;         /* the number column of a list row and its section header, from 768px */
-  --note-date: 10rem;      /* the date column of a note row and its section header, from 768px */
-  --note-date-box: 5rem;   /* the least width of a note row's boxed date, so every box matches */
-  --bar-h: 5rem;           /* fixed bottom bar height, if you have one */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Spacing and layout */
+  --space-1: 0.25rem;              /* Gap between a field label and its field */
+  --space-2: 0.5rem;               /* Gap between filter buttons and between grid columns */
+  --space-3: 0.75rem;              /* Top bar vertical padding */
+  --space-4: 1rem;                 /* List row vertical padding */
+  --space-6: 1.5rem;               /* Gap between a section header and its rows; form padding */
+  --space-8: 2rem;                 /* Side gutter from 640px */
+  --space-12: 3rem;                /* Hero top padding on phones */
+  --space-16: 4rem;                /* Space between page sections */
+  --space-20: 5rem;                /* Hero padding from 768px */
+  --page-max: 88rem;               /* Content width, centered (`.page`, `.panel-inner`) */
+  --gutter: 1rem;                  /* Page side padding */
+  --bar-h: 5rem;                   /* Height of a fixed bottom bar */
+  --row-num: 3rem;                 /* The number column of a list row and of its section header */
+  --note-date: 10rem;              /* The date column of a note row and of its section header */
+  --note-date-box: 5rem;           /* The least width of a note row's boxed date */
+
+  /* Radius */
+  --radius-none: 0;                /* Everything: buttons, fields, rows, panels, cards */
+  --radius-round: 9999px;          /* Six small marks only */
   color-scheme: light;
-}
-@media (min-width: 640px) {
-  :root { --gutter: 2rem; }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -98,7 +106,6 @@
     --accent-text: #ff4b2b;
     --accent-bright: #ff4b2b;
     --bar: #1b1b1a;
-    --bar-ink: #f3f0e9;
     --row-hover-bg: #151514;
     --row-active-bg: var(--bar);
     --row-fg: var(--ink);
@@ -119,7 +126,6 @@
   --accent-text: #ff4b2b;
   --accent-bright: #ff4b2b;
   --bar: #1b1b1a;
-  --bar-ink: #f3f0e9;
   --row-hover-bg: #151514;
   --row-active-bg: var(--bar);
   --row-fg: var(--ink);
@@ -130,17 +136,12 @@
   color-scheme: dark;
 }
 
-/* ---------- Accent: vermilion (the default) or azure ---------- */
-/* Each site names its one accent on <html>: data-accent="vermilion" (a red leaning toward
-   orange, the values in :root above, also used when the attribute is missing) or "azure"
-   (below: a blue leaning toward green). BaseLayout sets it. Only the four accent tokens change; paper, ink and the dark bars stay
-   the same. Each value passes the same contrast checks as the vermilion it replaces (see
-   tokens.json). */
+/* Accent: azure. The other tokens stay. */
 :root[data-accent="azure"] {
-  --accent: #0f8f8c;       /* large shapes and the focus ring (3.5:1 on paper) */
-  --accent-ink: #ffffff;   /* text on an azure fill (6.3:1 on accent-text) */
-  --accent-text: #0b6b69;  /* small azure text on cream (5.6:1) */
-  --accent-bright: #3fc9c4;/* small azure text on dark surfaces (9.5:1) */
+  --accent: #0f8f8c;
+  --accent-ink: #ffffff;
+  --accent-text: #0b6b69;
+  --accent-bright: #3fc9c4;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-accent="azure"]:not([data-theme="light"]) {
@@ -155,6 +156,15 @@
   --accent-ink: #0c0c0c;
   --accent-text: #3fc9c4;
   --accent-bright: #3fc9c4;
+}
+/* ---------- End of generated tokens ---------- */
+
+/* Hand-written: not in tokens.json. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 640px) {
+  :root { --gutter: 2rem; }   /* tokens.json gives 1rem; the page side padding doubles from 640px */
 }
 
 /* ---------- Base ---------- */
