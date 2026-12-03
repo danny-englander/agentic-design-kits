@@ -335,8 +335,20 @@ function rulesFor(kit) {
 const SOURCE_EXT = new Set(['.astro', '.css', '.md', '.mdx', '.html', '.ts', '.tsx', '.js', '.mjs']);
 const SKIP_DIRS = new Set(['node_modules', 'dist']);
 
+// A site without npm copies the kit's kit/ folder into its own. That folder is the kit's, not the
+// site's, so it is not read: it is known by the stylesheet each kit keeps there, and how it opens.
+const KIT_FOLDER_MARKS = {
+  'theme.css': '/* Swiss Minimal theme kit',
+  'verdigris.css': '/* Verdigris: the theme on top of Swiss Minimal',
+  'kernel-mono.css': '/* Kernel Mono: the theme on top of Swiss Minimal',
+};
+const isKitFolder = (dir, names) =>
+  Object.entries(KIT_FOLDER_MARKS).some(([f, mark]) => names.includes(f) && readFileSync(join(dir, f), 'utf8').startsWith(mark));
+
 function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
+  const names = readdirSync(dir);
+  if (isKitFolder(dir, names)) return out;
+  for (const name of names) {
     if (SKIP_DIRS.has(name) || name.startsWith('.')) continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
@@ -436,44 +448,52 @@ export function check(root, kitName = 'swiss-minimal') {
   const read = (p) => (existsSync(join(root, p)) ? readFileSync(join(root, p), 'utf8') : null);
   const project = (level, id, file, note, says) => add(level, id, file, 0, note, says);
   const pkgName = `@agentic-design-kits/${kitName}`;
-  const pkg = JSON.parse(read('package.json') ?? '{}');
+  const pkgText = read('package.json');
+  const pkg = JSON.parse(pkgText ?? '{}');
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
 
-  if (!deps[pkgName] && pkg.name !== pkgName)
-    project('WARN', 'no-kit', 'package.json', `${pkgName} is not a dependency.`, 'Install the kit from npm (USING.md, step 3).');
+  // The Astro setup (USING.md, "A new Astro site") is checked only on an Astro site. A site on
+  // any other stack links the kit's plain CSS and scripts, and the Astro rules don't apply to it.
+  const configFile = ['astro.config.mjs', 'astro.config.ts', 'astro.config.js', 'astro.config.mts', 'astro.config.cjs'].find((f) => read(f) !== null);
+  const isAstro = Boolean(configFile || deps.astro);
+
+  // A site with no package.json has no npm: it copies the kit (USING.md, "Any stack").
+  if (pkgText !== null && !deps[pkgName] && pkg.name !== pkgName)
+    project('WARN', 'no-kit', 'package.json', `${pkgName} is not a dependency.`, 'Install the kit from npm (USING.md, "A new Astro site", step 3).');
 
   let up = resolve(root), nvmrc = false;
   for (let i = 0; i < 4 && !nvmrc; i++, up = resolve(up, '..')) nvmrc = existsSync(join(up, '.nvmrc'));
-  if (!nvmrc) project('WARN', 'nvmrc', '.', 'No .nvmrc.', 'Write down the Node version: node --version > .nvmrc');
+  if (pkgText !== null && !nvmrc) project('WARN', 'nvmrc', '.', 'No .nvmrc.', 'Write down the Node version: node --version > .nvmrc');
 
-  const configFile = ['astro.config.mjs', 'astro.config.ts', 'astro.config.js'].find((f) => read(f) !== null);
   const config = configFile ? read(configFile) : '';
   const astroMajor = Number(String(deps.astro ?? '').match(/\d+/)?.[0] ?? 0);
-  if (configFile && astroMajor >= 7 && !/compressHTML\s*:\s*true/.test(config))
-    project('WARN', 'compress-html', configFile, 'Astro 7 or later without compressHTML: true.', 'Words beside links and inline code can run together (USING.md, step 2).');
-  if (configFile && files.some((f) => /\.mdx?$/.test(f)) && !/theme\s*:\s*['"]css-variables['"]/.test(config))
+  if (isAstro && configFile && astroMajor >= 7 && !/compressHTML\s*:\s*true/.test(config))
+    project('WARN', 'compress-html', configFile, 'Astro 7 or later without compressHTML: true.', 'Words beside links and inline code can run together (USING.md, "A new Astro site", step 2).');
+  if (isAstro && configFile && files.some((f) => /\.mdx?$/.test(f)) && !/theme\s*:\s*['"]css-variables['"]/.test(config))
     project('FAIL', 'code-theme', configFile, 'Markdown without shikiConfig: { theme: \'css-variables\' }.', 'Code blocks get the highlighter\'s own colors and background, not the kit\'s.');
 
   const css = files.filter((f) => f.endsWith('.css')).map((f) => [f, readFileSync(f, 'utf8')]);
-  if (css.length && !css.some(([, s]) => s.includes(`${pkgName}/tailwind.css`) || s.includes(`${pkgName}/theme.css`)))
+  if (isAstro && css.length && !css.some(([, s]) => s.includes(`${pkgName}/tailwind.css`) || s.includes(`${pkgName}/theme.css`)))
     project('FAIL', 'kit-css', '.', `No stylesheet imports ${pkgName}/tailwind.css.`, `One stylesheet starts with @import "${pkgName}/tailwind.css".`);
   for (const [f, s] of css)
     if (/@import\s+["']tailwindcss["']/.test(s))
       project('FAIL', 'double-tailwind', relative(root, f), '@import "tailwindcss" beside the kit.', 'The kit\'s tailwind.css already imports Tailwind; a second import doubles it.');
 
-  const favicon = read('public/favicon.svg');
-  if (favicon === null) project('FAIL', 'favicon', 'public', 'No public/favicon.svg.', 'Draw one as Favicon in DESIGN.md describes.');
+  // An Astro site serves public/; a plain one may keep its favicon at the root, beside its pages.
+  const faviconFile = ['public/favicon.svg', 'favicon.svg'].find((f) => read(f) !== null);
+  const favicon = faviconFile ? read(faviconFile) : null;
+  if (favicon === null) project('FAIL', 'favicon', isAstro ? 'public' : '.', isAstro ? 'No public/favicon.svg.' : 'No favicon.svg.', 'Draw one as Favicon in DESIGN.md describes.');
   else if (/path\s*\{\s*fill:\s*#000;?\s*\}/i.test(favicon) || /astro/i.test(favicon))
-    project('FAIL', 'favicon', 'public/favicon.svg', 'Still the starter\'s Astro logo.', 'Draw the site\'s own as Favicon in DESIGN.md describes.');
+    project('FAIL', 'favicon', faviconFile, 'Still the starter\'s Astro logo.', 'Draw the site\'s own as Favicon in DESIGN.md describes.');
   else if (/\brx=|border-radius|Gradient/.test(favicon))
-    project('FAIL', 'favicon', 'public/favicon.svg', 'Rounded or with a gradient.', 'Square corners, no gradient.');
+    project('FAIL', 'favicon', faviconFile, 'Rounded or with a gradient.', 'Square corners, no gradient.');
 
   const agents = read('AGENTS.md') ?? read('CLAUDE.md');
   const inKitRepo = String(deps[pkgName] ?? '').startsWith('file:'); // the kits' own demos
   if (agents !== null && !inKitRepo && !agents.includes(pkgName) && pkg.name !== pkgName && !agents.includes(kit.title))
-    project('WARN', 'agents-md', 'AGENTS.md', 'AGENTS.md does not name the kit.', 'Add the part in USING.md, step 10, so the next agent reads the rules.');
+    project('WARN', 'agents-md', 'AGENTS.md', 'AGENTS.md does not name the kit.', 'Add the part in USING.md ("A new Astro site", step 10, or "Any stack"), so the next agent reads the rules.');
 
-  const pages = files.filter((f) => /[/\\]pages[/\\].*\.(astro|mdx?)$/.test(f));
+  const pages = isAstro ? files.filter((f) => /[/\\]pages[/\\].*\.(astro|mdx?)$/.test(f)) : [];
   const hasLayout = (s) => /<(?:BaseLayout|[A-Z]\w*Layout)\b|^layout:\s*\S/m.test(s);
   for (const p of pages) {
     const src = readFileSync(p, 'utf8');

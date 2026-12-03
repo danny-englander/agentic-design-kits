@@ -158,3 +158,57 @@ test('Kernel Mono: monospace everywhere, 800 for headings, one slab hero', () =>
   assert.deepEqual(findings.filter((f) => f.id === 'weight').map((f) => f.note), ['font-bold']);
   assert.ok(!ids(findings).includes('mono-outside-code'));
 });
+
+test('a plain site, with no Astro and no Tailwind, is not held to the Astro setup', () => {
+  // No package.json, no astro.config, pages that are plain HTML with no layout, and the kit's
+  // own kit/ folder copied in beside them (it is the kit's, so it is not read).
+  const root = mkdtempSync(join(tmpdir(), 'kit-check-'));
+  const site = {
+    'index.html': `<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="swiss-minimal/kit/theme.css">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <h1 class="display">Field notes</h1>
+  <p class="lead">A plain line of text.</p>
+  <script type="module" src="swiss-minimal/kit/panel.js"></script>
+</body>
+</html>
+`,
+    'about.md': '# About\n\nA page in Markdown, for a static site generator.\n',
+    'styles/site.css': '.hero { padding: 3rem 0; }\n',
+    'favicon.svg': GOOD_FAVICON,
+    'swiss-minimal/kit/theme.css': '/* Swiss Minimal theme kit: plain CSS, no framework needed. */\n.toast { box-shadow: 0 2px 8px #000; border-radius: 8px; }\n',
+    'swiss-minimal/kit/panel.js': 'el.className = "rounded-lg";\n',
+  };
+  try {
+    for (const [path, text] of Object.entries(site)) {
+      mkdirSync(dirname(join(root, path)), { recursive: true });
+      writeFileSync(join(root, path), text);
+    }
+    assert.deepEqual(check(root).findings, []);
+
+    // The design rules still hold in plain HTML and CSS.
+    writeFileSync(join(root, 'styles/site.css'), '.card { border-radius: 8px; }\n');
+    rmSync(join(root, 'favicon.svg'));
+    assert.deepEqual(ids(check(root).findings, 'FAIL'), ['favicon', 'rounded']);
+
+    // A package.json makes it an npm site: the kit should be installed, and the Node version kept.
+    writeFileSync(join(root, 'package.json'), JSON.stringify({ dependencies: { vite: '^7.0.0' } }));
+    assert.deepEqual(ids(check(root).findings, 'WARN'), ['no-kit', 'nvmrc']);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('astro in package.json, with no config file, is an Astro site', () => {
+  const findings = run({
+    'astro.config.mjs': null,
+    'src/styles/global.css': '.a { padding: 1rem; }\n',
+    'src/pages/index.astro': '<h1>Hi</h1>',
+  });
+  assert.deepEqual(ids(findings, 'FAIL'), ['kit-css']);
+  assert.deepEqual(ids(findings, 'WARN'), ['no-layout']);
+});
