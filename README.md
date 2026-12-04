@@ -13,7 +13,9 @@
 [![License: MIT](https://img.shields.io/github/license/danny-englander/agentic-design-kits)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/danny-englander/agentic-design-kits)](https://github.com/danny-englander/agentic-design-kits/commits/main)
 
-**Agentic Driven Development:** a set of rules an agent follows, combined with your prompts, to create beautiful bespoke UIs and websites. Three design kits, for Astro and Tailwind v4.
+**Agentic Driven Development:** a set of rules an agent follows, combined with your prompts, to create beautiful bespoke UIs and websites. Three design kits, for any web stack.
+
+Each kit is a stylesheet and a few small vanilla scripts, so it works in any site that serves HTML. Astro components and a Tailwind v4 entry point come with it, as optional extras for sites built that way. There are no React or Vue components yet.
 
 A kit here is not a library of components to copy and paste. It is the rules: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Prompt what you want in plain words, the way you would to a designer. Your coding agent picks the components, writes the code, and runs the kit's design check to read the result against the rules.
 

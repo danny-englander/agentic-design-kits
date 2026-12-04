@@ -2,7 +2,7 @@
   "name": "@agentic-design-kits/kernel-mono",
   "version": "0.1.0",
   "private": true,
-  "description": "A design kit in Martian Mono, black, white and one yellow, with line icons, for Astro and Tailwind v4 sites. Built on Swiss Minimal.",
+  "description": "A design kit in Martian Mono, black, white and one yellow, with line icons, for any web stack: plain CSS and small vanilla scripts, with Astro components and a Tailwind v4 entry point as optional extras. Built on Swiss Minimal.",
   "license": "MIT",
   "author": "Danny Englander",
   "homepage": "https://kernelmono.agenticdesignkits.com",
@@ -14,6 +14,8 @@
   "keywords": [
     "design-kit",
     "css",
+    "vanilla-js",
+    "html",
     "astro",
     "astro-component",
     "tailwindcss",

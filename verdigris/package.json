@@ -2,7 +2,7 @@
   "name": "@agentic-design-kits/verdigris",
   "version": "0.1.0",
   "private": true,
-  "description": "A design kit in Cormorant, copper green and engraved line work, for Astro and Tailwind v4 sites. Built on Swiss Minimal.",
+  "description": "A design kit in Cormorant, copper green and engraved line work, for any web stack: plain CSS and small vanilla scripts, with Astro components and a Tailwind v4 entry point as optional extras. Built on Swiss Minimal.",
   "license": "MIT",
   "author": "Danny Englander",
   "homepage": "https://www.verdigris.ch",
@@ -11,7 +11,7 @@
     "url": "git+https://github.com/danny-englander/agentic-design-kits.git",
     "directory": "verdigris"
   },
-  "keywords": ["design-kit", "css", "astro", "astro-component", "tailwindcss"],
+  "keywords": ["design-kit", "css", "vanilla-js", "html", "astro", "astro-component", "tailwindcss"],
   "publishConfig": { "access": "public" },
   "type": "module",
   "bin": { "verdigris-check": "check/cli.mjs" },

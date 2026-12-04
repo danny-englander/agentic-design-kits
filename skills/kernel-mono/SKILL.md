@@ -1,6 +1,6 @@
 ---
 name: kernel-mono
-description: Build or restyle a website with the Kernel Mono design kit (@agentic-design-kits/kernel-mono), a monospace kit in Martian Mono, black, white and one yellow, with slabs of color and line icons, for Astro and Tailwind v4, built on Swiss Minimal. Use when a project has the kit installed or the user asks for Kernel Mono, and the task is to start a site, add or change a page or component, restyle an existing site, or check a page against the kit's rules.
+description: Build or restyle a website with the Kernel Mono design kit (@agentic-design-kits/kernel-mono), a monospace kit in Martian Mono, black, white and one yellow, with slabs of color and line icons, built on Swiss Minimal: plain CSS and small vanilla scripts for any web stack, with optional Astro components and a Tailwind v4 entry point. Use when a project has the kit installed or the user asks for Kernel Mono, and the task is to start a site, add or change a page or component, restyle an existing site, or check a page against the kit's rules.
 ---
 
 # Kernel Mono
@@ -12,7 +12,7 @@ Kernel Mono is an agentic design kit: a set of rules for you to follow, not a li
 Look for `node_modules/@agentic-design-kits/kernel-mono/`.
 
 - **It is there:** read its `llms.txt`, the index of the package's files.
-- **It is not there:** install it with `npm install @agentic-design-kits/kernel-mono`, in an Astro project with Tailwind v4 and Node 24 or later. Check the project's `.nvmrc` before running `node`, `npm` or `npx`. With no site at all yet, make the project first: `USING.md`'s new-site steps begin with the command for it, and that file is in the kit's repository until the package is installed.
+- **It is not there:** install it with `npm install @agentic-design-kits/kernel-mono`, with Node 24 or later. Any site can use it: `USING.md` has a route for Astro (with Tailwind v4) and one for any other stack, which links the plain CSS and scripts. The Astro components work only in Astro. Check the project's `.nvmrc` before running `node`, `npm` or `npx`. With no site at all yet, make the project first: `USING.md`'s new-site steps begin with the command for it, and that file is in the kit's repository until the package is installed.
 
 Swiss Minimal (`@agentic-design-kits/swiss-minimal`) is installed with it, as the kit it is built on. Import everything from `@agentic-design-kits/kernel-mono`, never from Swiss Minimal.
 
@@ -28,7 +28,7 @@ Paths are inside `node_modules/@agentic-design-kits/kernel-mono/` unless they sa
 
 ## While you work
 
-- Import everything from `@agentic-design-kits/kernel-mono` (`/tailwind.css`, `/astro/Hero.astro`, `/types`). Never edit files in `node_modules`.
+- In Astro, import everything from `@agentic-design-kits/kernel-mono` (`/tailwind.css`, `/astro/Hero.astro`, `/types`). A site on any other stack links the kit's stylesheets and scripts and copies each component's markup from `COMPONENTS.md`, as `USING.md` says. Never edit files in `node_modules`.
 - Use the kit's classes and token utilities. Never add a color, a typeface, a shadow or a radius the kit does not have.
 - No capitals anywhere on a page, and no text under 14px. One family, Martian Mono, for text and code alike.
 - Yellow never sits on white: in the light theme it appears only on black (the slab, the primary button). See Color in `DESIGN.md`.
@@ -37,6 +37,6 @@ Paths are inside `node_modules/@agentic-design-kits/kernel-mono/` unless they sa
 
 ## Before you finish
 
-Run `npx kernel-mono-check` in the site. It reads the source against the kit's rules and lists each break with its file and line. Fix every FAIL and run it again until there are none; fix each WARN or leave it on purpose with a `kit-allow` note (`USING.md`, step 12, says how).
+Run `npx kernel-mono-check` in the site. It reads the source against the kit's rules and lists each break with its file and line. Fix every FAIL and run it again until there are none; fix each WARN or leave it on purpose with a `kit-allow` note (`USING.md` says how, in "Check before calling it done").
 
 Then check each page against the "Do not" list in `DESIGN.md`, at about 375px and 1280px wide, in light and dark. Run the site's type check and tests, and the axe tests from `TOOLING.md` if the site has them.

@@ -30,7 +30,7 @@ const {
   title,
   headline,
   article,
-  description = 'An agentic design kit for Astro and Tailwind v4: Swiss / Bauhaus rules your AI coding agent reads and builds from. Type-led, flat color, one typeface.',
+  description = 'An agentic design kit in plain CSS, for any web stack: Swiss / Bauhaus rules your AI coding agent reads and builds from. Type-led, flat color, one typeface.',
   bottomBar = false,
 } = Astro.props;
 const menu = menuFor(Astro.url.pathname);
@@ -59,8 +59,8 @@ if (path === '/') {
       description,
       url: new URL('/', Astro.site).href,
       codeRepository: 'https://github.com/danny-englander/agentic-design-kits',
-      programmingLanguage: ['CSS', 'Astro', 'TypeScript'],
-      runtimePlatform: 'Astro and Tailwind CSS v4',
+      programmingLanguage: ['CSS', 'JavaScript', 'HTML', 'Astro', 'TypeScript'],
+      runtimePlatform: 'Any web stack: HTML, CSS and JavaScript. Astro and Tailwind CSS v4 optional',
       license: 'https://opensource.org/licenses/MIT',
       keywords: 'agentic design kit, design system, AI coding agents, Astro, Tailwind CSS',
       author,
@@ -201,7 +201,7 @@ const tabs = [
 
   <slot />
 
-  <Footer slot="footer" name="Swiss Minimal" description="A Swiss / Bauhaus design kit for Astro and Tailwind v4." links={footerLinks} related={related}>
+  <Footer slot="footer" name="Swiss Minimal" description="A Swiss / Bauhaus design kit for any web stack." links={footerLinks} related={related}>
     <Fragment slot="note">Designed by Danny Englander with Claude Code. Open to pull requests on <a href="https://github.com/danny-englander/agentic-design-kits">GitHub</a>.</Fragment>
   </Footer>
 

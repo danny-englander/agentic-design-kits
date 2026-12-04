@@ -4,7 +4,9 @@
 
 # Swiss Minimal Design Kit
 
-A design kit your AI agent can implement, for Astro and Tailwind v4. Swiss / Bauhaus: type-led, flat color, thick rules, one typeface.
+A design kit your AI agent can implement, in plain CSS for any web stack. Swiss / Bauhaus: type-led, flat color, thick rules, one typeface.
+
+The kit is a stylesheet and a few small vanilla scripts, for any site that serves HTML. Astro components and a Tailwind v4 entry point come with it, as optional extras.
 
 It is not a library of components to copy and paste. It is a set of rules, and an agent that follows them: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Prompt what you want to implement, and a coding agent picks the components, writes the code and checks it against the rules. See [Agentic Driven Development](https://www.swissminimal.ch/agentic-driven-development/) on the demo site.
 
@@ -16,11 +18,22 @@ Swiss Minimal is one of the [Agentic Design Kits](https://github.com/danny-engla
 npm install @agentic-design-kits/swiss-minimal
 ```
 
+**Any stack.** Link the stylesheet, and load the scripts the page uses. The fonts are in the package's `fonts/`, beside `kit/`, and `theme.css` finds them there:
+
+```html
+<link rel="stylesheet" href="/node_modules/@agentic-design-kits/swiss-minimal/kit/theme.css">
+<script type="module" src="/node_modules/@agentic-design-kits/swiss-minimal/kit/panel.js"></script>
+```
+
+Serve those paths however the site serves files (a bundler can import `@agentic-design-kits/swiss-minimal/theme.css`), or copy `kit/` and `fonts/` side by side into the site. The markup for each component is in `COMPONENTS.md`, and `kit/example.html` is a whole page built this way. `USING.md` has the steps, the no-flash theme script among them.
+
+**Tailwind v4.** One import, at the top of the site's global stylesheet, loads Tailwind and the kit:
+
 ```css
 @import "@agentic-design-kits/swiss-minimal/tailwind.css";
 ```
 
-That one import, at the top of the site's global stylesheet, loads Tailwind and the kit. Components, types and scripts are imported by name:
+**Astro.** Components, types and scripts are imported by name. The components are Astro-only:
 
 ```astro
 ---

@@ -6,7 +6,9 @@
 
 # Verdigris Design Kit
 
-A design kit your AI agent can implement, for Astro and Tailwind v4: Swiss Minimal's strict grid, set in Cormorant, in verdigris and copper, with ornament that earns its place. No capitals anywhere, for accessibility.
+A design kit your AI agent can implement, in plain CSS for any web stack: Swiss Minimal's strict grid, set in Cormorant, in verdigris and copper, with ornament that earns its place. No capitals anywhere, for accessibility.
+
+The kit is stylesheets and a few small vanilla scripts, for any site that serves HTML. Astro components and a Tailwind v4 entry point come with it, as optional extras.
 
 It is built on [Swiss Minimal](../README.md) and lives in a folder of its repository. See [Built on Swiss Minimal](#built-on-swiss-minimal).
 
@@ -20,7 +22,7 @@ npm install @agentic-design-kits/verdigris
 @import "@agentic-design-kits/verdigris/tailwind.css";
 ```
 
-Swiss Minimal comes with it. To update, run `npm update`. Versions follow the release date: `2026.1113.0` is the first release on 13 November 2026.
+That import is for a Tailwind v4 site. Any other site links the kit's stylesheets and loads its scripts instead; [`USING.md`](USING.md) has the steps. Swiss Minimal comes with it. To update, run `npm update`. Versions follow the release date: `2026.1113.0` is the first release on 13 November 2026.
 
 - [`DESIGN.md`](DESIGN.md): the rules (color, type, layout, images, motion, accessibility, Tailwind setup).
 - [`COMPONENTS.md`](COMPONENTS.md): markup and rules for each component.

@@ -41,7 +41,7 @@ const card = ({ paper, ink, panel }: { paper: string; ink: string; panel: string
 <div class="text">
   <h1>Agentic<br>Design<br>Kits</h1>
   <div class="foot">
-    <p class="lead">Design kits your AI agent can implement,<br>for Astro and Tailwind v4.</p>
+    <p class="lead">Design kits your AI agent can implement<br>for any web stack.</p>
     <p class="url">agenticdesignkits.com</p>
   </div>
 </div>
