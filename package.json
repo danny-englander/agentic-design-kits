@@ -19,6 +19,8 @@
   "scripts": {
     "shared": "node verdigris/scripts/shared.mjs && node kernel-mono/scripts/shared.mjs",
     "shared:check": "node verdigris/scripts/shared.mjs --check && node kernel-mono/scripts/shared.mjs --check",
+    "tokens": "node --experimental-strip-types --no-warnings scripts/tokens.ts",
+    "tokens:check": "node --experimental-strip-types --no-warnings scripts/tokens.ts --check",
     "test:check": "node --test tests/check/check.test.mjs",
     "pack": "node --experimental-strip-types --no-warnings scripts/pack.ts",
     "release": "node --experimental-strip-types --no-warnings scripts/release.ts",
