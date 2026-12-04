@@ -13,9 +13,9 @@
 [![License: MIT](https://img.shields.io/github/license/danny-englander/agentic-design-kits)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/danny-englander/agentic-design-kits)](https://github.com/danny-englander/agentic-design-kits/commits/main)
 
-Design kits your AI agent can implement, for Astro and Tailwind v4.
+**Agentic Driven Development:** a set of rules an agent follows, combined with your prompts, to create beautiful bespoke UIs and websites. Three design kits, for Astro and Tailwind v4.
 
-A kit here is not a library of components to copy and paste. It is a set of rules, and an agent that follows them: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Prompt what you want to implement, and a coding agent picks the components, writes the code and checks it against the rules.
+A kit here is not a library of components to copy and paste. It is the rules: what each color is for, which weights to use, where a rule goes, and when not to add anything at all. Prompt what you want in plain words, the way you would to a designer. Your coding agent picks the components, writes the code, and runs the kit's design check to read the result against the rules.
 
 ## The kits
 
@@ -25,7 +25,7 @@ A kit here is not a library of components to copy and paste. It is a set of rule
 | **Verdigris** | [verdigris.ch](https://www.verdigris.ch) | Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. | [`verdigris/`](verdigris) |
 | **Kernel Mono** | [kernelmono.agenticdesignkits.com](https://kernelmono.agenticdesignkits.com) | Swiss Minimal's strict grid, set in one monospace (Martian Mono), in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. | [`kernel-mono/`](kernel-mono) |
 
-Swiss Minimal is the base. Verdigris and Kernel Mono are built on it: each it uses Swiss Minimal's stylesheet, scripts and components as they are, and adds its own tokens, typeface and ornament on top. A fix to a shared component is made once, in Swiss Minimal, and every kit has it.
+Swiss Minimal is the base. Verdigris and Kernel Mono are built on it: each uses Swiss Minimal's stylesheet, scripts and components as they are, and adds its own tokens, typeface and ornament on top. A fix to a shared component is made once, in Swiss Minimal, and every kit has it.
 
 Each demo site has an Agentic Driven Development page with prompts to start from: [swissminimal.ch/agentic-driven-development](https://www.swissminimal.ch/agentic-driven-development/), [verdigris.ch/agentic-driven-development](https://www.verdigris.ch/agentic-driven-development/) and [kernelmono.agenticdesignkits.com/agentic-driven-development](https://kernelmono.agenticdesignkits.com/agentic-driven-development/).
 
@@ -74,11 +74,11 @@ The repository is one npm workspace. Each demo installs its kit as a package thr
 - [`TOOLING.md`](TOOLING.md): the design check each kit ships (`npx swiss-minimal-check`, `verdigris-check`, `kernel-mono-check`), recipes for accessibility tests (Playwright and axe) and date-tagged releases, and a manual checklist.
 - [`check/`](check): the design check itself, with its tests in [`tests/check/`](tests/check).
 - [`scripts/`](scripts): the release and packing scripts, and `readme-art.ts`, which draws the infinity sign at the top of this README from the landing site's.
-- [`site/`](site): the landing site at agenticdesignkits.com, one page that introduces both kits, built with Swiss Minimal.
+- [`site/`](site): the landing site at agenticdesignkits.com, one page that introduces the three kits, built with Swiss Minimal.
 
 ## Install a kit
 
-Both kits are on npm, under the `@agentic-design-kits` scope.
+All three kits are on npm, under the `@agentic-design-kits` scope.
 
 Swiss Minimal:
 
@@ -100,6 +100,22 @@ npm install @agentic-design-kits/verdigris
 @import "@agentic-design-kits/verdigris/tailwind.css";
 ```
 
+Kernel Mono, which brings Swiss Minimal with it too:
+
+```bash
+npm install @agentic-design-kits/kernel-mono
+```
+
+```css
+@import "@agentic-design-kits/kernel-mono/tailwind.css";
+```
+
+To have your agent read a kit's rules by itself, add the kit as a skill too (`swiss-minimal`, `verdigris` or `kernel-mono`):
+
+```bash
+npx skills add danny-englander/agentic-design-kits --skill swiss-minimal
+```
+
 To update, run `npm update`, or the same command again. Versions follow the release date: `2026.1113.0` is the first release on 13 November 2026, and `2026.1113.1` a second that day. The steps after that (the layout, the menu, a blog, code in Markdown) are under "Starting a new site with the kit" in each kit's `USING.md`, which comes with the package.
 
 ## Run a demo
@@ -113,7 +129,7 @@ npm install
 npm run dev
 ```
 
-For Verdigris, the same in `verdigris/demo`. The two can run side by side; each dev server takes the next free port.
+For Verdigris and Kernel Mono, the same in `verdigris/demo` and `kernel-mono/demo`. They can run side by side; each dev server takes the next free port.
 
 ## Test a demo
 
@@ -133,7 +149,7 @@ npm run shared
 
 ## Releases
 
-Each release is a date tag on main (`v2026.10.19`, or `v2026.10.19.2` for a second that day) with a GitHub Release. One release covers both kits: its notes come from each demo's Features list (`demo/src/data/features.ts` and `verdigris/demo/src/data/features.ts`), and both kits are published to npm (`@agentic-design-kits/swiss-minimal`, `@agentic-design-kits/verdigris`) with the date as their version. At the repository's root:
+Each release is a date tag on main (`v2026.10.19`, or `v2026.10.19.2` for a second that day) with a GitHub Release. One release covers all three kits: its notes come from each demo's Features list (`demo/src/data/features.ts`, `verdigris/demo/src/data/features.ts` and `kernel-mono/demo/src/data/features.ts`), and every kit is published to npm (`@agentic-design-kits/swiss-minimal`, `@agentic-design-kits/verdigris`, `@agentic-design-kits/kernel-mono`) with the date as their version. At the repository's root:
 
 ```bash
 npm run release -- --dry-run
@@ -143,7 +159,7 @@ npm run release -- --dry-run
 npm run release
 ```
 
-The dry run shows the tag and notes and changes nothing. The real run asks first, then runs both demos' tests, pushes main, pushes the tag and publishes the GitHub Release. The push to main deploys both sites, and the pushed tag starts the Publish workflow ([`.github/workflows/publish.yml`](.github/workflows/publish.yml)), which puts both kits on npm. It only runs on a clean, up-to-date main, and stops if a new feature isn't dated today. Before releasing something a visitor would notice, add it at the top of that kit's `features.ts`. `npm run pack -- --tag v2026.11.10` writes the two package files to `packed/` without releasing, to look at what npm would get. The script is Dial Hopping's, adapted; see "Releases" in [`TOOLING.md`](TOOLING.md).
+The dry run shows the tag and notes and changes nothing. The real run asks first, then runs every demo's tests, pushes main, pushes the tag and publishes the GitHub Release. The push to main deploys every site, and the pushed tag starts the Publish workflow ([`.github/workflows/publish.yml`](.github/workflows/publish.yml)), which puts every kit on npm. It only runs on a clean, up-to-date main, and stops if a new feature isn't dated today. Before releasing something a visitor would notice, add it at the top of that kit's `features.ts`. `npm run pack -- --tag v2026.11.10` writes the package files to `packed/` without releasing, to look at what npm would get. The script is Dial Hopping's, adapted; see "Releases" in [`TOOLING.md`](TOOLING.md).
 
 ## License
 
