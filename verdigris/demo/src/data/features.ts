@@ -7,7 +7,7 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
  */
 export const features: Feature[] = [
   {
-    date: '2026-12-04',
+    date: '2026-12-10',
     title: 'A check for your site against the kit’s rules',
     body: '`npx verdigris-check` comes with the kit. It reads your site’s source and lists each place that breaks a rule, with its file and line: a shadow, a weight the kit doesn’t use, text under its smallest size, a color from outside the kit, a hidden focus ring. Your agent fixes what it finds and runs it again until nothing fails. It needs only Node, and it doesn’t replace looking at the pages or the accessibility tests.',
     details: [
@@ -18,7 +18,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-04',
+    date: '2026-12-10',
     title: 'Colored commands and prompts',
     body: 'The command that installs the skill, and the other commands in the demo’s terminal blocks, are colored with the kit’s code colors, like the code on Beautiful Code: the prompt muted, the program, its flags and the names it takes each in their own color. The prompt to copy into your agent takes a lighter touch of the same colors, and Copy prompt is now the filled primary button.',
     details: [
