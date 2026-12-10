@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 // The icon row and the remove button reach 0.5rem past each side of a drawer row. Without the
 // matching margin and padding on .drawer-list, the list was 8px wider than its scroll area and
-// scrolled sideways on a phone (found in Dial Hopping).
+// scrolled sideways on a phone.
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 

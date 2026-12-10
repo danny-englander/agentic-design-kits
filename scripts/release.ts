@@ -2,7 +2,7 @@
 // tests, pushes main, adds a date tag such as v2026.10.19 (v2026.10.19.2 for a second release
 // that day) and creates the GitHub Release, with each kit attached as a file (scripts/pack.ts).
 // The pushed tag starts the Publish workflow (.github/workflows/publish.yml), which puts every
-// kit on npm. Adapted from Dial Hopping's scripts/release.ts (see "Releases" in TOOLING.md).
+// kit on npm. See "Releases" in TOOLING.md.
 // Run at the repository's root:
 //   npm run release              asks before tagging and publishing
 //   npm run release -- --dry-run shows the tag and notes, changes nothing

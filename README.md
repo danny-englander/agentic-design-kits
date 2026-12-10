@@ -161,7 +161,7 @@ npm run release -- --dry-run
 npm run release
 ```
 
-The dry run shows the tag and notes and changes nothing. The real run asks first, then runs every demo's tests, pushes main, pushes the tag and publishes the GitHub Release. The push to main deploys every site, and the pushed tag starts the Publish workflow ([`.github/workflows/publish.yml`](.github/workflows/publish.yml)), which puts every kit on npm. It only runs on a clean, up-to-date main, and stops if a new feature isn't dated today. Before releasing something a visitor would notice, add it at the top of that kit's `features.ts`. `npm run pack -- --tag v2026.11.10` writes the package files to `packed/` without releasing, to look at what npm would get. The script is Dial Hopping's, adapted; see "Releases" in [`TOOLING.md`](TOOLING.md).
+The dry run shows the tag and notes and changes nothing. The real run asks first, then runs every demo's tests, pushes main, pushes the tag and publishes the GitHub Release. The push to main deploys every site, and the pushed tag starts the Publish workflow ([`.github/workflows/publish.yml`](.github/workflows/publish.yml)), which puts every kit on npm. It only runs on a clean, up-to-date main, and stops if a new feature isn't dated today. Before releasing something a visitor would notice, add it at the top of that kit's `features.ts`. `npm run pack -- --tag v2026.11.10` writes the package files to `packed/` without releasing, to look at what npm would get. More in "Releases" in [`TOOLING.md`](TOOLING.md).
 
 ## License
 
