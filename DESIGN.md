@@ -213,7 +213,7 @@ Every component is a plain CSS class in `kit/theme.css` (loaded through `kit/tai
 
 ## With Tailwind v4
 
-This is the default setup, and how Dial Hopping is built.
+This is the default setup, and the one the demos use.
 
 1. Install `tailwindcss` and `@tailwindcss/vite`, and add the plugin in `astro.config.mjs` (`USING.md` has the whole file, and the command that makes the project):
    ```js

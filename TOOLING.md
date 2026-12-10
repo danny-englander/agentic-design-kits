@@ -1,6 +1,6 @@
 # Tooling recipes
 
-Two setups that came from Dial Hopping and suit any site built on this kit: accessibility tests that run against the built site, and a release script that tags each release with the date. These are recipes to copy, not kit code. Between them sit the design check, which comes with the kit, and the manual checklist, for what the tests can't see.
+Two setups that suit any site built on this kit: accessibility tests that run against the built site, and a release script that tags each release with the date. These are recipes to copy, not kit code. Between them sit the design check, which comes with the kit, and the manual checklist, for what the tests can't see.
 
 ## Accessibility tests: Playwright and axe
 
@@ -55,7 +55,7 @@ export default defineConfig({
 
 - **Test the built site, not the dev server.** Visitors get the build. The dev server can also reload the page once while it warms up, which breaks a test mid-run.
 - **Reduce Motion on.** The kit turns its slides and fades off for this setting, so a scan never catches a panel halfway down or text mid-fade (which axe reads as low contrast).
-- **A free port, picked at run time.** Astro dev servers start at 4321 and, when a port is busy, quietly move up one: with a few running, a dev server can land on 4326 or higher. That really happened: a Swiss Minimal dev server moved to 4326, the fixed port Dial Hopping's tests used, and those tests passed against the wrong site. Fixed ports also collided between sites. So no port is written down: each run asks the system for a free one, which sits far above 4321. Playwright loads the config again in every worker, and the workers inherit `TEST_SERVER_PORT` from the first load, so they all reach the same server. Set `TEST_SERVER_PORT` yourself to choose the port. `--ignore-lock` lets the preview run while a dev server holds Astro's lock.
+- **A free port, picked at run time.** Astro dev servers start at 4321 and, when a port is busy, quietly move up one: with a few running, a dev server can land on 4326 or higher. That really happened: a Swiss Minimal dev server moved to 4326, the fixed port another site's tests used, and those tests passed against the wrong site. Fixed ports also collided between sites. So no port is written down: each run asks the system for a free one, which sits far above 4321. Playwright loads the config again in every worker, and the workers inherit `TEST_SERVER_PORT` from the first load, so they all reach the same server. Set `TEST_SERVER_PORT` yourself to choose the port. `--ignore-lock` lets the preview run while a dev server holds Astro's lock.
 - **`reuseExistingServer: false`.** With reuse on, Playwright tests whatever already answers on the port: another site, or a stale build from an earlier run. Off, a busy port fails loudly at the start instead. (The cost is a fresh build each run.)
 - **Write the port once.** Tests use relative URLs (`page.goto('/work')`), and anything that needs the origin, such as a route that blocks every other site, reads it from `baseURL` (the `baseURL` fixture, or `new URL(page.url()).origin`), never a hard-coded `localhost:…`.
 
@@ -117,7 +117,7 @@ The report lists each rule that failed and the elements that broke it, so a fail
 
 ### Beyond axe
 
-axe finds missing names, bad contrast and broken ARIA. It can't tell whether things *work*. Dial Hopping also has short behavior tests worth copying for any site that uses these components:
+axe finds missing names, bad contrast and broken ARIA. It can't tell whether things *work*. Short behavior tests cover that, and these are worth writing for any site that uses these components:
 
 - **Keyboard:** Tab reaches every panel tab; arrows, Home and End move; Escape closes; focus goes back to the button.
 - **Jump to current:** scroll the current row away and the button appears; filter it out and the button clears the filter and focuses the row.
@@ -250,7 +250,7 @@ The list of hardest sentences shows each sentence as written, code included.
 
 ## Releases: date tags and notes from the features list
 
-Dial Hopping's `npm run release` (`scripts/release.ts`) turns "push to main" into a named release with notes, in one step. It fits any site whose host builds on every push (Netlify, Vercel, Cloudflare Pages), where every push already is a release. This repository uses it too: its `scripts/release.ts` is the same script with the stations part dropped. It releases two kits at once, so it reads a features list from each demo, runs both demos' tests, and attaches each kit to the release as a file (`scripts/pack.ts`). The tag it pushes starts a GitHub Actions workflow, `.github/workflows/publish.yml`, which packs both kits again and publishes them to npm.
+`npm run release` (`scripts/release.ts`) turns "push to main" into a named release with notes, in one step. It fits any site whose host builds on every push (Netlify, Vercel, Cloudflare Pages), where every push already is a release. This repository releases three kits at once, so its script reads a features list from each demo, runs every demo's tests, and attaches each kit to the release as a file (`scripts/pack.ts`). The tag it pushes starts a GitHub Actions workflow, `.github/workflows/publish.yml`, which packs every kit again and publishes them to npm.
 
 ### What it does
 
@@ -290,7 +290,7 @@ This part is this repository's own; a site has no package to publish.
 
 ### Set up
 
-- Copy `scripts/release.ts` from Dial Hopping and change the title (`Dial Hopping ${tag}`) and anything site-specific (it also lists stations added or removed from `stations.json`; drop that part or point it at your own data).
+- Copy `scripts/release.ts` from this repository and change the title (`Swiss Minimal, Verdigris and Kernel Mono ${tag}`). A site has one features list and no package, so keep one entry in `kits`, run one `npm test`, and drop the packing (`packKits`, `versionFor`), the Install notes and the files attached to the release.
 - Add `"release": "node --experimental-strip-types --no-warnings scripts/release.ts"` to `package.json` (Node 22.6 or later runs TypeScript this way, with no build step).
 - Install the GitHub CLI and sign in (`gh auth login`).
 - Keep `features.ts` honest: one entry per thing a visitor would notice, dated the day it went live. The release notes, the Features tab and the "new" dot all come from it.
