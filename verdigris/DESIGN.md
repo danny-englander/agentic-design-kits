@@ -92,7 +92,7 @@ One family, `--font-sans` (Cormorant, falling back to Garamond, Iowan Old Style,
 | `lead` | Intro paragraph, 1.75rem then 1.875rem from 768px, 300 italic, line height 1.22. A post header's lead is the same style |
 | `h3` | A heading under a section's `h2`: a plain `h3`, or `.h3` on any element. A subheading is always `h3` or `.h3`, never `.title`, which is a name in a list. `size-600` (1.875rem) then `size-700` (2.125rem) from 768px, 600, line height 1.15, -0.01em. An `h3` with a class (`.title`, `.label`) takes only its class. In `copper-text` (`copper-bright` on `bar`) |
 | `h4` | A heading a step above body, in any context (`h4` or `.h4`): `size-500` (1.75rem), 600, line height 1.3. In `copper-text` (`copper-bright` on `bar`) |
-| `body` | Body copy, 1.25rem then 1.375rem from 768px, 500, line height 1.5, Garamond forms on (`ss02`). Every paragraph, list item, card summary and post paragraph is set this way: no reading text has a size of its own |
+| `body` | Body copy, 1.25rem then 1.375rem from 768px, 300, line height 1.6, Garamond forms on (`ss02`). Every paragraph, list item, card summary and post paragraph is set this way: no reading text has a size of its own |
 | `small` | Meta, sublines, counts, 1.125rem, line height 1.4 |
 | `note` | Captions, footnotes and the footer note: `size-200` (1.25rem), `muted`, line height 1.4; captions italic |
 | `label` | 1 to 2 words, sentence case, 600 |
