@@ -3,7 +3,7 @@
     .bg { fill: #f2ede1 }
     .leaf { stroke: #256a50 }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #0b1716 }
+      .bg { fill: #031816 }
       .leaf { stroke: #51c297 }
     }
   </style>
