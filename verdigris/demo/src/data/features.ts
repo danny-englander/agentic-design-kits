@@ -7,6 +7,14 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-12',
+    title: 'A deeper green behind the dark theme',
+    body: 'In the dark theme the page is now `#031816`, a deeper verdigris green in place of the grayer green-black it had. Every text color keeps its contrast: ink, muted text, verdigris links and copper headings all read as they did before.',
+    details: [
+      'The favicon, the rosette picture, the share cards and the rosette at the top of the README use the new green too, so a link preview matches the page.',
+    ],
+  },
+  {
     date: '2026-12-10',
     title: 'A check for your site against the kit’s rules',
     body: '`npx verdigris-check` comes with the kit. It reads your site’s source and lists each place that breaks a rule, with its file and line: a shadow, a weight the kit doesn’t use, text under its smallest size, a color from outside the kit, a hidden focus ring. Your agent fixes what it finds and runs it again until nothing fails. It needs only Node, and it doesn’t replace looking at the pages or the accessibility tests.',
