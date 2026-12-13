@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
 export const features: Feature[] = [
   {
     date: '2026-12-12',
+    title: 'Lighter body text with more room between lines',
+    body: 'Body text is now set in Cormorant’s lightest weight, 300, in place of 500, and its lines are 1.6 apart in place of 1.5: 35px lines from 768px wide and 32px on phones. Every paragraph, list item, card summary and post paragraph changes with it, and every text color keeps its contrast in both themes.',
+    details: [
+      'Sites on the kit get the change through two tokens, `--weight-body` and `--leading-body`, with no markup to touch.',
+    ],
+  },
+  {
+    date: '2026-12-12',
     title: 'A deeper green behind the dark theme',
     body: 'In the dark theme the page is now `#031816`, a deeper verdigris green in place of the grayer green-black it had. Every text color keeps its contrast: ink, muted text, verdigris links and copper headings all read as they did before.',
     details: [
