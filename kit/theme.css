@@ -585,6 +585,8 @@ html[data-drawer-open] .topbar { --tb-bg: var(--bar); --tb-fg: var(--bar-ink); }
   letter-spacing: -0.02em;
   overflow-wrap: break-word;     /* a long word wraps instead of pushing the page sideways */
 }
+/* Over 30 characters: a blog post title's size, so it takes fewer lines (PageTitle.astro counts). */
+.page-title--long .page-title-text { font-size: var(--size-post-title); }
 .page-title--bar {
   margin: 2rem 0 3rem 0;
   padding: 2.5rem var(--gutter) 2rem var(--gutter);

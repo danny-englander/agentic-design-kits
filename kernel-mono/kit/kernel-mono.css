@@ -146,7 +146,7 @@ body { font-feature-settings: "kern"; font-variant-ligatures: none; }
 }
 .display { line-height: 0.96; }
 .h2, .page-title-text { line-height: 1; }
-.post-header-title, .post-feature-title { line-height: 1.04; letter-spacing: -0.03em; }
+.post-header-title, .post-feature-title, .page-title--long .page-title-text { line-height: 1.04; letter-spacing: -0.03em; }
 .lead { font-weight: 300; }
 /* h3 and h4: the accent in dark (--heading-color); in light, ink on a yellow highlight that hugs
    the words. Dark surfaces and the slab drop the highlight and take --heading-color-bar. */

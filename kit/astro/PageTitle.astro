@@ -1,13 +1,22 @@
 ---
 // A title banner in place of a hero: one h1 across the width of the page.
 // `tone="bar"` sets it on a dark block. Pass `title`, or put rich text in the default slot.
+// A title over 30 characters is set at a blog post title's size, so it takes fewer lines;
+// `size` chooses one size or the other whatever the length.
 interface Props {
   title?: string;
   tone?: 'paper' | 'bar';
+  size?: 'auto' | 'large' | 'long';
 }
-const { title, tone = 'paper' } = Astro.props;
+const { title, tone = 'paper', size = 'auto' } = Astro.props;
+
+const LONG = 30;
+const html = Astro.slots.has('default') ? await Astro.slots.render('default') : undefined;
+// The characters a reader sees: no tags, an entity as one character, runs of space as one.
+const text = (html?.replace(/<[^>]*>/g, '').replace(/&[#\w]+;/g, '·') ?? title ?? '').replace(/\s+/g, ' ').trim();
+const long = size === 'long' || (size === 'auto' && [...text].length > LONG);
 ---
 
-<header class:list={['page-title', tone === 'bar' && 'page-title--bar']}>
-  <h1 class="page-title-text">{Astro.slots.has('default') ? <slot /> : title}</h1>
+<header class:list={['page-title', tone === 'bar' && 'page-title--bar', long && 'page-title--long']}>
+  <h1 class="page-title-text">{html === undefined ? title : <Fragment set:html={html} />}</h1>
 </header>

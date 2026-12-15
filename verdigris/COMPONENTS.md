@@ -910,10 +910,11 @@ A title banner in place of a hero, for pages that need a name but not an introdu
 **Markup.** `<header class="page-title"><h1 class="page-title-text">All work</h1></header>`. Add `page-title--bar` to set it on a dark `bar` block with `bar-ink` text and an 8px `accent` rule along its bottom edge (plain `accent`, since it is a large shape; vermilion or verdigris with the site).
 
 - Light (300), `clamp(3.5rem, 9vw, 8rem)`, line height 1.1 to give Cormorant's ascenders and descenders room: smaller than `display`, still the biggest thing on the page. A long word wraps instead of pushing the page sideways.
+- A title over 30 characters takes `page-title--long`, which sets it at a blog post title's size, `clamp(3.5rem, 7.4vw, 5.75rem)`, so it fills fewer lines. The Astro component counts the characters and adds the class itself; in plain HTML, add it by hand.
 - Space like a hero's: `space-12` above, a little less below (more from 768px). No rule under it; the section below starts with its own 2px rule.
 - The bar version spans the container, not the window, and keeps a margin above and below so it reads as a block on the page.
 - One per page, and only on pages without a `Hero`.
-- **In Astro,** `kit/astro/PageTitle.astro`: `<PageTitle title="All work" />`, or `tone="bar"` for the dark block. Put rich text in the default slot instead of `title`.
+- **In Astro,** `kit/astro/PageTitle.astro`: `<PageTitle title="All work" />`, or `tone="bar"` for the dark block. Put rich text in the default slot instead of `title`. `size="large"` or `size="long"` sets the size whatever the length.
 
 **Do.** Keep it to a few words. **Don't.** Add a lead line or an image to it; that is a `Hero`.
 

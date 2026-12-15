@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
 export const features: Feature[] = [
   {
     date: '2026-12-15',
+    title: 'Long page titles at a blog title’s size',
+    body: 'A page title over 30 characters is now set at the size of a blog post’s title, so it fills fewer lines on a wide screen. Short titles keep the large size.',
+    details: [
+      'In Astro, `PageTitle` counts the characters itself, and its `size` prop overrides the choice. In plain HTML, add `page-title--long`.',
+    ],
+  },
+  {
+    date: '2026-12-15',
     title: 'A check for your site against the kit’s rules',
     body: '`npx kernel-mono-check` comes with the kit. It reads your site’s source and lists each place that breaks a rule, with its file and line: a shadow, a weight the kit doesn’t use, text under its smallest size, a color from outside the kit, a hidden focus ring. Your agent fixes what it finds and runs it again until nothing fails. It needs only Node, and it doesn’t replace looking at the pages or the accessibility tests.',
     details: [

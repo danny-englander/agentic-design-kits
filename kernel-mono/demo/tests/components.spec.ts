@@ -159,3 +159,14 @@ test('a link can carry the theme: ?theme=dark starts dark, is saved, and leaves 
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
   expect(new URL(page.url()).search).toBe('?theme=purple');
 });
+
+test('a long page title is set at a blog post title\'s size', async ({ page }) => {
+  const size = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).fontSize);
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto('/components');
+  const long = await size('.page-title--long .page-title-text');
+  const short = await size('.page-title:not(.page-title--long) .page-title-text');
+  expect(parseFloat(long)).toBeLessThan(parseFloat(short));
+  await page.goto('/blog/cursor');
+  expect(await size('.post-header-title')).toBe(long);
+});
