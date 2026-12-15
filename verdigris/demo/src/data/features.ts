@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
 export const features: Feature[] = [
   {
     date: '2026-12-15',
+    title: 'A warmer, yellower paper in the light theme',
+    body: 'In the light theme the page is now `#fff5cf`, a clear yellow cream in place of the grayer one it had. It is a little lighter too, so every color on it gains some contrast: ink, muted text, verdigris links, copper headings and the colors in code.',
+    details: [
+      'The favicon and the light share card use the new cream too, so a link preview matches the page. The dark theme is unchanged.',
+    ],
+  },
+  {
+    date: '2026-12-15',
     title: 'Long page titles at a blog title’s size',
     body: 'A page title over 30 characters is now set at the size of a blog post’s title, so it fills fewer lines on a wide screen. Short titles keep the large size.',
     details: [
