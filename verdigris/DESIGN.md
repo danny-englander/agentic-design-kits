@@ -56,7 +56,7 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
   ```html
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <style>
-      .bg { fill: #f2ede1 } .mark { fill: #256a50 }
+      .bg { fill: #fff5cf } .mark { fill: #256a50 }
       @media (prefers-color-scheme: dark) { .bg { fill: #031816 } .mark { fill: #51c297 } }
     </style>
     <rect class="bg" width="24" height="24"/>
@@ -71,7 +71,7 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
 Light is the default. Dark keeps the same roles.
 
 - Page: `paper` ground, `ink` text, section titles (`h2`) and rules, `copper-text` for `h3` and `h4` (`--heading-color`), `muted` for secondary text, `rule` for thin dividers.
-- **Verdigris has three tokens, by size and ground.** `accent` is for large shapes and the focus ring only. Small text on `paper` uses `accent-text`; on a dark surface, `accent-bright`. Never set small text in plain `accent` (3.4:1 on light `paper`).
+- **Verdigris has three tokens, by size and ground.** `accent` is for large shapes and the focus ring only. Small text on `paper` uses `accent-text`; on a dark surface, `accent-bright`. Never set small text in plain `accent` (3.6:1 on light `paper`).
 - **Copper has three too:** `copper` for large ornament, `copper-text` for `h3` and `h4` headings, labels and small ornament on `paper`, `copper-bright` on `bar`. Copper never marks an action, an active state or a link.
 - The primary button is `accent-text` with `accent-ink` text.
 - **Dark surfaces stay dark in both themes.** The panel, the drawer, the top bar while either is open, a bottom bar and the toast are `bar` with `bar-ink` text, a green-black in both themes.
