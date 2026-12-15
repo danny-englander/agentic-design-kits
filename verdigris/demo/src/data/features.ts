@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
 export const features: Feature[] = [
   {
     date: '2026-12-15',
+    title: 'Long page titles at a blog title’s size',
+    body: 'A page title over 30 characters is now set at the size of a blog post’s title, so it fills fewer lines on a wide screen. Short titles keep the large size.',
+    details: [
+      'In Astro, `PageTitle` counts the characters itself, and its `size` prop overrides the choice. In plain HTML, add `page-title--long`.',
+    ],
+  },
+  {
+    date: '2026-12-15',
     title: 'Lighter body text with more room between lines',
     body: 'Body text is now set in Cormorant’s lightest weight, 300, in place of 500, and its lines are 1.6 apart in place of 1.5: 35px lines from 768px wide and 32px on phones. Every paragraph, list item, card summary and post paragraph changes with it, and every text color keeps its contrast in both themes.',
     details: [

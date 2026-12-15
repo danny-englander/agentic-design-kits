@@ -494,11 +494,12 @@ const noteCode = [
         <MenuItems items={sampleMenu} group="sample-menu" />
       </div>
     </ComponentEntry>
-    <ComponentEntry num={n()} name="Page title" classes=".page-title, .page-title--bar">
-      <Fragment slot="about">One big title in place of a hero, as on <a class="link" href="/forms/">Forms</a>. The slab version, on <a class="link" href="/about/">About</a>, is black in light and yellow in dark.</Fragment>
+    <ComponentEntry num={n()} name="Page title" classes=".page-title, .page-title--bar, .page-title--long">
+      <Fragment slot="about">One big title in place of a hero, as on <a class="link" href="/forms/">Forms</a>. The slab version, on <a class="link" href="/about/">About</a>, is black in light and yellow in dark. A title over 30 characters is set smaller, at a blog post title’s size.</Fragment>
       <!-- A page has one h1, so these copies set the title in a p; the spacing utilities tighten them to fit the column. -->
       <div class="page-title py-0"><p class="page-title-text">About</p></div>
       <div class="page-title page-title--bar mt-8 mb-0"><p class="page-title-text">About</p></div>
+      <div class="page-title page-title--long mt-8 py-0"><p class="page-title-text">A longer title, over thirty characters</p></div>
     </ComponentEntry>
   </Section>
   <Section id="kernel" title="Kernel Mono" range="38–40">
