@@ -1,5 +1,5 @@
 ---
-// The demo's page shell: the kit's BaseLayout with a tabbed panel (Menu, Contact, Features),
+// The demo's page shell: the kit's BaseLayout with a tabbed panel (Menu, Contact, Changelog),
 // the "new" dot, a Recent drawer, the footer and the toast. With `bottomBar`, a page also gets
 // the fixed bottom bar, with a scrolling title and a jump-to-current button.
 import BaseLayout from '@agentic-design-kits/kernel-mono/astro/BaseLayout.astro';
@@ -86,7 +86,7 @@ const nowReading =
 const tabs = [
   { id: 'menu', label: 'Menu' },
   { id: 'contact', label: 'Contact' },
-  { id: 'features', label: 'Features' },
+  { id: 'changelog', label: 'Changelog' },
 ];
 ---
 
@@ -97,8 +97,10 @@ const tabs = [
   panelTabs={tabs}
   newDot={{
     latest: latestFeatureDate,
-    tab: 'features',
+    tab: 'changelog',
+    // The tab was called Features; the old key keeps what returning visitors have seen.
     key: 'kernel-mono-demo:features-seen',
+    note: 'changelog updated',
     // Not kernel-mono-demo:recent: every page saves that on load, so a first visit would count.
     returning: ['theme', 'favorites'],
   }}
@@ -128,6 +130,11 @@ const tabs = [
     <meta name="twitter:card" content="summary_large_image" />
     {structured.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </Fragment>
+
+  <script is:inline slot="head">
+    // The Changelog tab was called Features: send old #features links to it, before panel.js looks.
+    if (location.hash === '#features') history.replaceState(null, '', '#changelog');
+  </script>
 
   <SiteMark slot="mark" />
 
@@ -168,9 +175,9 @@ const tabs = [
     <p class="small mt-4 font-semibold text-accent-bright empty:mt-0" role="alert" data-contact-error></p>
   </form>
 
-  <div slot="features" class="max-w-4xl">
-    <h2 class="h2">Features</h2>
-    <p class="lead mt-6 mb-10 max-w-2xl">What this demo can do, and when each part arrived. Newest first. Missing something? Ask on the <a class="link" href="#contact">Contact</a> page.</p>
+  <div slot="changelog" class="max-w-4xl">
+    <h2 class="h2">Changelog</h2>
+    <p class="lead mt-6 mb-10 max-w-2xl">What changed in this kit and its demo, newest first. Missing something? Ask on the <a class="link" href="#contact">Contact</a> page.</p>
     <FeaturesList features={features} />
   </div>
 

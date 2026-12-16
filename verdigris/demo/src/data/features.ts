@@ -1,11 +1,21 @@
 import type { Feature } from '@agentic-design-kits/verdigris/types';
 
 /**
- * What the kit and this demo can do, newest first, for the Features tab in the menu. One entry
+ * What changed in the kit and this demo, newest first, for the Changelog tab in the menu. One entry
  * per thing a visitor would notice, dated the day it went live. Adding an entry at the top
  * shows the "new" dot on the menu button for returning visitors until they open the tab.
  */
 export const features: Feature[] = [
+  {
+    date: '2026-12-16',
+    title: 'Features is now Changelog',
+    body: 'This list has the name it should have had: what changed, newest first. Old links to it still open it.',
+  },
+  {
+    date: '2026-12-16',
+    title: 'Links in the menu stay readable on hover',
+    body: 'A link in the text of the open menu, or on any other dark block, now turns the bright accent when you point at it. Before, it turned the accent meant for the page, a dark green that nearly vanished in the light theme.',
+  },
   {
     date: '2026-12-15',
     title: 'Long page titles at a blog title’s size',

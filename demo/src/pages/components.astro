@@ -285,7 +285,7 @@ const noteCode = [
       <p class="closing-note max-w-md">Kept on this device only.</p>
     </ComponentEntry>
     <ComponentEntry num={n()} name="Dated list" classes=".dated-list">
-      <Fragment slot="about">What a site can do and when each part arrived, newest first. These are the latest three.</Fragment>
+      <Fragment slot="about">What changed on a site and when, newest first. These are the latest three.</Fragment>
       <FeaturesList features={features.slice(0, 3)} level="h4" />
     </ComponentEntry>
     <ComponentEntry num={n()} name="Favorite star" classes=".fav-btn">
@@ -409,13 +409,13 @@ const noteCode = [
       <Fragment slot="about">The dot on the menu button when something was added since your last visit.</Fragment>
     </ComponentEntry>
     <ComponentEntry num={n()} name="Panel tabs" classes=".panel-tabs, .panel-tab">
-      <Fragment slot="about">Menu, Contact and Features across the top of the panel. This one is only a picture of them; <a class="link" href="#contact">open Contact</a> for the real ones.</Fragment>
+      <Fragment slot="about">Menu, Contact and Changelog across the top of the panel. This one is only a picture of them; <a class="link" href="#contact">open Contact</a> for the real ones.</Fragment>
       <!-- A picture: inert and hidden from screen readers, as it does nothing. panel.js only runs the tabs inside the panel. -->
       <div class="bg-bar p-6 text-bar-ink" inert aria-hidden="true">
         <div role="tablist" class="panel-tabs">
           <button type="button" role="tab" aria-selected="false" class="panel-tab"><span class="panel-tab-num">01</span> Menu</button>
           <button type="button" role="tab" aria-selected="true" class="panel-tab"><span class="panel-tab-num">02</span> Contact</button>
-          <button type="button" role="tab" aria-selected="false" class="panel-tab"><span class="panel-tab-num">03</span> Features</button>
+          <button type="button" role="tab" aria-selected="false" class="panel-tab"><span class="panel-tab-num">03</span> Changelog</button>
         </div>
       </div>
     </ComponentEntry>
