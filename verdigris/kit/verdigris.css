@@ -7,16 +7,16 @@
 /* The [data-accent] selectors let these beat theme.css's accent blocks. Verdigris has one
    palette, so the attribute changes nothing. */
 :root, :root[data-accent] {
-  --paper: #fff5cf;        /* page background */
-  --ink: #10201f;          /* text and rules, a green-black (15.4:1) */
-  --muted: #566460;        /* secondary text (5.7:1) */
+  --paper: #f6edd7;        /* page background */
+  --ink: #10201f;          /* text and rules, a green-black (14.4:1) */
+  --muted: #566460;        /* secondary text (5.3:1) */
   --rule: #c9c5b4;         /* thin row dividers, decorative */
-  --accent: #328f6c;       /* verdigris: large shapes and the focus ring only (3.6:1) */
+  --accent: #328f6c;       /* verdigris: large shapes and the focus ring only (3.4:1) */
   --accent-ink: #ffffff;   /* text on a verdigris fill (6.3:1) */
-  --accent-text: #256a50;  /* small verdigris text (5.9:1) */
+  --accent-text: #256a50;  /* small verdigris text (5.5:1) */
   --accent-bright: #51c297;/* small verdigris text on bar (6.9:1) */
-  --copper: #b0612f;       /* large ornament only (4.2:1) */
-  --copper-text: #8f4c1e;  /* small ornament and labels (6.0:1) */
+  --copper: #b0612f;       /* large ornament only (3.9:1) */
+  --copper-text: #8f4c1e;  /* small ornament and labels (5.6:1) */
   --copper-bright: #db8b54;/* ornament and labels on bar (5.7:1) */
   --bar: #0e2a29;          /* dark surfaces stay dark in both themes */
   --bar-ink: #f2ede1;      /* text on bar (13:1) */
