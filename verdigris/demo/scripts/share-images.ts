@@ -13,7 +13,7 @@ const art = dataUrl('../src/assets/hero.jpg', 'image/jpeg');
 
 // paper and ink from tokens.json
 const themes = {
-  light: { paper: '#f2ede1', ink: '#10201f' },
+  light: { paper: '#f6edd7', ink: '#10201f' },
   dark: { paper: '#031816', ink: '#ece6d8' },
 };
 

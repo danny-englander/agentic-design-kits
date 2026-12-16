@@ -56,7 +56,7 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
   ```html
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <style>
-      .bg { fill: #f2ede1 } .mark { fill: #256a50 }
+      .bg { fill: #f6edd7 } .mark { fill: #256a50 }
       @media (prefers-color-scheme: dark) { .bg { fill: #031816 } .mark { fill: #51c297 } }
     </style>
     <rect class="bg" width="24" height="24"/>
