@@ -262,7 +262,7 @@ A checkbox (`<input type="checkbox">`) drawn as a switch, for a setting that tak
 
 **Markup.** `<label class="choice"><input class="switch" type="checkbox" role="switch" name="updates"> Email me when something is added</label>`
 
-- **A real checkbox** with `role="switch"`: Space toggles it, it submits with a form, and screen readers say "on" / "off". No script.
+- **A checkbox input** with `role="switch"`: Space toggles it, it submits with a form, and screen readers say "on" / "off". No script.
 - **On is the accent.** Off is a `currentColor` outline with a solid thumb on the left. On fills the track with `accent-text` and an `accent-ink` thumb; inside a panel or drawer, `accent-bright` with a `bar` thumb. It follows the site's accent, vermilion or verdigris. The colors come from `--choice-on` and `--choice-thumb` on `.choice`.
 - The whole `.choice` label is the target, at least 2.75rem tall. The thumb slides in 200ms; not under Reduce Motion.
 - In Windows High Contrast, on fills with the system highlight color.
