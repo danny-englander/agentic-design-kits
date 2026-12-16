@@ -1,0 +1,30 @@
+---
+// A time field with the kit's own popup (DateTimeField in COMPONENTS.md). The field is the
+// browser's <input type="time">; kit/date-picker.js adds the button and the dialog, and leaves the
+// browser's own popup on touch screens, in Firefox and without JavaScript.
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  /** HH:MM on a 24 hour clock, like min and max. */
+  value?: string;
+  min?: string;
+  max?: string;
+  /** Seconds between choices: 900 for every 15 minutes. */
+  step?: number;
+  required?: boolean;
+  disabled?: boolean;
+  /** Utilities for spacing, e.g. "mb-7". */
+  class?: string;
+}
+const { id, name, label, value, min, max, step, required = false, disabled = false, class: className } = Astro.props;
+---
+
+<label class="field-label" for={id}>{label}</label>
+<div class:list={['date-wrap', className]}>
+  <input class="field" type="time" id={id} name={name} value={value} min={min} max={max} step={step} required={required} disabled={disabled} />
+</div>
+
+<script>
+  import '../date-picker.js';
+</script>

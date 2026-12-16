@@ -1436,9 +1436,9 @@ a.post-header-label:hover { color: var(--accent-text); text-decoration: underlin
   .field::-webkit-datetime-edit-ampm-field:focus-within { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
 
-/* Date picker: the kit's own calendar for a date field, added by kit/date-picker.js, which puts a
+/* Date and time picker: the kit's own popup for a date or time field, added by kit/date-picker.js, which puts a
    .date-btn after the input and a <dialog class="date-pop"> in the wrapper. Without the script the
-   wrapper does nothing and the browser's calendar opens as above.
+   wrapper does nothing and the browser's popup opens as above.
    Markup: <div class="date-wrap"><input class="field" type="date"></div> */
 .date-wrap {
   --cal-fg: var(--ink); --cal-bg: var(--paper); --cal-accent: var(--accent-text); --cal-ring: var(--accent);
@@ -1468,50 +1468,71 @@ a.post-header-label:hover { color: var(--accent-text); text-decoration: underlin
     var(--picker-ink) 70% 74% / 20% 20%;
   background-repeat: no-repeat;
 }
+.date-btn--time::before {        /* the clock */
+  background:
+    radial-gradient(closest-side, transparent calc(100% - var(--picker-line) - 0.5px), currentColor calc(100% - var(--picker-line)) calc(100% - 0.5px), transparent),
+    var(--picker-ink) 50% 32% / var(--picker-line) 32%,
+    var(--picker-ink) 66% 52% / 30% var(--picker-line);
+  background-repeat: no-repeat;
+}
 .date-btn:hover { color: var(--cal-accent); }
 .date-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
 /* The calendar: square, a 2px rule in the text's color, on the surface it opens from, placed by
-   the script. Every day is 44px. The chosen day fills; today is underlined in the accent. */
+   the script. Days are 40px, set close (--cal-cell). The chosen day fills; today is underlined in
+   the accent. */
 .date-pop {
-  position: fixed; inset: auto; margin: 0; padding: 1rem;
+  --cal-cell: 2.5rem;
+  position: fixed; inset: auto; margin: 0; padding: 0.75rem;
   width: max-content; max-width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); overflow: auto;
   border: 2px solid var(--cal-fg); border-radius: 0; box-shadow: none;
   background: var(--cal-bg); color: var(--cal-fg);
-  font-size: var(--size-200); font-weight: var(--weight-medium); line-height: 1;
+  font-size: var(--size-200); font-weight: var(--weight-medium); line-height: 1; letter-spacing: -0.02em;
 }
 .date-pop::backdrop { background: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   .date-pop[open] { animation: date-pop-in 150ms var(--ease-out); }
 }
 @keyframes date-pop-in { from { opacity: 0; } }
-.date-pop-head { display: flex; align-items: center; margin-bottom: 0.5rem; }
+.date-pop-head { display: flex; align-items: center; margin-bottom: 0.25rem; }
 .date-pop-title { flex: 1; text-align: center; font-size: var(--size-300); font-weight: var(--weight-strong); }
-.date-pop :is(button, td[data-date]) { cursor: pointer; }
-.date-btn:focus-visible, .date-pop :is(button, td):focus-visible { outline: 3px solid var(--cal-ring); outline-offset: -1px; }
-.date-pop td[aria-selected="true"]:focus-visible { outline-offset: 2px; }   /* a gap, as the ring may be the fill's color */
+.date-pop :is(button, td[data-date], li) { cursor: pointer; }
+.date-btn:focus-visible, .date-pop :is(button, td, li):focus-visible { outline: 3px solid var(--cal-ring); outline-offset: -1px; }
+.date-pop [aria-selected="true"]:focus-visible { outline-offset: 2px; }   /* a gap, as the ring may be the fill's color */
 .date-pop-nav {
-  width: 2.75rem; height: 2.75rem; padding: 0;
+  width: var(--cal-cell); height: var(--cal-cell); padding: 0;
   border: 0; background: none; color: inherit; font: inherit; font-size: var(--size-600); line-height: 1;
 }
 .date-pop-nav:hover, .date-pop-act:hover { color: var(--cal-accent); }
 .date-pop [aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 .date-pop table { border-collapse: collapse; margin: 0; font-variant-numeric: tabular-nums lining-nums; }
-.date-pop :is(th, td) { width: 2.75rem; height: 2.75rem; padding: 0; border: 0; text-align: center; vertical-align: middle; }
-.date-pop th { height: 2rem; font-size: var(--size-100); font-weight: var(--weight-medium); }
+.date-pop :is(th, td) { width: var(--cal-cell); height: var(--cal-cell); padding: 0; border: 0; text-align: center; vertical-align: middle; }
+.date-pop th { height: 1.75rem; font-size: var(--size-100); font-weight: var(--weight-medium); }
 .date-pop td[aria-current="date"] { text-decoration: underline 2px var(--cal-accent); text-underline-offset: 5px; }
-.date-pop td[data-date]:not([aria-disabled="true"], [aria-selected="true"]):hover { background: color-mix(in srgb, var(--cal-fg) 14%, transparent); }
-.date-pop td[aria-selected="true"] { background: var(--cal-fg); color: var(--cal-bg); font-weight: var(--weight-strong); text-decoration-color: currentColor; }
-.date-pop-foot { display: flex; gap: 1rem; margin-top: 0.5rem; padding: 0.5rem 0.75rem 0; border-top: 2px solid var(--cal-fg); }
+.date-pop :is(td[data-date], li):not([aria-disabled="true"], [aria-selected="true"]):hover { background: color-mix(in srgb, var(--cal-fg) 14%, transparent); }
+.date-pop [aria-selected="true"] { background: var(--cal-fg); color: var(--cal-bg); font-weight: var(--weight-strong); text-decoration-color: currentColor; }
+/* The time: a scrolling column each for the hour, the minute and AM or PM. */
+.date-pop-time { display: flex; gap: 0.5rem; }
+.date-pop-col { flex: 1; min-width: 4rem; }
+.date-pop-label { padding: 0.25rem 0 0.5rem; text-align: center; font-size: var(--size-100); }
+.date-pop ul {
+  position: relative; max-height: calc(5 * var(--cal-cell) + 8px); margin: 0; padding: 4px;
+  list-style: none; overflow: hidden auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--cal-fg) 50%, transparent) transparent;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.date-pop li { display: grid; place-items: center; height: var(--cal-cell); margin: 0; padding: 0; }
+.date-pop li::before { content: none; }
+.date-pop-foot { display: flex; gap: 1rem; margin-top: 0.5rem; padding: 0.25rem 0.625rem 0; border-top: 2px solid var(--cal-fg); }
 .date-pop-act {
-  min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit;
-  font: inherit; text-decoration: underline; text-underline-offset: 4px;
+  min-height: var(--cal-cell); padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; letter-spacing: inherit; text-decoration: underline; text-underline-offset: 4px;
 }
 .date-pop-act:last-of-type { margin-inline-start: auto; }
 .date-pop-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (forced-colors: active) {
   .date-btn::before { forced-color-adjust: none; color: ButtonText; }
-  .date-pop td[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .date-pop [aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
 
 /* Secondary button: outlined, for actions beside the primary .btn (presets,
