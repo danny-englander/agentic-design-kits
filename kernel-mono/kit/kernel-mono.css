@@ -175,6 +175,9 @@ pre code { font-weight: inherit; }
   line-height: 1.05;
 }
 .page-title--bar { border-bottom: 0; background: var(--slab); color: var(--slab-ink); }
+/* A date or time field, and its popup, on the slab take the slab's colors. */
+.page-title--bar .field:is([type="date"], [type="time"], [type="datetime-local"], [type="month"]) { --picker-hover: var(--slab-mark); --part-bg: var(--slab-ink); --part-fg: var(--slab); }
+.page-title--bar .date-wrap { --cal-fg: var(--slab-ink); --cal-bg: var(--slab); --cal-accent: var(--slab-mark); --cal-ring: var(--slab-mark); }
 
 /* ---------- Top bar ---------- */
 /* Square, icon-only buttons at the full 44px touch size. The theme toggle keeps its words for

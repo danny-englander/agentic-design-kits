@@ -64,20 +64,20 @@ test('a required field’s label has the mark, and data-required-marks="off" dro
 
 test('the date and time fields are the browser’s own inputs', async ({ page }) => {
   await page.goto('/forms');
-  await expect(page.getByLabel('Start date')).toHaveAttribute('type', 'date');
-  await expect(page.getByLabel('End date')).toHaveAttribute('type', 'date');
-  await expect(page.getByLabel('Run at')).toHaveAttribute('type', 'time');
+  await expect(page.getByLabel('Start date', { exact: true })).toHaveAttribute('type', 'date');
+  await expect(page.getByLabel('End date', { exact: true })).toHaveAttribute('type', 'date');
+  await expect(page.getByLabel('Run at', { exact: true })).toHaveAttribute('type', 'time');
 });
 
 test('a preset fills both dates', async ({ page }) => {
   await page.goto('/forms');
   const now = new Date();
   await page.getByRole('group', { name: 'Date presets' }).getByRole('button', { name: '1st–15th' }).click();
-  await expect(page.getByLabel('Start date')).toHaveValue(iso(new Date(now.getFullYear(), now.getMonth(), 1)));
-  await expect(page.getByLabel('End date')).toHaveValue(iso(new Date(now.getFullYear(), now.getMonth(), 15)));
+  await expect(page.getByLabel('Start date', { exact: true })).toHaveValue(iso(new Date(now.getFullYear(), now.getMonth(), 1)));
+  await expect(page.getByLabel('End date', { exact: true })).toHaveValue(iso(new Date(now.getFullYear(), now.getMonth(), 15)));
   await page.getByRole('button', { name: 'Last month' }).click();
-  await expect(page.getByLabel('Start date')).toHaveValue(iso(new Date(now.getFullYear(), now.getMonth() - 1, 1)));
-  await expect(page.getByLabel('End date')).toHaveValue(iso(new Date(now.getFullYear(), now.getMonth(), 0)));
+  await expect(page.getByLabel('Start date', { exact: true })).toHaveValue(iso(new Date(now.getFullYear(), now.getMonth() - 1, 1)));
+  await expect(page.getByLabel('End date', { exact: true })).toHaveValue(iso(new Date(now.getFullYear(), now.getMonth(), 0)));
 });
 
 test('the file picker shows the chosen file, and says it in its name', async ({ page }) => {
@@ -108,7 +108,7 @@ test('Start needs both dates', async ({ page }) => {
   await page.goto('/forms');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Output' }).getByRole('status')).toHaveText('Not started');
-  expect(await page.getByLabel('Start date').evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
+  expect(await page.getByLabel('Start date', { exact: true }).evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
 });
 
 test('the page title is the one h1 and never scrolls the page sideways on a phone', async ({ page }) => {

@@ -1,0 +1,28 @@
+---
+// A date field with the kit's own calendar (DateTimeField in COMPONENTS.md). The field is the
+// browser's <input type="date">; kit/date-picker.js adds the button and the calendar dialog, and
+// leaves the browser's own calendar on touch screens, in Firefox and without JavaScript.
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  /** YYYY-MM-DD, like min and max. */
+  value?: string;
+  min?: string;
+  max?: string;
+  required?: boolean;
+  disabled?: boolean;
+  /** Utilities for spacing, e.g. "mb-7". */
+  class?: string;
+}
+const { id, name, label, value, min, max, required = false, disabled = false, class: className } = Astro.props;
+---
+
+<label class="field-label" for={id}>{label}</label>
+<div class:list={['date-wrap', className]}>
+  <input class="field" type="date" id={id} name={name} value={value} min={min} max={max} required={required} disabled={disabled} />
+</div>
+
+<script>
+  import '../date-picker.js';
+</script>

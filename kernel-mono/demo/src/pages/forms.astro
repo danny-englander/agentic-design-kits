@@ -1,7 +1,9 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTitle from '@agentic-design-kits/kernel-mono/astro/PageTitle.astro';
+import DateField from '@agentic-design-kits/kernel-mono/astro/DateField.astro';
 import FilePicker from '@agentic-design-kits/kernel-mono/astro/FilePicker.astro';
+import TimeField from '@agentic-design-kits/kernel-mono/astro/TimeField.astro';
 import OutputPanel from '@agentic-design-kits/kernel-mono/astro/OutputPanel.astro';
 import SummaryList from '@agentic-design-kits/kernel-mono/astro/SummaryList.astro';
 
@@ -73,19 +75,16 @@ const presets = [
       <p class="small mb-8"><span class="required-mark"></span>Required</p>
       <div class="grid gap-x-6 sm:grid-cols-2">
         <div class="mb-5">
-          <label class="field-label" for="export-start">Start date</label>
-          <input class="field" type="date" id="export-start" name="start" required />
+          <DateField id="export-start" name="start" label="Start date" required />
         </div>
         <div class="mb-5">
-          <label class="field-label" for="export-end">End date</label>
-          <input class="field" type="date" id="export-end" name="end" required />
+          <DateField id="export-end" name="end" label="End date" required />
         </div>
       </div>
       <div class="btn-group mb-8" role="group" aria-label="Date presets">
         {presets.map((p) => <button type="button" class="btn-outline" data-preset={p.id}>{p.label}</button>)}
       </div>
-      <label class="field-label" for="export-time">Run at</label>
-      <input class="field mb-7" type="time" id="export-time" name="time" value="09:00" />
+      <TimeField id="export-time" name="time" label="Run at" value="09:00" class="mb-7" />
       <FilePicker id="export-file" name="attachment" label="Attachment" />
     </section>
     <button class="btn" type="submit" data-export-start>Start</button>

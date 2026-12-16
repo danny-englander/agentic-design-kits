@@ -14,7 +14,9 @@ import NumCircle from '@agentic-design-kits/verdigris/astro/NumCircle.astro';
 import Footer from '@agentic-design-kits/verdigris/astro/Footer.astro';
 import Cta from '@agentic-design-kits/verdigris/astro/Cta.astro';
 import CardGrid from '@agentic-design-kits/verdigris/astro/CardGrid.astro';
+import DateField from '@agentic-design-kits/verdigris/astro/DateField.astro';
 import FilePicker from '@agentic-design-kits/verdigris/astro/FilePicker.astro';
+import TimeField from '@agentic-design-kits/verdigris/astro/TimeField.astro';
 import SummaryList from '@agentic-design-kits/verdigris/astro/SummaryList.astro';
 import OutputPanel from '@agentic-design-kits/verdigris/astro/OutputPanel.astro';
 import Dialog from '@agentic-design-kits/verdigris/astro/Dialog.astro';
@@ -223,16 +225,14 @@ const noteCode = `.card-grid { container-type: inline-size; }
   </div>
 
   <Section id="forms" title="Forms" range="11–16">
-    <ComponentEntry num={n()} name="Date and time" classes='.field, type="date", "time"'>
-      <Fragment slot="about">The browser's own date and time inputs as fields, with their calendar and clock. The format follows the visitor's settings.</Fragment>
+    <ComponentEntry num={n()} name="Date and time" classes='.date-wrap, .field, type="date", "time"'>
+      <Fragment slot="about">The browser's own date and time inputs as fields. Each opens a popup in the kit's style, with full keyboard control. The format follows the visitor's settings.</Fragment>
       <div class="grid max-w-md gap-x-6 gap-y-5 sm:grid-cols-2">
         <div>
-          <label class="field-label" for="cmp-date">Start date</label>
-          <input class="field" type="date" id="cmp-date" name="date" value="2026-10-01" />
+          <DateField id="cmp-date" name="date" label="Start date" value="2026-10-01" />
         </div>
         <div>
-          <label class="field-label" for="cmp-time">Run at</label>
-          <input class="field" type="time" id="cmp-time" name="time" value="09:00" />
+          <TimeField id="cmp-time" name="time" label="Run at" value="09:00" />
         </div>
       </div>
     </ComponentEntry>
