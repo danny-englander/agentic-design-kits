@@ -224,7 +224,8 @@ A `Field` for a date, a time or both: the browser's own `<input type="date">`, `
 **Markup.** `<label class="field-label" for="start">Start date</label><input class="field" type="date" id="start" name="start">`. No script needed: the browser's control does the work, including its calendar or clock, the keyboard and the screen reader.
 
 - **The picker icon** is the kit's in Chrome and Edge: a calendar, or a clock on a `time` field, drawn in CSS in the text's color, with a 36px hit area. It turns the accent on hover. `--picker-stroke` on `:root` sets its line (1.25px here).
-- **The part being typed** (month, day, hour…) fills like a chip, in the text's color, in Chrome and Edge. Windows high contrast uses the system's colors for it and for the icon.
+- **The part being typed** (month, day, hour…) fills like a chip, in the text's color, in Chrome, Edge and Safari. Windows high contrast uses the system's colors for it and for the icon.
+- **An empty field in Safari** on the Mac shows today's date as a placeholder. The kit sets it in a softened text color (`--part-empty`), so it doesn't read as a date already chosen.
 - **The open calendar is the browser's** and CSS can't reach it, apart from light or dark: it follows `color-scheme`, which the kit sets to dark on a dark surface. Phones show the system's picker. A browser without these styling hooks keeps its own icon and highlight.
 - **Digits are tabular**, so dates in a column line up.
 - **Formats** follow the visitor's settings (10/21/2026 or 21.10.2026); the value sent is always ISO (`2026-10-21`, `09:00`). Set `min` and `max` to bound it.
