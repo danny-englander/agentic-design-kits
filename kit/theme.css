@@ -407,7 +407,10 @@ kbd {                            /* a key: outlined like the top-bar buttons */
   .row:has(:is(a, button):hover) .row-arrow { --ra-cut: var(--row-hover-bg); color: var(--accent-bright); }
 }
 a.link { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
-a.link:hover { color: var(--accent-text); }
+a.link:hover { color: var(--link-hover, var(--accent-text)); }
+/* accent-text is for paper: on a dark surface, or in a filled row, a link hovers in accent-bright. */
+:is(.panel, .drawer, .bottom-bar, .page-title--bar, .site-footer--bar, .toast),
+.row:not(.row--note):has(:is(a, button):is(:hover, :focus-visible)), .row[data-active="true"] { --link-hover: var(--accent-bright); }
 /* Every link that is underlined at rest gets the same hover and focus: its underline thickens to
    2px, in the link's own color, on any surface. A thick accent underline marks the current page
    (footer, menu), so hover stays apart from it. Buttons, and links with no underline at rest,
