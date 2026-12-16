@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
 export const features: Feature[] = [
   {
     date: '2026-12-16',
+    title: 'Code is easier to read',
+    body: 'Code, in a block or in a sentence, is now set at regular weight, 400. It had been taking the light 300 of the body text, which suits Cormorant but left Source Code Pro’s strokes too thin.',
+    details: [
+      'The code samples on Components are now colored the same way as the ones on Beautiful Code.',
+    ],
+  },
+  {
+    date: '2026-12-16',
     title: 'Features is now Changelog',
     body: 'This list has the name it should have had: what changed, newest first. Old links to it still open it.',
   },
