@@ -1295,7 +1295,7 @@ a.post-header-label:hover { color: var(--accent-text); text-decoration: underlin
    form (or any wrapper) where every field is required. Screen readers skip the mark (the
    empty alt text after the slash); the field's own `required` is what they announce.
    .required-mark puts the same mark in running text, for the "⁕ Required" note atop a form. */
-.field-label:is(:has(+ :required), :has(+ .select-wrap > :required), :has(+ .file-pick > :required), [data-required])::after,
+.field-label:is(:has(+ :required), :has(+ .select-wrap > :required), :has(+ .date-wrap > :required), :has(+ .file-pick > :required), [data-required])::after,
 .choice-group:has(:required) > legend::after,
 .required-mark::before {
   content: "\2055" / "";
@@ -1303,7 +1303,7 @@ a.post-header-label:hover { color: var(--accent-text); text-decoration: underlin
   font-size: 1.2em; font-weight: var(--weight-strong); line-height: 0;
   letter-spacing: 0;
 }
-.field-label:is(:has(+ :required), :has(+ .select-wrap > :required), :has(+ .file-pick > :required), [data-required])::after,
+.field-label:is(:has(+ :required), :has(+ .select-wrap > :required), :has(+ .date-wrap > :required), :has(+ .file-pick > :required), [data-required])::after,
 .choice-group:has(:required) > legend::after { margin-left: 0.35em; }
 .required-mark::before { margin-right: 0.35em; }
 /* A form where every field is required says so once in words, and drops the marks. */
@@ -1434,6 +1434,84 @@ a.post-header-label:hover { color: var(--accent-text); text-decoration: underlin
   .field::-webkit-datetime-edit-second-field:focus-within,
   .field::-webkit-datetime-edit-millisecond-field:focus-within,
   .field::-webkit-datetime-edit-ampm-field:focus-within { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+
+/* Date picker: the kit's own calendar for a date field, added by kit/date-picker.js, which puts a
+   .date-btn after the input and a <dialog class="date-pop"> in the wrapper. Without the script the
+   wrapper does nothing and the browser's calendar opens as above.
+   Markup: <div class="date-wrap"><input class="field" type="date"></div> */
+.date-wrap {
+  --cal-fg: var(--ink); --cal-bg: var(--paper); --cal-accent: var(--accent-text); --cal-ring: var(--accent);
+  position: relative; margin-top: 0.25rem;
+}
+:is(.panel, .drawer, .bottom-bar, .page-title--bar, .site-footer--bar) .date-wrap {
+  --cal-fg: var(--bar-ink); --cal-bg: var(--bar); --cal-accent: var(--accent-bright); --cal-ring: var(--accent-bright);
+}
+.date-wrap > .field { margin-top: 0; }
+.date-wrap[data-ready] > .field { padding-inline-end: 2.75rem; }
+.date-wrap[data-ready] > .field::-webkit-calendar-picker-indicator { display: none; }
+.date-btn {
+  position: absolute; inset-inline-end: 0; top: 50%; transform: translateY(-50%);
+  width: 2.25rem; height: 2.25rem; padding: 0.5rem;
+  border: 0; background: none; color: inherit; cursor: pointer;
+}
+.date-btn::before {              /* the same calendar as the browser's button above */
+  --picker-line: var(--picker-stroke, 2px); --picker-ink: linear-gradient(currentColor, currentColor);
+  content: ""; display: block; width: 1.25rem; height: 1.25rem;
+  background:
+    var(--picker-ink) 25% 0 / var(--picker-line) 25%,
+    var(--picker-ink) 75% 0 / var(--picker-line) 25%,
+    var(--picker-ink) 0 15% / 100% 25%,
+    var(--picker-ink) 0 100% / var(--picker-line) 85%,
+    var(--picker-ink) 100% 100% / var(--picker-line) 85%,
+    var(--picker-ink) 0 100% / 100% var(--picker-line),
+    var(--picker-ink) 70% 74% / 20% 20%;
+  background-repeat: no-repeat;
+}
+.date-btn:hover { color: var(--cal-accent); }
+.date-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* The calendar: square, a 2px rule in the text's color, on the surface it opens from, placed by
+   the script. Every day is 44px. The chosen day fills; today is underlined in the accent. */
+.date-pop {
+  position: fixed; inset: auto; margin: 0; padding: 1rem;
+  width: max-content; max-width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); overflow: auto;
+  border: 2px solid var(--cal-fg); border-radius: 0; box-shadow: none;
+  background: var(--cal-bg); color: var(--cal-fg);
+  font-size: var(--size-200); font-weight: var(--weight-medium); line-height: 1;
+}
+.date-pop::backdrop { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .date-pop[open] { animation: date-pop-in 150ms var(--ease-out); }
+}
+@keyframes date-pop-in { from { opacity: 0; } }
+.date-pop-head { display: flex; align-items: center; margin-bottom: 0.5rem; }
+.date-pop-title { flex: 1; text-align: center; font-size: var(--size-300); font-weight: var(--weight-strong); }
+.date-pop :is(button, td[data-date]) { cursor: pointer; }
+.date-btn:focus-visible, .date-pop :is(button, td):focus-visible { outline: 3px solid var(--cal-ring); outline-offset: -1px; }
+.date-pop td[aria-selected="true"]:focus-visible { outline-offset: 2px; }   /* a gap, as the ring may be the fill's color */
+.date-pop-nav {
+  width: 2.75rem; height: 2.75rem; padding: 0;
+  border: 0; background: none; color: inherit; font: inherit; font-size: var(--size-600); line-height: 1;
+}
+.date-pop-nav:hover, .date-pop-act:hover { color: var(--cal-accent); }
+.date-pop [aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+.date-pop table { border-collapse: collapse; margin: 0; font-variant-numeric: tabular-nums lining-nums; }
+.date-pop :is(th, td) { width: 2.75rem; height: 2.75rem; padding: 0; border: 0; text-align: center; vertical-align: middle; }
+.date-pop th { height: 2rem; font-size: var(--size-100); font-weight: var(--weight-medium); }
+.date-pop td[aria-current="date"] { text-decoration: underline 2px var(--cal-accent); text-underline-offset: 5px; }
+.date-pop td[data-date]:not([aria-disabled="true"], [aria-selected="true"]):hover { background: color-mix(in srgb, var(--cal-fg) 14%, transparent); }
+.date-pop td[aria-selected="true"] { background: var(--cal-fg); color: var(--cal-bg); font-weight: var(--weight-strong); text-decoration-color: currentColor; }
+.date-pop-foot { display: flex; gap: 1rem; margin-top: 0.5rem; padding: 0.5rem 0.75rem 0; border-top: 2px solid var(--cal-fg); }
+.date-pop-act {
+  min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; text-decoration: underline; text-underline-offset: 4px;
+}
+.date-pop-act:last-of-type { margin-inline-start: auto; }
+.date-pop-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (forced-colors: active) {
+  .date-btn::before { forced-color-adjust: none; color: ButtonText; }
+  .date-pop td[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
 
 /* Secondary button: outlined, for actions beside the primary .btn (presets,
