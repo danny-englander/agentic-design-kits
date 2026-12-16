@@ -8,6 +8,15 @@ import type { Feature } from '@agentic-design-kits/swiss-minimal/types';
 export const features: Feature[] = [
   {
     date: '2026-12-16',
+    title: 'A calendar in the kit’s own style',
+    body: 'A date field can now open a calendar that matches the site, in both themes. You can do everything from the keyboard, and each day is read out with its full date. The field itself is still the browser’s, so typing a date works as before.',
+    details: [
+      'In Astro, use `DateField`. In plain HTML, wrap the input in `date-wrap` and load `kit/date-picker.js`.',
+      'Touch screens and Firefox keep their own calendar, and so does a page without JavaScript.',
+    ],
+  },
+  {
+    date: '2026-12-16',
     title: 'Date and time fields in the kit’s own style',
     body: 'In Chrome and Edge, the calendar and clock icons are now drawn in the kit’s line, and the part of a date you are typing fills in the text’s color instead of the browser’s blue. They are still the browser’s own fields, so the keyboard, screen readers, date formats and phone pickers work as before.',
   },

@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTitle from '@agentic-design-kits/verdigris/astro/PageTitle.astro';
+import DateField from '@agentic-design-kits/verdigris/astro/DateField.astro';
 import FilePicker from '@agentic-design-kits/verdigris/astro/FilePicker.astro';
 import OutputPanel from '@agentic-design-kits/verdigris/astro/OutputPanel.astro';
 import SummaryList from '@agentic-design-kits/verdigris/astro/SummaryList.astro';
@@ -73,12 +74,10 @@ const presets = [
       <p class="small mb-8"><span class="required-mark"></span>Required</p>
       <div class="grid gap-x-6 sm:grid-cols-2">
         <div class="mb-5">
-          <label class="field-label" for="export-start">Start date</label>
-          <input class="field" type="date" id="export-start" name="start" required />
+          <DateField id="export-start" name="start" label="Start date" required />
         </div>
         <div class="mb-5">
-          <label class="field-label" for="export-end">End date</label>
-          <input class="field" type="date" id="export-end" name="end" required />
+          <DateField id="export-end" name="end" label="End date" required />
         </div>
       </div>
       <div class="btn-group mb-8" role="group" aria-label="Date presets">
