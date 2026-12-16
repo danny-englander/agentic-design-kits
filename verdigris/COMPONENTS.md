@@ -221,7 +221,7 @@ A `Field` that picks one item from a list: the same underline and type, with a c
 
 A `Field` for a date, a time or both: the browser's own `<input type="date">`, `time`, `datetime-local` or `month`, with the same underline and type.
 
-**Markup.** `<label class="field-label" for="start">Start date</label><input class="field" type="date" id="start" name="start">`. No script, no component: the browser's control does the work, including its calendar or clock, the keyboard and the screen reader.
+**Markup.** `<label class="field-label" for="start">Start date</label><input class="field" type="date" id="start" name="start">`. No script needed: the browser's control does the work, including its calendar or clock, the keyboard and the screen reader.
 
 - **The picker icon** is the kit's in Chrome and Edge: a calendar, or a clock on a `time` field, drawn in CSS in the text's color, with a 36px hit area. It turns the accent on hover. `--picker-stroke` on `:root` sets its line (1.25px here).
 - **The part being typed** (month, day, hour…) fills like a chip, in the text's color, in Chrome and Edge. Windows high contrast uses the system's colors for it and for the icon.
@@ -231,7 +231,24 @@ A `Field` for a date, a time or both: the browser's own `<input type="date">`, `
 - **Presets** that fill a range ("This month", "1st–15th") are `SecondaryButton`s in a `btn-group` under the fields.
 - Two fields that make a range sit side by side from 640px and stack on a phone.
 
-**Don't.** Replace the control with a script calendar, or use a plain text field for a date.
+**The kit's own calendar.** For a date field whose calendar should match the site, wrap the input and load `kit/date-picker.js` (`@agentic-design-kits/verdigris/date-picker.js`). In Astro, `<DateField id="start" name="start" label="Start date" />`, with `value`, `min`, `max`, `required` and `disabled` as needed.
+
+```html
+<label class="field-label" for="start">Start date</label>
+<div class="date-wrap">
+  <input class="field" type="date" id="start" name="start">
+</div>
+```
+
+- **The field is still the browser's:** typing, validation, the format and the value sent don't change. The script adds a button (`.date-btn`) and a modal `<dialog>` (`.date-pop`), and fires `input` and `change` when a day is picked.
+- **Keys.** Arrows move by a day or a week, Home and End to the ends of the week, Page Up and Page Down by a month (with Shift, a year), Enter or Space picks, Escape closes and puts focus back. In the field, Space, F4 or Alt+Down opens it.
+- **Screen readers** hear each day's full date, which one is chosen, which is today, and the new month when it changes. It follows the date picker dialog in the ARIA Authoring Practices.
+- **Where the browser's calendar stays:** touch screens (the system's picker is better there), Firefox (its own calendar button can't be hidden) and pages without JavaScript.
+- **Look.** A square panel with a 2px rule on the surface it opens from; days are 44px; the chosen day fills, today is underlined in the accent, and days outside `min` and `max` are dimmed.
+- **Language.** Month and day names follow `<html lang>`, and the week starts on the visitor's first day. Translate the buttons with `data-text-open`, `-choose`, `-prev-year`, `-prev-month`, `-next-month`, `-next-year`, `-today`, `-clear`, `-close` and `-help` on `.date-wrap`.
+- `time`, `datetime-local` and `month` fields have no kit popup; they open the browser's.
+
+**Don't.** Use a plain text field for a date, or a calendar library: most fall short for the keyboard and screen readers.
 
 ## FilePicker
 
