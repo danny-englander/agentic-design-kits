@@ -271,8 +271,8 @@ const noteCode = `.card-grid { container-type: inline-size; }
         </div>
       </div>
     </ComponentEntry>
-    <ComponentEntry num={n()} name="Switch" classes=".choice, .switch">
-      <Fragment slot="about">On or off for a setting. On fills with the accent.</Fragment>
+    <ComponentEntry num={n()} name="Switch (checkbox)" classes='.choice, .switch, type="checkbox"'>
+      <Fragment slot="about">A real checkbox, drawn as a switch: on or off for a setting. Space toggles it, and it sends its value with the form like any checkbox. On fills with the accent.</Fragment>
       <label class="choice"><input class="switch" type="checkbox" role="switch" name="updates" checked /> Email me when something is added</label>
       <label class="choice"><input class="switch" type="checkbox" role="switch" name="digest" /> Send a monthly digest</label>
     </ComponentEntry>
