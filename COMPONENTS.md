@@ -258,7 +258,7 @@ Load `kit/file-pick.js`. In Astro, `<FilePicker id="ref" name="ref" label="Attac
 
 ## Switch
 
-A checkbox (`<input type="checkbox">`) drawn as a switch, for a setting that takes effect as a yes or no: a square track with a square thumb that slides right as the track fills.
+A checkbox (`<input type="checkbox">`) styled as a switch, for a setting that takes effect as a yes or no: a square track with a square thumb that slides right as the track fills.
 
 **Markup.** `<label class="choice"><input class="switch" type="checkbox" role="switch" name="updates"> Email me when something is added</label>`
 
