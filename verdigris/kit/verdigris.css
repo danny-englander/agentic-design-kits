@@ -129,6 +129,11 @@ code, kbd, samp { font-size: max(0.875rem, 0.68em); }
    the text around it: 16px beside 22px text, its floor. The 18px floor is for
    Cormorant's small x-height; Source Code Pro's is large, so code can go below it. */
 pre { font-size: max(1rem, 0.65em); }
+/* Code is always at least regular: the body's light 300 suits Cormorant, but Source Code Pro's
+   strokes at 300 are too thin to read. Code inside bold text or a block takes the weight around it. */
+code, kbd, samp, pre { font-weight: 400; }
+/* h1 and h2 are left out: they are set at 300. */
+:is(pre, strong, b, h3, h4, th) :is(code, kbd, samp) { font-weight: inherit; }
 /* Numbers that line up need lining figures; old-style would wander. */
 .num, .chip-count, .panel-tab-num, .num-circle, .post-body ol { font-variant-numeric: lining-nums tabular-nums; }
 
