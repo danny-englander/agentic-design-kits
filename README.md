@@ -151,7 +151,7 @@ npm run shared
 
 ## Releases
 
-Each release is a date tag on main (`v2026.10.19`, or `v2026.10.19.2` for a second that day) with a GitHub Release. One release covers all three kits: its notes come from each demo's Features list (`demo/src/data/features.ts`, `verdigris/demo/src/data/features.ts` and `kernel-mono/demo/src/data/features.ts`), and every kit is published to npm (`@agentic-design-kits/swiss-minimal`, `@agentic-design-kits/verdigris`, `@agentic-design-kits/kernel-mono`) with the date as their version. At the repository's root:
+Each release is a date tag on main (`v2026.10.19`, or `v2026.10.19.2` for a second that day) with a GitHub Release. One release covers all three kits: its notes come from each demo's Changelog (`demo/src/data/features.ts`, `verdigris/demo/src/data/features.ts` and `kernel-mono/demo/src/data/features.ts`), and every kit is published to npm (`@agentic-design-kits/swiss-minimal`, `@agentic-design-kits/verdigris`, `@agentic-design-kits/kernel-mono`) with the date as their version. At the repository's root:
 
 ```bash
 npm run release -- --dry-run

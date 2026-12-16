@@ -8,7 +8,7 @@ import AxeBuilder from '@axe-core/playwright';
 const THEMES = ['light', 'dark'] as const;
 const ACCENTS = ['kernel-mono'] as const;
 const PAGES = ['/', '/blog', '/blog/one-cell', '/blog/yellow-on-black', '/blog/cursor', '/blog/icons-need-words', '/about', '/forms', '/components', '/agentic-driven-development', '/beautiful-code', '/type-and-color'];
-const TABS = ['menu', 'contact', 'features'];
+const TABS = ['menu', 'contact', 'changelog'];
 
 /** Wait for any running CSS animation or transition to finish. */
 async function settle(page: Page) {

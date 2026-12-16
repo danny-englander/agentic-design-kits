@@ -35,7 +35,7 @@ export interface NewDot {
   latest: string;
   /** The id of the tab that lists what is new. Opening it clears the dot. */
   tab: string;
-  /** localStorage key for the date last seen, e.g. "mysite:features-seen". */
+  /** localStorage key for the date last seen, e.g. "mysite:changelog-seen". */
   key: string;
   /** localStorage keys whose presence marks a returning visitor. Default ["theme"]. */
   returning?: string[];
@@ -86,7 +86,7 @@ export interface PostLink {
   href: string;
 }
 
-/** One entry in a dated list such as a Features tab, newest first. */
+/** One entry in a dated list such as a Changelog tab, newest first. */
 export interface Feature {
   /** YYYY-MM-DD, the day it went live. */
   date: string;
@@ -95,7 +95,7 @@ export interface Feature {
   body: string;
   /**
    * Specific points for release notes, one sentence each: what it does, where to see it, what
-   * a site needs to do. The Features list on the page shows only the body.
+   * a site needs to do. The list on the page shows only the body.
    */
   details?: string[];
 }

@@ -145,7 +145,7 @@ async function kitNotes({ name, demo, features }: (typeof kits)[number], since: 
     return old && (old.body !== f.body || old.date !== f.date) && !alreadyPublished(f);
   });
 
-  // The Features tab shows the day each feature went live, which is today.
+  // The Changelog tab shows the day each feature went live, which is today.
   const wrongDate = added.filter((f) => f.date !== today);
   if (wrongDate.length) {
     stop(

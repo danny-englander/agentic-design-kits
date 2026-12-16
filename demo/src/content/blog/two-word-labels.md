@@ -9,7 +9,7 @@ Uppercase text has no ascenders or descenders to give each word its shape, so we
 
 ## Where the kit uses caps
 
-- Tab names: Menu, Contact, Features.
+- Tab names: Menu, Contact, Changelog.
 - Button text: Send, Read post.
 - Tiny labels over values: Published, Reading, Topics.
 
