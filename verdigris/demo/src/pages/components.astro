@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { Code } from 'astro:components';
 import { Icon } from 'astro-icon/components';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Section from '@agentic-design-kits/verdigris/astro/Section.astro';
@@ -61,13 +62,11 @@ const chips = [
   { id: 'tools', label: 'Tools', count: 2 },
   { id: 'type', label: 'Type', count: 1 },
 ];
-// The Note row entry's code, colored with the kit's .tok-* classes
-const noteCode = [
-  '<span class="tok-keyword">.card-grid</span> { container-type: inline-size; }',
-  '<span class="tok-keyword">@container</span> (min-width: <span class="tok-constant">40rem</span>) {',
-  '  <span class="tok-keyword">.card-grid</span> { grid-template-columns: repeat(<span class="tok-constant">2</span>, <span class="tok-constant">1fr</span>); }',
-  '}',
-].join('\n');
+// The Note row entry's code, highlighted by Shiki like the samples on Beautiful Code
+const noteCode = `.card-grid { container-type: inline-size; }
+@container (min-width: 40rem) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}`;
 ---
 
 <SiteLayout title="Components" description="Every component in Verdigris, an agentic design kit, on one page: what your AI coding agent has to build with." bottomBar>
@@ -321,7 +320,7 @@ const noteCode = [
       <ul class="border-t border-rule">
         <Row date="2026-11-17" heading="h4" id="note-card-grid" title="Container queries for the card grid" meta="CSS">
           <p>The card grid used to switch columns at the page's breakpoints, so a grid in a narrow column switched too late. Asking the container instead fixes it in four lines.</p>
-          <pre tabindex="0"><code set:html={noteCode} /></pre>
+          <Code code={noteCode} lang="css" theme="css-variables" />
         </Row>
         <Row date="2026-11-12" heading="h4" title="What to look at before a release" meta="Process">
           <p>The tests catch most of it. These still need a person:</p>
@@ -432,7 +431,7 @@ const noteCode = [
   <Section id="text" title="Text and images" range="32–35">
     <ComponentEntry num={n()} name="Code block" classes="pre, .pre--bar">
       <Fragment slot="about">Code in Source Code Pro. Terminal output and logs go on the dark block, the same in both themes.</Fragment>
-      <pre class="mb-4" tabindex="0"><code>@import "@agentic-design-kits/verdigris/tailwind.css";</code></pre>
+      <Code class="mb-4" code={'@import "@agentic-design-kits/verdigris/tailwind.css";'} lang="css" theme="css-variables" />
       <pre class="pre--bar" tabindex="0"><code><Command cmd="npm test" />
 52 passed (15.7s)
 <span class="pre-err">1 failed: tests/forms.spec.ts</span></code></pre>
