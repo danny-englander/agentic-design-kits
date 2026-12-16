@@ -7,9 +7,9 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
  */
 export const features: Feature[] = [
   {
-    date: '2026-12-15',
-    title: 'A warmer, yellower paper in the light theme',
-    body: 'In the light theme the page is now `#fff5cf`, a clear yellow cream in place of the grayer one it had. It is a little lighter too, so every color on it gains some contrast: ink, muted text, verdigris links, copper headings and the colors in code.',
+    date: '2026-12-16',
+    title: 'A warmer paper in the light theme',
+    body: 'In the light theme the page is now `#f6edd7`, a soft cream a little warmer than the one it had. It stays easy on the eyes when the screen itself is warmed in the evening, as Night Shift does, and every text color keeps its contrast.',
     details: [
       'The favicon and the light share card use the new cream too, so a link preview matches the page. The dark theme is unchanged.',
     ],
