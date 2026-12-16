@@ -1369,15 +1369,72 @@ a.post-header-label:hover { color: var(--accent-text); text-decoration: underlin
   .select option:disabled { opacity: 0.6; }
 }
 
-/* Date and time: the browser's own inputs (date, time, datetime-local, month) as a .field. The
-   picker icon follows color-scheme, so it shows on the dark page and, set here, on dark bars. */
+/* Date and time: the browser's own inputs (date, time, datetime-local, month) as a .field, so the
+   keyboard, screen readers, formats and phone pickers are the browser's. The parts CSS can reach
+   are the kit's: the picker button's icon, and the part being typed (day, month, hour…), which
+   fills like a chip. These parts are -webkit- only: elsewhere the browser's own look shows. The
+   open calendar is the browser's and can't be styled; it follows color-scheme, set to dark here
+   on dark bars.
+   The icons are gradients in currentColor, not a mask, which would also cut off the button's
+   focus ring. Set --picker-stroke on :root for another line than 2px. */
 .field:is([type="date"], [type="time"], [type="datetime-local"], [type="month"]) {
+  --picker-line: var(--picker-stroke, 2px); --picker-ink: linear-gradient(currentColor, currentColor);
+  --picker-hover: var(--accent-text); --part-bg: var(--ink); --part-fg: var(--paper);
   font-variant-numeric: tabular-nums;
   min-height: calc(1.25rem * 1.3 + 1.2rem + 2px);   /* Safari draws an empty one shorter */
 }
-.field::-webkit-calendar-picker-indicator { cursor: pointer; }
-.field::-webkit-datetime-edit { padding: 0; }
 :is(.panel, .drawer, .bottom-bar, .page-title--bar, .site-footer--bar) .field { color-scheme: dark; }
+:is(.panel, .drawer, .bottom-bar, .page-title--bar, .site-footer--bar) .field:is([type="date"], [type="time"], [type="datetime-local"], [type="month"]) {
+  --picker-hover: var(--accent-bright); --part-bg: var(--bar-ink); --part-fg: var(--bar);
+}
+.field::-webkit-datetime-edit { padding: 0; }
+.field::-webkit-calendar-picker-indicator {
+  box-sizing: border-box; width: 2.25rem; height: 2.25rem;   /* a 1.25rem icon, 36px to press */
+  margin: -0.5rem 0 -0.5rem 0.25rem; padding: 0.5rem;
+  color: inherit; cursor: pointer;
+  outline-color: currentColor;   /* the browser draws the ring, on keyboard focus only */
+  /* A calendar: two rings, a solid header, the frame, and one day. */
+  background:
+    var(--picker-ink) 25% 0 / var(--picker-line) 25%,
+    var(--picker-ink) 75% 0 / var(--picker-line) 25%,
+    var(--picker-ink) 0 15% / 100% 25%,
+    var(--picker-ink) 0 100% / var(--picker-line) 85%,
+    var(--picker-ink) 100% 100% / var(--picker-line) 85%,
+    var(--picker-ink) 0 100% / 100% var(--picker-line),
+    var(--picker-ink) 70% 74% / 20% 20%;
+  background-origin: content-box; background-repeat: no-repeat;
+}
+.field[type="time"]::-webkit-calendar-picker-indicator {
+  /* A clock: the ring and two hands. */
+  background:
+    radial-gradient(closest-side, transparent calc(100% - var(--picker-line) - 0.5px), currentColor calc(100% - var(--picker-line)) calc(100% - 0.5px), transparent),
+    var(--picker-ink) 50% 32% / var(--picker-line) 32%,
+    var(--picker-ink) 66% 52% / 30% var(--picker-line);
+  background-origin: content-box; background-repeat: no-repeat;
+}
+.field::-webkit-calendar-picker-indicator:hover { color: var(--picker-hover); }
+/* :focus-within, as Chrome ignores a page's :focus and :focus-visible on these inner parts. */
+.field::-webkit-datetime-edit-day-field:focus-within,
+.field::-webkit-datetime-edit-month-field:focus-within,
+.field::-webkit-datetime-edit-year-field:focus-within,
+.field::-webkit-datetime-edit-hour-field:focus-within,
+.field::-webkit-datetime-edit-minute-field:focus-within,
+.field::-webkit-datetime-edit-second-field:focus-within,
+.field::-webkit-datetime-edit-millisecond-field:focus-within,
+.field::-webkit-datetime-edit-ampm-field:focus-within { background: var(--part-bg); color: var(--part-fg); }
+@media (forced-colors: active) {
+  /* Forced colors drop gradients, so the icon opts out and takes the system's colors itself. */
+  .field::-webkit-calendar-picker-indicator { forced-color-adjust: none; color: CanvasText; }
+  .field::-webkit-calendar-picker-indicator:hover { color: Highlight; }
+  .field::-webkit-datetime-edit-day-field:focus-within,
+  .field::-webkit-datetime-edit-month-field:focus-within,
+  .field::-webkit-datetime-edit-year-field:focus-within,
+  .field::-webkit-datetime-edit-hour-field:focus-within,
+  .field::-webkit-datetime-edit-minute-field:focus-within,
+  .field::-webkit-datetime-edit-second-field:focus-within,
+  .field::-webkit-datetime-edit-millisecond-field:focus-within,
+  .field::-webkit-datetime-edit-ampm-field:focus-within { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
 
 /* Secondary button: outlined, for actions beside the primary .btn (presets,
    Choose…, Open in Finder). Fills with the text color on hover; takes the bar's colors on dark.

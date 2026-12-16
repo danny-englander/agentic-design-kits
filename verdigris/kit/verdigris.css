@@ -55,6 +55,7 @@
   --leading-small: 1.4;
   --heading-color: var(--copper-text);     /* h3 and h4 in copper, like rubrics; h2 stays ink */
   --heading-color-bar: var(--copper-bright);
+  --picker-stroke: 1.25px; /* a date field's icon, in the line of the marks */
   --label-case: none;      /* no capitals anywhere: see DESIGN.md */
   --label-tracking: 0;
   --label-tracking-wide: 0;

@@ -56,6 +56,7 @@
   --leading-lead: 1.45;
   --leading-small: 1.5;
   --leading-tight: 1.3;
+  --picker-stroke: 1.5px;  /* a date field's icon, in the line of the marks */
   --label-case: none;      /* no capitals anywhere: see DESIGN.md */
   --label-tracking: 0;
   --label-tracking-wide: 0;
