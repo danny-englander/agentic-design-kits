@@ -17,13 +17,14 @@ async function settle(page: Page) {
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
 }
 
-async function scan(page: Page) {
+async function scan(page: Page, within?: string) {
   // A YouTube or Vimeo player is the provider's own page, which the site can't fix, so the scan
   // leaves each player out. Its iframe's title is checked in blog.spec.ts instead.
-  const results = await new AxeBuilder({ page })
+  const axe = new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .exclude('.embed-frame iframe')
-    .analyze();
+    .exclude('.embed-frame iframe');
+  if (within) axe.include(within);
+  const results = await axe.analyze();
   const report = results.violations
     .map((v) => `[${v.impact}] ${v.id}: ${v.help}\n${v.nodes.map((n) => `    - ${n.target.join(' ')}`).join('\n')}`)
     .join('\n\n');
@@ -59,6 +60,25 @@ for (const accent of ACCENTS) {
           await scan(page);
         });
       }
+
+      // axe sees only the state on screen, so hover each link in the menu, then scan it. The menu is
+      // dark in both themes, so a hover color meant for the page fails here in light.
+      test('links in the menu keep their contrast on hover', async ({ page }) => {
+        let hovered = 0;
+        for (const tab of TABS) {
+          await open(page, `/#${tab}`);
+          const panel = page.locator(`#panel-${tab}`);
+          await expect(panel).toBeVisible();
+          await settle(page);
+          for (const link of await panel.locator('a.link:visible').all()) {
+            await link.hover();
+            await settle(page);
+            await scan(page, 'a.link:hover');
+            hovered++;
+          }
+        }
+        expect(hovered).toBeGreaterThan(0);
+      });
 
       test('drawer has no violations', async ({ page }) => {
         await open(page, '/about');

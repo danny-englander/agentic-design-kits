@@ -7,7 +7,7 @@
 /* The [data-accent] selectors let these beat theme.css's accent blocks. Verdigris has one
    palette, so the attribute changes nothing. */
 :root, :root[data-accent] {
-  --paper: #f2ede1;        /* page background */
+  --paper: #f6edd7;        /* page background */
   --ink: #10201f;          /* text and rules, a green-black (14.4:1) */
   --muted: #566460;        /* secondary text (5.3:1) */
   --rule: #c9c5b4;         /* thin row dividers, decorative */

@@ -17,6 +17,14 @@ export const features: Feature[] = [
     body: 'A link in the text of the open menu, or on any other dark block, now turns the bright accent when you point at it. Before, it turned the accent meant for the page, a dark green that nearly vanished in the light theme.',
   },
   {
+    date: '2026-12-16',
+    title: 'A warmer paper in the light theme',
+    body: 'In the light theme the page is now `#f6edd7`, a soft cream a little warmer than the one it had. It stays easy on the eyes when the screen itself is warmed in the evening, as Night Shift does, and every text color keeps its contrast.',
+    details: [
+      'The favicon and the light share card use the new cream too, so a link preview matches the page. The dark theme is unchanged.',
+    ],
+  },
+  {
     date: '2026-12-15',
     title: 'Long page titles at a blog title’s size',
     body: 'A page title over 30 characters is now set at the size of a blog post’s title, so it fills fewer lines on a wide screen. Short titles keep the large size.',

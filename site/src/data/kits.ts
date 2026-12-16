@@ -34,7 +34,7 @@ Add an AGENTS.md for the site that points at the kit's docs.`,
     description:
       "Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. Light and dark modes are built in, following the visitor's system setting or a toggle.",
     // paper, ink, verdigris, copper
-    swatches: ['#f2ede1', '#10201f', '#328f6c', '#b0612f'],
+    swatches: ['#f6edd7', '#10201f', '#328f6c', '#b0612f'],
   },
   {
     name: 'Kernel Mono',
