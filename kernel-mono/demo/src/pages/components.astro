@@ -16,6 +16,7 @@ import Cta from '@agentic-design-kits/kernel-mono/astro/Cta.astro';
 import CardGrid from '@agentic-design-kits/kernel-mono/astro/CardGrid.astro';
 import DateField from '@agentic-design-kits/kernel-mono/astro/DateField.astro';
 import FilePicker from '@agentic-design-kits/kernel-mono/astro/FilePicker.astro';
+import TimeField from '@agentic-design-kits/kernel-mono/astro/TimeField.astro';
 import SummaryList from '@agentic-design-kits/kernel-mono/astro/SummaryList.astro';
 import OutputPanel from '@agentic-design-kits/kernel-mono/astro/OutputPanel.astro';
 import Dialog from '@agentic-design-kits/kernel-mono/astro/Dialog.astro';
@@ -225,14 +226,13 @@ const noteCode = `.card-grid { container-type: inline-size; }
 
   <Section id="forms" title="Forms" range="11–16">
     <ComponentEntry num={n()} name="Date and time" classes='.date-wrap, .field, type="date", "time"'>
-      <Fragment slot="about">The browser's own date and time inputs as fields. The date opens a calendar in the kit's style, with full keyboard control; the time opens the browser's clock. The format follows the visitor's settings.</Fragment>
+      <Fragment slot="about">The browser's own date and time inputs as fields. Each opens a popup in the kit's style, with full keyboard control. The format follows the visitor's settings.</Fragment>
       <div class="grid max-w-md gap-x-6 gap-y-5 sm:grid-cols-2">
         <div>
           <DateField id="cmp-date" name="date" label="Start date" value="2026-10-01" />
         </div>
         <div>
-          <label class="field-label" for="cmp-time">Run at</label>
-          <input class="field" type="time" id="cmp-time" name="time" value="09:00" />
+          <TimeField id="cmp-time" name="time" label="Run at" value="09:00" />
         </div>
       </div>
     </ComponentEntry>

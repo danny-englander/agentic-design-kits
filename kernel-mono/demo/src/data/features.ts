@@ -8,11 +8,11 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
 export const features: Feature[] = [
   {
     date: '2026-12-16',
-    title: 'A calendar in the kit’s own style',
-    body: 'A date field can now open a calendar that matches the site, in both themes. You can do everything from the keyboard, and each day is read out with its full date. The field itself is still the browser’s, so typing a date works as before.',
+    title: 'Date and time popups in the kit’s own style',
+    body: 'A date field can now open a calendar that matches the site, and a time field opens columns for the hour, minute, and AM or PM. You can do everything from the keyboard. The fields themselves are still the browser’s, so typing a date or time works as before.',
     details: [
-      'In Astro, use `DateField`. In plain HTML, wrap the input in `date-wrap` and load `kit/date-picker.js`.',
-      'Touch screens and Firefox keep their own calendar, and so does a page without JavaScript.',
+      'In Astro, use `DateField` and `TimeField`. In plain HTML, wrap the input in `date-wrap` and load `kit/date-picker.js`.',
+      'Touch screens and Firefox keep their own popups, and so does a page without JavaScript.',
     ],
   },
   {

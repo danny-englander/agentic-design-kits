@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// The date field's own calendar (kit/date-picker.js), on the demo's Forms page.
+// The date and time fields' own popups (kit/date-picker.js), on the demo's Forms page.
 
 /** The Start date field set to 21 October 2026, with its calendar open and the day focused. */
 async function openCalendar(page: Page, setup?: (input: HTMLInputElement) => void) {
@@ -128,6 +128,95 @@ for (const theme of ['light', 'dark'] as const) {
   test(`the open calendar has no accessibility violations, ${theme} theme`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
     await openCalendar(page);
+    const { violations } = await new AxeBuilder({ page }).include('.date-pop').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([]);
+  });
+}
+
+// The time field's popup, on the same page's Run at field (09:00 to start with).
+
+/** Run at set to 10:15, with its popup open and the hour focused. */
+async function openTime(page: Page, setup?: (input: HTMLInputElement) => void) {
+  await page.goto('/forms');
+  const input = page.getByLabel('Run at', { exact: true });
+  await input.fill('10:15');
+  if (setup) await input.evaluate(setup);
+  const button = page.getByRole('button', { name: 'Open time picker: Run at' });
+  await button.click();
+  const dialog = page.getByRole('dialog', { name: 'Choose a time: Run at' });
+  await expect(dialog).toBeVisible();
+  const option = (list: string, name: string) =>
+    dialog.getByRole('listbox', { name: list }).getByRole('option', { name, exact: true });
+  return { input, button, dialog, option };
+}
+
+test('the time popup opens on the field’s time and moves by keyboard', async ({ page }) => {
+  const { input, button, dialog, option } = await openTime(page);
+  await expect(option('Hour', '10')).toBeFocused();
+  await expect(option('Minute', '15')).toHaveAttribute('aria-selected', 'true');
+  await expect(option('AM/PM', 'AM')).toHaveAttribute('aria-selected', 'true');
+  for (const [key, value] of [
+    ['ArrowDown', '11:15'], ['ArrowDown', '00:15'], ['ArrowUp', '11:15'],   // 12 AM comes round after 11
+    ['ArrowRight', '11:15'], ['ArrowUp', '11:14'], ['Home', '11:00'], ['End', '11:59'],
+    ['3', '11:03'], ['0', '11:30'], ['ArrowRight', '11:30'], ['p', '23:30'],
+  ]) {
+    await page.keyboard.press(key);
+    await expect(input, key).toHaveValue(value);
+  }
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+  await expect(input).toHaveValue('23:30');
+});
+
+test('a click chooses a time and change fires once; Escape puts the old time back', async ({ page }) => {
+  const { input, button, dialog, option } = await openTime(page);
+  await input.evaluate((el) => el.addEventListener('change', () => (el.dataset.changes = String(Number(el.dataset.changes ?? 0) + 1))));
+  await option('Hour', '02').click();
+  await option('Minute', '45').click();
+  await option('AM/PM', 'PM').click();
+  await expect(input).toHaveValue('14:45');
+  await page.mouse.click(5, 5);
+  await expect(dialog).toBeHidden();
+  await expect(input).toHaveAttribute('data-changes', '1');
+  await button.click();
+  await page.keyboard.press('ArrowDown');
+  await expect(input).toHaveValue('15:45');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(input).toHaveValue('14:45');
+  await expect(input).toHaveAttribute('data-changes', '1');
+});
+
+test('the time popup keeps to min, max and step', async ({ page }) => {
+  const { input, dialog, option } = await openTime(page, (el) => { el.min = '09:30'; el.max = '17:00'; el.step = '900'; });
+  await expect(dialog.getByRole('listbox', { name: 'Minute' }).getByRole('option')).toHaveText(['00', '15', '30', '45']);
+  await expect(option('Hour', '08')).toHaveAttribute('aria-disabled', 'true');
+  await page.keyboard.press('ArrowUp');   // 9:15 is too early, so the minute moves to the nearest
+  await expect(input).toHaveValue('09:30');
+  await expect(option('Minute', '15')).toHaveAttribute('aria-disabled', 'true');
+});
+
+test('an empty time stays empty until something is chosen', async ({ page }) => {
+  const { input, dialog } = await openTime(page, (el) => { el.value = ''; });
+  await expect(dialog.locator('[aria-selected="true"]')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(input).toHaveValue('');
+});
+
+test.describe('where the clock has 24 hours', () => {
+  test.use({ locale: 'de-CH' });
+  test('the time popup has no AM and PM', async ({ page }) => {
+    const { dialog } = await openTime(page);
+    await expect(dialog.getByRole('listbox')).toHaveCount(2);
+    await expect(dialog.getByRole('listbox', { name: 'Hour' }).getByRole('option')).toHaveCount(24);
+  });
+});
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`the open time popup has no accessibility violations, ${theme} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await openTime(page);
     const { violations } = await new AxeBuilder({ page }).include('.date-pop').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([]);
   });

@@ -66,7 +66,7 @@ test('the date and time fields are the browser’s own inputs', async ({ page })
   await page.goto('/forms');
   await expect(page.getByLabel('Start date', { exact: true })).toHaveAttribute('type', 'date');
   await expect(page.getByLabel('End date', { exact: true })).toHaveAttribute('type', 'date');
-  await expect(page.getByLabel('Run at')).toHaveAttribute('type', 'time');
+  await expect(page.getByLabel('Run at', { exact: true })).toHaveAttribute('type', 'time');
 });
 
 /** The distinct colors in a screenshot of one part of an element, as "r,g,b", most common first. */
