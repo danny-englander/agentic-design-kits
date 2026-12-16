@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 
 // The kit's form controls (switch, radio, select, date and time, file picker), the output panel,
 // the summary list and the page title, on the demo's Forms page.
@@ -67,6 +67,49 @@ test('the date and time fields are the browser’s own inputs', async ({ page })
   await expect(page.getByLabel('Start date')).toHaveAttribute('type', 'date');
   await expect(page.getByLabel('End date')).toHaveAttribute('type', 'date');
   await expect(page.getByLabel('Run at')).toHaveAttribute('type', 'time');
+});
+
+/** The distinct colors in a screenshot of one part of an element, as "r,g,b", most common first. */
+async function colorsIn(page: Page, field: Locator, part: { x: number; y: number; width: number; height: number }) {
+  const box = (await field.boundingBox())!;
+  const shot = await page.screenshot({ clip: { ...part, x: box.x + part.x, y: box.y + part.y } });
+  return page.evaluate(async (data) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${data}`;
+    await img.decode();
+    const canvas = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(img, 0, 0);
+    const px = ctx.getImageData(0, 0, img.width, img.height).data;
+    const counts = new Map<string, number>();
+    for (let i = 0; i < px.length; i += 4) {
+      const key = `${px[i]},${px[i + 1]},${px[i + 2]}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    return [...counts].sort((a, b) => b[1] - a[1]).map(([key]) => key);
+  }, shot.toString('base64'));
+}
+
+// getComputedStyle can't read the parts inside a date field, so these two look at the pixels.
+test('the part of a date being typed fills in the text’s color, not the browser’s blue', async ({ page }) => {
+  await page.goto('/forms');
+  const start = page.getByLabel('Start date');
+  await start.focus();
+  const ink = await start.evaluate((el) => getComputedStyle(el).color.match(/\d+/g)!.join(','));
+  const [fill] = await colorsIn(page, start, { x: 2, y: 12, width: 20, height: 24 });
+  expect(fill).toBe(ink);
+});
+
+test('the date and time fields keep their icons in forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/forms');
+  for (const name of ['Start date', 'Run at']) {
+    const field = page.getByLabel(name);
+    await field.scrollIntoViewIfNeeded();
+    const { width } = (await field.boundingBox())!;
+    const colors = await colorsIn(page, field, { x: width - 34, y: 8, width: 32, height: 30 });
+    expect(colors.length, `${name} has an icon`).toBeGreaterThan(1);
+  }
 });
 
 test('a preset fills both dates', async ({ page }) => {

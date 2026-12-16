@@ -8,6 +8,11 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
 export const features: Feature[] = [
   {
     date: '2026-12-16',
+    title: 'Date and time fields in the kit’s own style',
+    body: 'In Chrome and Edge, the calendar and clock icons are now drawn in the kit’s line, and the part of a date you are typing fills in the text’s color instead of the browser’s blue. They are still the browser’s own fields, so the keyboard, screen readers, date formats and phone pickers work as before.',
+  },
+  {
+    date: '2026-12-16',
     title: 'Code is easier to read',
     body: 'Code, in a block or in a sentence, is now set at regular weight, 400. It had been taking the light 300 of the body text, which suits Cormorant but left Source Code Pro’s strokes too thin.',
     details: [

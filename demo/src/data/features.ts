@@ -8,6 +8,11 @@ import type { Feature } from '@agentic-design-kits/swiss-minimal/types';
 export const features: Feature[] = [
   {
     date: '2026-12-16',
+    title: 'Date and time fields in the kit’s own style',
+    body: 'In Chrome and Edge, the calendar and clock icons are now drawn in the kit’s line, and the part of a date you are typing fills in the text’s color instead of the browser’s blue. They are still the browser’s own fields, so the keyboard, screen readers, date formats and phone pickers work as before.',
+  },
+  {
+    date: '2026-12-16',
     title: 'Features is now Changelog',
     body: 'This list has the name it should have had: what changed, newest first. Old links to it still open it.',
   },
