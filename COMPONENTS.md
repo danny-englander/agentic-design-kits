@@ -231,24 +231,28 @@ A `Field` for a date, a time or both: the browser's own `<input type="date">`, `
 - **Presets** that fill a range ("This month", "1st–15th") are `SecondaryButton`s in a `btn-group` under the fields.
 - Two fields that make a range sit side by side from 640px and stack on a phone.
 
-**The kit's own calendar.** For a date field whose calendar should match the site, wrap the input and load `kit/date-picker.js` (`@agentic-design-kits/swiss-minimal/date-picker.js`). In Astro, `<DateField id="start" name="start" label="Start date" />`, with `value`, `min`, `max`, `required` and `disabled` as needed.
+**The kit's own popups.** For a date or time field whose popup should match the site, wrap the input and load `kit/date-picker.js` (`@agentic-design-kits/swiss-minimal/date-picker.js`). In Astro, `<DateField id="start" name="start" label="Start date" />` and `<TimeField id="run" name="run" label="Run at" />`, with `value`, `min`, `max`, `required` and `disabled` as needed, and `step` (in seconds) for a time.
 
 ```html
 <label class="field-label" for="start">Start date</label>
 <div class="date-wrap">
   <input class="field" type="date" id="start" name="start">
 </div>
+<label class="field-label" for="run">Run at</label>
+<div class="date-wrap">
+  <input class="field" type="time" id="run" name="run" step="900">
+</div>
 ```
 
-- **The field is still the browser's:** typing, validation, the format and the value sent don't change. The script adds a button (`.date-btn`) and a modal `<dialog>` (`.date-pop`), and fires `input` and `change` when a day is picked.
-- **Keys.** Arrows move by a day or a week, Home and End to the ends of the week, Page Up and Page Down by a month (with Shift, a year), Enter or Space picks, Escape closes and puts focus back. In the field, Space, F4 or Alt+Down opens it.
-- **Screen readers** hear each day's full date, which one is chosen, which is today, and the new month when it changes. It follows the date picker dialog in the ARIA Authoring Practices.
-- **Where the browser's calendar stays:** touch screens (the system's picker is better there), Firefox (its own calendar button can't be hidden) and pages without JavaScript.
-- **Look.** A square panel with a 2px rule on the surface it opens from; days are 44px; the chosen day fills, today is underlined in the accent, and days outside `min` and `max` are dimmed.
-- **Language.** Month and day names follow `<html lang>`, and the week starts on the visitor's first day. Translate the buttons with `data-text-open`, `-choose`, `-prev-year`, `-prev-month`, `-next-month`, `-next-year`, `-today`, `-clear`, `-close` and `-help` on `.date-wrap`.
-- `time`, `datetime-local` and `month` fields have no kit popup; they open the browser's.
+- **The field is still the browser's:** typing, validation, the format and the value sent don't change. The script adds a button (`.date-btn`) and a modal `<dialog>` (`.date-pop`), and fires `input` and `change`. In the field, Space, F4 or Alt+Down opens it.
+- **The calendar** follows the date picker dialog in the ARIA Authoring Practices. Arrows move by a day or a week, Home and End to the ends of the week, Page Up and Page Down by a month (with Shift, a year), Enter or Space picks, Escape closes. Screen readers hear each day's full date, which one is chosen, which is today, and the new month when it changes.
+- **The time** has a listbox each for the hour, the minute and, on a 12 hour clock, AM and PM. Up and Down change the value, Left and Right change column, digits jump to a number. The field follows as you choose; Enter, Close or a click outside keeps the time, and Escape puts the old one back.
+- **Limits.** Days and times outside `min` and `max` are dimmed and can't be chosen. The minutes listed are the ones `step` allows: 00, 15, 30 and 45 for `900`.
+- **Where the browser's popup stays:** touch screens (the system's picker is better there), Firefox (its own calendar button can't be hidden), pages without JavaScript, a time with seconds (a `step` under 60), and `datetime-local` and `month` fields.
+- **Look.** A square panel with a 2px rule on the surface it opens from, numbers set close (-0.02em). Days are 40px (`--cal-cell`), as the popup only opens for a mouse or keyboard. The chosen day or time fills, and today is underlined in the accent.
+- **Language.** Month and day names follow `<html lang>`; the first day of the week and the 12 or 24 hour clock are the visitor's. Translate the words with `data-text-*` on `.date-wrap`: `open`, `choose`, `prev-year`, `prev-month`, `next-month`, `next-year`, `today`, `help` for a date; `open-time`, `choose-time`, `hour`, `minute`, `period`, `now`, `help-time` for a time; `clear` and `close` for both.
 
-**Don't.** Use a plain text field for a date, or a calendar library: most fall short for the keyboard and screen readers.
+**Don't.** Use a plain text field for a date or a time, or a picker library: most fall short for the keyboard and screen readers.
 
 ## FilePicker
 
