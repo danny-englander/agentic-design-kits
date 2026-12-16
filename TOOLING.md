@@ -248,7 +248,7 @@ The list of hardest sentences shows each sentence as written, code included.
 
 **Why this formula and these packages.** Flesch-Kincaid gives a school grade, which is how the target is set. The script uses [`flesch-kincaid`](https://github.com/words/flesch-kincaid) and [`syllable`](https://github.com/words/syllable), both small, typed and from the same maintainer as remark. The script splits the sentences itself, so it can score each one and list the hardest. Packages that take a whole text and return a score, such as `text-readability`, count sentences with their own rules and can't say which sentence is hard. Vale's readability rules give the same grade but score a whole file, and Vale is a separate program to install.
 
-## Releases: date tags and notes from the features list
+## Releases: date tags and notes from the changelog
 
 `npm run release` (`scripts/release.ts`) turns "push to main" into a named release with notes, in one step. It fits any site whose host builds on every push (Netlify, Vercel, Cloudflare Pages), where every push already is a release. This repository releases three kits at once, so its script reads a features list from each demo, runs every demo's tests, and attaches each kit to the release as a file (`scripts/pack.ts`). The tag it pushes starts a GitHub Actions workflow, `.github/workflows/publish.yml`, which packs every kit again and publishes them to npm.
 
@@ -256,13 +256,13 @@ The list of hardest sentences shows each sentence as written, code included.
 
 1. Checks it is on a clean main that is up to date with `origin`.
 2. Picks the tag: `v` plus today's date, `v2026.10.16`, or `v2026.10.16.2` for a second release that day. Dates sort, say when, and need no version-number decisions. Only tags on `origin` count, so a fork that fetches another repository's tags still finds its own last release.
-3. Writes the notes from the typed features list (`src/data/features.ts`, the same data as the `DatedList` / Features tab):
+3. Writes the notes from the typed changelog (`src/data/features.ts`, the same data as the `DatedList` / Changelog tab):
    - entries added since the last tag are **New**; entries whose text or date changed are **Updated**;
    - lines already in the last release's published notes are not repeated;
    - with neither, the notes say "Polish and fixes.";
    - every commit since the last tag is listed underneath, folded in a `<details>`.
-   It reads the old features list straight from the last tag (`git show <tag>:src/data/features.ts`) to compare.
-4. **Stops if a new feature isn't dated today**, since the Features tab shows the day each one went live. (An entry added late to an earlier release, dated on or before that release's day, is left out instead.)
+   It reads the old changelog straight from the last tag (`git show <tag>:src/data/features.ts`) to compare.
+4. **Stops if a new feature isn't dated today**, since the Changelog tab shows the day each one went live. (An entry added late to an earlier release, dated on or before that release's day, is left out instead.)
 5. Shows the tag and notes and asks before going on.
 6. Runs `npm test`, pushes main, pushes the tag, and creates the GitHub Release with `gh`.
 
@@ -293,4 +293,4 @@ This part is this repository's own; a site has no package to publish.
 - Copy `scripts/release.ts` from this repository and change the title (`Swiss Minimal, Verdigris and Kernel Mono ${tag}`). A site has one features list and no package, so keep one entry in `kits`, run one `npm test`, and drop the packing (`packKits`, `versionFor`), the Install notes and the files attached to the release.
 - Add `"release": "node --experimental-strip-types --no-warnings scripts/release.ts"` to `package.json` (Node 22.6 or later runs TypeScript this way, with no build step).
 - Install the GitHub CLI and sign in (`gh auth login`).
-- Keep `features.ts` honest: one entry per thing a visitor would notice, dated the day it went live. The release notes, the Features tab and the "new" dot all come from it.
+- Keep `features.ts` honest: one entry per thing a visitor would notice, dated the day it went live. The release notes, the Changelog tab and the "new" dot all come from it.
