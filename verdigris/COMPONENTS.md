@@ -282,11 +282,11 @@ Load `kit/file-pick.js`. In Astro, `<FilePicker id="ref" name="ref" label="Attac
 
 ## Switch
 
-An on/off control for a setting that takes effect as a yes or no: a square track with a square thumb that slides right as the track fills.
+A checkbox (`<input type="checkbox">`) styled as a switch, for a setting that takes effect as a yes or no: a square track with a square thumb that slides right as the track fills.
 
 **Markup.** `<label class="choice"><input class="switch" type="checkbox" role="switch" name="updates"> Email me when something is added</label>`
 
-- **A real checkbox** with `role="switch"`: Space toggles it, it submits with a form, and screen readers say "on" / "off". No script.
+- **A checkbox** with `role="switch"`: Space toggles it, it submits with a form, and screen readers say "on" / "off". No script.
 - **On is the accent.** Off is a `currentColor` outline with a solid thumb on the left. On fills the track with `accent-text` and an `accent-ink` thumb; inside a panel or drawer, `accent-bright` with a `bar` thumb. It follows the site's accent, vermilion or verdigris. The colors come from `--choice-on` and `--choice-thumb` on `.choice`.
 - The whole `.choice` label is the target, at least 2.75rem tall. The thumb slides in 200ms; not under Reduce Motion.
 - In Windows High Contrast, on fills with the system highlight color.
@@ -294,7 +294,7 @@ An on/off control for a setting that takes effect as a yes or no: a square track
 
 **Don't** use it for a choice that only applies on submit when a plain yes/no question reads better, or add text inside the track.
 
-## Radio
+## Radio button
 
 One choice from a short list, all options visible: a 2px ring with a dot that grows in the middle when chosen. The one round control: the circle is the convention that tells a radio apart from a check, so it is the fourth curve the system allows.
 
