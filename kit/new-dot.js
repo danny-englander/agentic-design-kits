@@ -7,11 +7,11 @@
      </button>
      <div data-panel
           data-new-latest="2026-10-16"         the newest entry's date, YYYY-MM-DD
-          data-new-tab="features"              the tab that lists what is new; opening it clears the dot
-          data-new-key="site:features-seen"    where the date last seen is kept (localStorage)
+          data-new-tab="changelog"             the tab that lists what is new; opening it clears the dot
+          data-new-key="site:changelog-seen"   where the date last seen is kept (localStorage)
           data-new-returning="theme,site:favorites"   saved settings that mark a returning visitor
           data-new-note="new features">        added to the button's name while the dot shows
-       ... <button role="tab" data-tab="features">Features
+       ... <button role="tab" data-tab="changelog">Changelog
              <span data-new-dot class="new-dot new-dot--tab" hidden><span class="sr-only">(new)</span></span>
            </button>
      </div>
