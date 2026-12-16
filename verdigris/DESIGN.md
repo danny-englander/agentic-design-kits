@@ -82,7 +82,7 @@ Light is the default. Dark keeps the same roles.
 
 ## Type
 
-One family, `--font-sans` (Cormorant, falling back to Garamond, Iowan Old Style, Georgia). Code is the only exception: `code`, `pre`, `kbd` and `samp` use `--font-mono`, Source Code Pro at 400, scaled to 0.68em (code blocks 0.65em) because it is far larger on its body than Cormorant.
+One family, `--font-sans` (Cormorant, falling back to Garamond, Iowan Old Style, Georgia). Code is the only exception: `code`, `pre`, `kbd` and `samp` use `--font-mono`, Source Code Pro at 400, scaled to 0.68em (code blocks 0.65em) because it is far larger on its body than Cormorant. It never takes the body's 300, which is too thin in this typeface; in bold text it takes the weight around it.
 
 | Style | Use |
 | --- | --- |
