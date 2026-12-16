@@ -248,7 +248,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
         <FilePicker id="cmp-file" name="file" label="Attachment" />
       </div>
     </ComponentEntry>
-    <ComponentEntry num={n()} name="Radio" classes=".choice-group, .radio">
+    <ComponentEntry num={n()} name="Radio button" classes=".choice-group, .radio">
       <Fragment slot="about">One choice from two to five, all in view. The arrow keys move the choice.</Fragment>
       <fieldset class="choice-group choice-group--row">
         <legend class="field-label">Format</legend>
@@ -271,8 +271,8 @@ const noteCode = `.card-grid { container-type: inline-size; }
         </div>
       </div>
     </ComponentEntry>
-    <ComponentEntry num={n()} name="Switch" classes=".choice, .switch">
-      <Fragment slot="about">On or off for a setting. On fills with the accent.</Fragment>
+    <ComponentEntry num={n()} name="Switch (checkbox)" classes='.choice, .switch, type="checkbox"'>
+      <Fragment slot="about">A checkbox styled as a switch: on or off for a setting. Space toggles it, and it sends its value with the form like any checkbox. On fills with the accent.</Fragment>
       <label class="choice"><input class="switch" type="checkbox" role="switch" name="updates" checked /> Email me when something is added</label>
       <label class="choice"><input class="switch" type="checkbox" role="switch" name="digest" /> Send a monthly digest</label>
     </ComponentEntry>
