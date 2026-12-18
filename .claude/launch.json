@@ -6,7 +6,7 @@
       "runtimeExecutable": "/bin/zsh",
       "runtimeArgs": [
         "-c",
-        "cd demo && PATH=$HOME/.nvm/versions/node/v24.21.0/bin:$PATH npx astro dev --port 4321"
+        "cd demo && PATH=$HOME/.nvm/versions/node/v24.24.0/bin:$PATH npx astro dev --port 4321"
       ],
       "port": 4321
     },
@@ -15,7 +15,7 @@
       "runtimeExecutable": "/bin/zsh",
       "runtimeArgs": [
         "-c",
-        "cd verdigris/demo && PATH=$HOME/.nvm/versions/node/v24.21.0/bin:$PATH npx astro dev --port 4322"
+        "cd verdigris/demo && PATH=$HOME/.nvm/versions/node/v24.24.0/bin:$PATH npx astro dev --port 4322"
       ],
       "port": 4322
     },
@@ -24,7 +24,7 @@
       "runtimeExecutable": "/bin/zsh",
       "runtimeArgs": [
         "-c",
-        "cd site && PATH=$HOME/.nvm/versions/node/v24.21.0/bin:$PATH npx astro dev --port 4323"
+        "cd site && PATH=$HOME/.nvm/versions/node/v24.24.0/bin:$PATH npx astro dev --port 4323"
       ],
       "port": 4323
     },
@@ -33,7 +33,7 @@
       "runtimeExecutable": "/bin/zsh",
       "runtimeArgs": [
         "-c",
-        "cd kernel-mono/demo && PATH=$HOME/.nvm/versions/node/v24.21.0/bin:$PATH npx astro dev --port 4324"
+        "cd kernel-mono/demo && PATH=$HOME/.nvm/versions/node/v24.24.0/bin:$PATH npx astro dev --port 4324"
       ],
       "port": 4324
     }
