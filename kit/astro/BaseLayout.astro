@@ -59,10 +59,11 @@ const hasPanel = menu.length > 0 || panelTabs.length > 0;
 const homeHref = home ?? (hasPanel ? '/' : false);
 const trim = (path: string) => path.replace(/\/$/, '') || '/';
 const onHome = homeHref !== false && trim(Astro.url.pathname) === trim(homeHref);
-// Pass each tab's slot on to the panel.
 const mark = Astro.slots.has('mark') ? await Astro.slots.render('mark') : '';
-const tabContent = await Promise.all(
-  panelTabs.map((t) => (Astro.slots.has(t.id) ? Astro.slots.render(t.id) : Promise.resolve(''))),
+// Pass each tab's slot on to the panel as HTML. Don't pass it as a slot named in a loop
+// (`<Fragment slot={t.id}>`): Astro 7 before 7.3.6 can compile that to code that fails on every page.
+const tabs = await Promise.all(
+  panelTabs.map(async (t) => (Astro.slots.has(t.id) ? { ...t, html: await Astro.slots.render(t.id) } : t)),
 );
 ---
 
@@ -131,10 +132,7 @@ const tabContent = await Promise.all(
 
     {
       hasPanel && (
-        <MenuPanel items={menu} tabs={panelTabs} newDot={newDot}>
-          {panelTabs.map((t, i) => (
-            <Fragment slot={t.id} set:html={tabContent[i]} />
-          ))}
+        <MenuPanel items={menu} tabs={tabs} newDot={newDot}>
           <slot name="panel" />
         </MenuPanel>
       )
