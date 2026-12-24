@@ -72,6 +72,7 @@ export function packKits(tag: string, out: string): string[] {
       delete pkg.private;
       delete pkg.workspaces;
       delete pkg.scripts;
+      delete pkg.overrides;
       pkg.version = version;
       // In the repository this is a link to the folder above; a site gets the same release.
       if (pkg.dependencies?.[swissMinimal]) pkg.dependencies[swissMinimal] = version;
