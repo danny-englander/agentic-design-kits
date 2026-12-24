@@ -27,6 +27,8 @@ export interface PanelTab {
   /** Also the deep link: #about opens the panel on this tab. No element on the page may use it as its id. */
   id: string;
   label: string;
+  /** The tab's content as HTML, used when its slot is empty. For a layout that passes its own slots on. */
+  html?: string;
 }
 
 /** The "new" dot on the menu button and on one tab (kit/new-dot.js). */
