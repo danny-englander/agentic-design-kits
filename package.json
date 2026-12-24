@@ -54,5 +54,8 @@
     "marked": "^18.4.0",
     "node-html-parser": "^9.0.7",
     "syllable": "^5.0.1"
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": { "@napi-rs/wasm-runtime": { "@emnapi/runtime": "2.0.0-beta.3" } }
   }
 }
