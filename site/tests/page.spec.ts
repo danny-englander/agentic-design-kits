@@ -83,13 +83,15 @@ test('shows what every kit has, with the number of components from the docs, rou
     'href',
     'https://www.verdigris.ch/gallery/',
   );
-  // Kernel Mono's demo has no gallery, so that card has no Kernel Mono button.
-  await expect(section.getByRole('link', { name: 'KM: See them in Kernel Mono, Elegant galleries' })).toHaveCount(0);
+  await expect(section.getByRole('link', { name: 'KM: See them in Kernel Mono, Elegant galleries' })).toHaveAttribute(
+    'href',
+    'https://kernelmono.agenticdesignkits.com/gallery/',
+  );
   await expect(section.getByRole('link', { name: 'KM: See it in Kernel Mono, Beautiful code' })).toHaveAttribute(
     'href',
     'https://kernelmono.agenticdesignkits.com/beautiful-code/',
   );
-  await expect(section.getByRole('link')).toHaveCount(17);
+  await expect(section.getByRole('link')).toHaveCount(18);
 });
 
 test('every button to another site ends with ↗, and none within the page does', async ({ page }) => {

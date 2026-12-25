@@ -7,6 +7,14 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-25',
+    title: 'A gallery page',
+    body: 'The menu has a new Gallery page: twelve artworks, each shown whole at its own shape and never cropped, with alt text and a caption. They appear in the kit’s two layouts, masonry columns and rows that share a height.',
+    details: [
+      'In Astro, use `<Gallery items={items} />`, and add `variant="rows"` for rows. In plain HTML, the classes are `.gallery` and `.gallery--rows`.',
+    ],
+  },
+  {
     date: '2026-12-16',
     title: 'Date and time popups in the kit’s own style',
     body: 'A date field can now open a calendar that matches the site, and a time field opens columns for the hour, minute, and AM or PM. You can do everything from the keyboard. The fields themselves are still the browser’s, so typing a date or time works as before.',

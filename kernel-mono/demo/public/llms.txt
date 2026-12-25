@@ -28,6 +28,7 @@ The kit is written for agents to follow: a set of rules, not a library of compon
 - [Components](https://kernelmono.agenticdesignkits.com/components/): Every component in the kit on one page.
 - [Agentic Driven Development](https://kernelmono.agenticdesignkits.com/agentic-driven-development/): How to build or restyle a site with the kit using an AI coding agent.
 - [Forms](https://kernelmono.agenticdesignkits.com/forms/): Fields, a select, radios, switches, date fields and a file picker in working forms, with an export task that streams live output.
+- [Gallery](https://kernelmono.agenticdesignkits.com/gallery/): Artwork shown whole, in masonry columns and in rows that share a height, each image with alt text and a caption.
 - [Blog](https://kernelmono.agenticdesignkits.com/blog/): Posts by date; each post has a byline, Markdown body text, highlighted code and links to the posts before and after.
 
 ## Optional

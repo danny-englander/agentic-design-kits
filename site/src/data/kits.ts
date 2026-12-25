@@ -111,9 +111,8 @@ export const componentCount = {
 };
 
 /** What the kits show off. Each has a page of the same name in the demos, at `path`; `see` starts
-    each button's text ("See it in Swiss Minimal"). `skip` lists the kits whose demo has no such
-    page (Kernel Mono's demo is the lean one, with no gallery). */
-export const highlights: { title: string; path: string; see: string; summary: string; skip?: string[] }[] = [
+    each button's text ("See it in Swiss Minimal"). */
+export const highlights: { title: string; path: string; see: string; summary: string }[] = [
   {
     title: 'Beautiful code',
     path: '/beautiful-code/',
@@ -131,7 +130,6 @@ export const highlights: { title: string; path: string; see: string; summary: st
   {
     title: 'Elegant galleries',
     path: '/gallery/',
-    skip: ['kernel-mono'],
     see: 'See them',
     summary:
       'Artwork shown whole, in columns or in rows of one height. Each image has alt text and a caption.',

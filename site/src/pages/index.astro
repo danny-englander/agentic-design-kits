@@ -214,7 +214,7 @@ const share = {
             <h3 class="card-title">{h.title}</h3>
             <p class="card-summary">{h.summary}</p>
             <div class="col-start-2 mt-4 flex flex-wrap gap-3">
-              {kits.filter((kit) => !h.skip?.includes(kit.pkg)).map((kit) => (
+              {kits.map((kit) => (
                 <a
                   class={`btn-outline btn-outline--tertiary kit-btn kit-btn--${kit.pkg} no-underline`}
                   href={`${kit.href}${h.path}`}
