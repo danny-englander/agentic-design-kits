@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 // www, and every page address ends in a slash, as the site serves it.
 
 const SITE = 'https://kernelmono.agenticdesignkits.com';
-const PAGES = ['/', '/blog/', '/blog/one-cell/', '/about/', '/forms/', '/components/', '/agentic-driven-development/'];
+const PAGES = ['/', '/blog/', '/blog/one-cell/', '/about/', '/forms/', '/components/', '/gallery/', '/agentic-driven-development/'];
 
 for (const path of PAGES) {
   test(`${path} has a canonical URL and share tags`, async ({ page }) => {

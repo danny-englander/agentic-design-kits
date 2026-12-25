@@ -6,6 +6,7 @@ const menu: MenuItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Agentic Driven Development', href: '/agentic-driven-development/' },
   { label: 'Components', href: '/components/' },
+  { label: 'Gallery', href: '/gallery/' },
   { label: 'Forms', href: '/forms/' },
   { label: 'Type and color', href: '/type-and-color/' },
   { label: 'Beautiful Code', href: '/beautiful-code/' },

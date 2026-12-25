@@ -428,7 +428,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="text" title="Text and images" range="32–34">
+  <Section id="text" title="Text and images" range="32–35">
     <ComponentEntry num={n()} name="Code block" classes="pre, .pre--bar">
       <Fragment slot="about">Code in Martian Mono, the text’s own family. Terminal output and logs go on the dark block, the same in both themes.</Fragment>
       <Code class="mb-4" code={'@import "@agentic-design-kits/kernel-mono/tailwind.css";'} lang="css" theme="css-variables" />
@@ -449,6 +449,9 @@ const noteCode = `.card-grid { container-type: inline-size; }
         />
         <figcaption>Example artwork, cropped to 1:1. An image keeps its own colors.</figcaption>
       </figure>
+    </ComponentEntry>
+    <ComponentEntry num={n()} name="Gallery" classes=".gallery, .gallery--rows">
+      <Fragment slot="about">Artwork shown whole, each image at its own shape, in masonry columns or in rows that share a height. Each image has alt text and an optional caption. It has a page of its own: <a class="link" href="/gallery/">Gallery</a>.</Fragment>
     </ComponentEntry>
     <ComponentEntry num={n()} name="Oval badge" classes=".ellipse, .ellipse--solid, .ellipse--accent, text-sm to text-4xl">
       <Fragment slot="about">A short word in an oval, in lowercase. Plain or solid, in ink or the accent. It takes the size of its text, so a text utility sizes it, never below <code>text-sm</code>.</Fragment>
@@ -476,7 +479,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="titles" title="Titles, menus and footers" range="35–37">
+  <Section id="titles" title="Titles, menus and footers" range="36–38">
     <ComponentEntry num={n()} name="Footer" classes=".site-footer, .site-footer--bar">
       <Fragment slot="about">The traditional footer, as at the end of every page here: the name and a note on the left, the site's links on the right. It stacks on a phone. Plain, or on a dark block.</Fragment>
       <!-- Samples inside the entry are not the page's footer, so each names its links apart. -->
@@ -501,7 +504,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
       <div class="page-title page-title--long mt-8 py-0"><p class="page-title-text">A longer title, over thirty characters</p></div>
     </ComponentEntry>
   </Section>
-  <Section id="kernel" title="Kernel Mono" range="38–40">
+  <Section id="kernel" title="Kernel Mono" range="39–41">
     <ComponentEntry num={n()} name="Slab hero" classes="SlabHero.astro, .slab, .slab-mark" wide>
       <Fragment slot="about">The home page's hero: a slab across the page, the title's second word on a block in the slab's colors reversed. Black with yellow in light, yellow with black in dark. Once, on the home page.</Fragment>
       <div class="slab slab-hero m-0"><p class="display">Kernel<br /><span class="slab-mark">Mono</span></p></div>
