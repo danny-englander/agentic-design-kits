@@ -213,9 +213,9 @@ test('astro in package.json, with no config file, is an Astro site', () => {
   assert.deepEqual(ids(findings, 'WARN'), ['no-layout']);
 });
 
-test('a blog post\'s address is its full title', () => {
+test('a blog post\'s URL slug is its full title', () => {
   const post = (title, more = '') => `---\ntitle: ${title}\n${more}---\n\nText.\n`;
-  const at = (files, other) => run({ ...files, ...other }).filter((f) => f.id === 'post-address').map((f) => f.file);
+  const at = (files, other) => run({ ...files, ...other }).filter((f) => f.id === 'post-slug').map((f) => f.file);
 
   assert.deepEqual(at({
     'src/content/blog/why-one-typeface-is-enough.md': post('Why one typeface is enough'),
@@ -223,18 +223,18 @@ test('a blog post\'s address is its full title', () => {
     'src/content/blog/dont-touch-the-cafe-2-0.md': post('"Don’t touch the café: 2.0" # a note'),
     'src/content/blog/its-a-folder/index.md': post("'It''s a folder'"),
     'src/content/blog/x.md': post('Named by its slug', 'slug: named-by-its-slug\n'),
-    'src/content/blog/kept.md': post('An address kept on purpose # kit-allow: post-address — linked from print'),
+    'src/content/blog/kept.md': post('A slug kept on purpose # kit-allow: post-slug — linked from print'),
     'src/content/work/short.md': post('Not a blog post'),
     'src/pages/blog/index.md': post('Everything we wrote'),
   }), []);
 
-  const [short] = run({ 'src/content/blog/one-typeface.md': post('Why one typeface is enough') }).filter((f) => f.id === 'post-address');
+  const [short] = run({ 'src/content/blog/one-typeface.md': post('Why one typeface is enough') }).filter((f) => f.id === 'post-slug');
   assert.equal(short.level, 'FAIL');
   assert.equal(short.line, 2);
   assert.match(short.note, /why-one-typeface-is-enough$/);
   assert.equal(at({ 'src/content/blog/a-long-title.md': post('A long title', 'slug: long\n') }).length, 1);
 
-  // A date in front of the name is part of the address in Astro, and dropped by other generators.
+  // A date in front of the name is part of the slug in Astro, and dropped by other generators.
   const dated = { 'src/posts/2026-12-26-a-long-title.md': post('A long title') };
   assert.equal(at(dated).length, 1);
   assert.deepEqual(at(dated, { 'astro.config.mjs': null, 'package.json': '{}' }), []);
