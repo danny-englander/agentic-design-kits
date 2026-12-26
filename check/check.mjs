@@ -17,7 +17,7 @@
 // order are the axe scan's (TOOLING.md), and the manual checks there are still a person's.
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { extname, join, relative, resolve } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 
 // ---------------------------------------------------------------- the kits
 //
@@ -377,6 +377,25 @@ function allowed(lines, i, id) {
   return false;
 }
 
+// ---------------------------------------------------------------- blog posts
+
+/** A title as an address: "Why one typeface is enough" is why-one-typeface-is-enough. */
+export const addressOf = (title) =>
+  title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+
+/** A one-line value from Markdown frontmatter, with its line; null when it isn't there. */
+function frontmatter(lines, key) {
+  if (lines[0]?.trim() !== '---') return null;
+  for (let i = 1; i < lines.length && lines[i].trim() !== '---'; i++) {
+    const v = lines[i].match(new RegExp(`^${key}:\\s*(.+?)\\s*$`))?.[1];
+    if (!v) continue;
+    if (/^[|>]/.test(v)) return null; // a value on the lines below
+    const quoted = v.match(/^"((?:[^"\\]|\\.)*)"/)?.[1].replace(/\\(.)/g, '$1') ?? v.match(/^'((?:[^']|'')*)'/)?.[1].replace(/''/g, "'");
+    return { value: quoted ?? v.replace(/\s+#.*$/, ''), line: i };
+  }
+  return null;
+}
+
 // ---------------------------------------------------------------- the check
 
 /**
@@ -471,6 +490,26 @@ export function check(root, kitName = 'swiss-minimal') {
     project('WARN', 'compress-html', configFile, 'Astro 7 or later without compressHTML: true.', 'Words beside links and inline code can run together (USING.md, "A new Astro site", step 2).');
   if (isAstro && configFile && files.some((f) => /\.mdx?$/.test(f)) && !/theme\s*:\s*['"]css-variables['"]/.test(config))
     project('FAIL', 'code-theme', configFile, 'Markdown without shikiConfig: { theme: \'css-variables\' }.', 'Code blocks get the highlighter\'s own colors and background, not the kit\'s.');
+
+  // A post is a Markdown file with a title, in a folder named blog or posts. Its address is its
+  // `slug` when it has one, or its file name (the folder's name for an index.md). Outside Astro,
+  // static site generators drop a date from the front of the file name, so it doesn't count.
+  for (const f of files) {
+    const rel = relative(root, f);
+    if (!/\.mdx?$/.test(f) || !/(?:^|[/\\])(?:blog|posts)[/\\]/.test(rel)) continue;
+    const lines = readFileSync(f, 'utf8').split(/\r?\n/);
+    const title = frontmatter(lines, 'title');
+    const want = title && addressOf(title.value);
+    if (!want) continue;
+    const name = basename(f, extname(f));
+    if (name === 'index' && /^(?:blog|posts)$/.test(basename(dirname(f)))) continue; // the blog's own index
+    const slug = frontmatter(lines, 'slug');
+    const file = name === 'index' ? basename(dirname(f)) : name;
+    const has = slug ? basename(slug.value) : isAstro ? file : file.replace(/^\d{4}-\d{2}-\d{2}-/, '');
+    const { line } = slug ?? title;
+    if (has.normalize('NFD').replace(/\p{M}/gu, '') !== want && !allowed(lines, line, 'post-address'))
+      add('FAIL', 'post-address', rel, line + 1, `${has}, for "${title.value}": ${want}`, 'A post\'s address is its full title. Rename the file, and redirect the old address if it was live.');
+  }
 
   const css = files.filter((f) => f.endsWith('.css')).map((f) => [f, readFileSync(f, 'utf8')]);
   if (isAstro && css.length && !css.some(([, s]) => s.includes(`${pkgName}/tailwind.css`) || s.includes(`${pkgName}/theme.css`)))
