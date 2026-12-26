@@ -7,6 +7,14 @@ import type { Feature } from '@agentic-design-kits/swiss-minimal/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-26',
+    title: 'A banner for announcements',
+    body: 'A new component shows one short message, with an optional link, right under the top bar. Close it and it stays closed, until the message changes. The Components page has one at the top.',
+    details: [
+      'In Astro, pass `banner` to `BaseLayout`. In plain HTML, copy the markup in `COMPONENTS.md` and load `kit/banner.js`.',
+    ],
+  },
+  {
     date: '2026-12-16',
     title: 'Date and time popups in the kit’s own style',
     body: 'A date field can now open a calendar that matches the site, and a time field opens columns for the hour, minute, and AM or PM. You can do everything from the keyboard. The fields themselves are still the browser’s, so typing a date or time works as before.',

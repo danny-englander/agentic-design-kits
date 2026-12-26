@@ -7,6 +7,14 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-26',
+    title: 'A banner for announcements',
+    body: 'A new component shows one short message, with an optional link, right under the top bar. Close it and it stays closed, until the message changes. The Components page has one at the top.',
+    details: [
+      'In Astro, pass `banner` to `BaseLayout`. In plain HTML, copy the markup in `COMPONENTS.md` and load `kit/banner.js`.',
+    ],
+  },
+  {
     date: '2026-12-25',
     title: 'A gallery page',
     body: 'The menu has a new Gallery page: twelve artworks, each shown whole at its own shape and never cropped, with alt text and a caption. They appear in the kit’s two layouts, masonry columns and rows that share a height.',
