@@ -1,5 +1,5 @@
 ---
-// A card for another post on this blog, for use inside a post: <RelatedPost slug="one-typeface" />.
+// A card for another post on this blog, for use inside a post: <RelatedPost slug="why-one-typeface-is-enough" />.
 // It looks the post up by its file name and passes it to the kit's PostCard, so the card always
 // shows the post's current title, summary and cover. A slug that names no post fails the build.
 import { getEntry } from 'astro:content';
@@ -7,7 +7,7 @@ import PostCard from '@agentic-design-kits/swiss-minimal/astro/PostCard.astro';
 import { toPost } from '../data/blog';
 
 interface Props {
-  /** The post's file name without its extension: one-typeface for one-typeface.md. */
+  /** The post's file name without its extension: why-one-typeface-is-enough for why-one-typeface-is-enough.md. */
   slug: string;
   /** The small label over the title. Default "Related post". */
   label?: string;

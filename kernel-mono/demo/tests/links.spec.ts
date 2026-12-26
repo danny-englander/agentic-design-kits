@@ -6,7 +6,7 @@ import { test, expect } from '@playwright/test';
 
 /** The links the rule in theme.css names, without the state. Keep in step with it. */
 const UNDERLINED = ':is(a.link, .row a.title, .post-body a:not([data-footnote-ref]), .site-footer-note a):not(.btn, .btn-outline)';
-const PAGES = ['/', '/blog/one-cell', '/components', '/forms', '/about', '/agentic-driven-development'];
+const PAGES = ['/', '/blog/one-family-one-cell', '/components', '/forms', '/about', '/agentic-driven-development'];
 
 for (const path of PAGES) {
   test(`${path}: only links underlined at rest take the underline hover`, async ({ page }) => {
@@ -27,7 +27,7 @@ for (const path of PAGES) {
 }
 
 test('an underlined link thickens on hover and on keyboard focus', async ({ page }) => {
-  await page.goto('/blog/one-cell');
+  await page.goto('/blog/one-family-one-cell');
   const link = page.locator('.post-body p a:not([data-footnote-ref])').first();
   await link.scrollIntoViewIfNeeded();
   const thickness = () => link.evaluate((a) => getComputedStyle(a).textDecorationThickness);

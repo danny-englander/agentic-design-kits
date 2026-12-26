@@ -1,3 +1,23 @@
 # The Agents page moved; old links keep working.
 /agents/  /agentic-driven-development/  301
 /agents   /agentic-driven-development/  301
+
+# A post's address is its full title; the shorter ones it had before keep working.
+/blog/an-agent-built-this/  /blog/one-prompt-one-agent-timed/  301
+/blog/an-agent-built-this   /blog/one-prompt-one-agent-timed/  301
+/blog/copper-green/         /blog/the-green-that-copper-grows/  301
+/blog/copper-green          /blog/the-green-that-copper-grows/  301
+/blog/dark-bars/            /blog/why-the-bars-stay-dark/  301
+/blog/dark-bars             /blog/why-the-bars-stay-dark/  301
+/blog/grid-before-words/    /blog/setting-a-grid-before-the-words/  301
+/blog/grid-before-words     /blog/setting-a-grid-before-the-words/  301
+/blog/images-are-content/   /blog/images-are-content-not-filler/  301
+/blog/images-are-content    /blog/images-are-content-not-filler/  301
+/blog/no-capitals/          /blog/why-there-are-no-capitals/  301
+/blog/no-capitals           /blog/why-there-are-no-capitals/  301
+/blog/one-family/           /blog/one-family-many-voices/  301
+/blog/one-family            /blog/one-family-many-voices/  301
+/blog/pictures-and-films/   /blog/pictures-and-films-inside-a-post/  301
+/blog/pictures-and-films    /blog/pictures-and-films-inside-a-post/  301
+/blog/scotch-rule/          /blog/the-scotch-rule/  301
+/blog/scotch-rule           /blog/the-scotch-rule/  301

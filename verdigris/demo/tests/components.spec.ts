@@ -183,6 +183,6 @@ test('a long page title is set at a blog post title\'s size', async ({ page }) =
   const long = await size('.page-title--long .page-title-text');
   const short = await size('.page-title:not(.page-title--long) .page-title-text');
   expect(parseFloat(long)).toBeLessThan(parseFloat(short));
-  await page.goto('/blog/grid-before-words');
+  await page.goto('/blog/setting-a-grid-before-the-words');
   expect(await size('.post-header-title')).toBe(long);
 });

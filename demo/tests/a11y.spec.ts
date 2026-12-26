@@ -9,7 +9,7 @@ const THEMES = ['light', 'dark'] as const;
 // The demo is vermilion; azure is checked by setting <html data-accent="azure">, as a
 // azure site would.
 const ACCENTS = ['vermilion', 'azure'] as const;
-const PAGES = ['/', '/work', '/work/field-notes', '/blog', '/blog/page/2', '/blog/one-typeface', '/blog/an-agent-built-this', '/blog/two-pigments', '/blog/wide-blocks', '/about', '/forms', '/components', '/gallery', '/agentic-driven-development', '/beautiful-code', '/type-and-color'];
+const PAGES = ['/', '/work', '/work/field-notes', '/blog', '/blog/page/2', '/blog/why-one-typeface-is-enough', '/blog/one-prompt-one-agent-timed', '/blog/notes-on-vermilion-and-azure', '/blog/text-at-a-measure-pictures-at-the-page', '/about', '/forms', '/components', '/gallery', '/agentic-driven-development', '/beautiful-code', '/type-and-color'];
 const TABS = ['menu', 'contact', 'changelog'];
 
 /** Wait for any running CSS animation or transition to finish. */

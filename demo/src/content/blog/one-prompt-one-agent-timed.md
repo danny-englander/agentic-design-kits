@@ -60,7 +60,7 @@ The stale word and the install line are fixed in the kit now. The rest are still
 
 The result is a four-page site that builds, passes the type check and follows the rules, in about five and a half minutes from one prompt. That backs up the claim on the home page, with a caveat. The agent got there partly by reading the demo's source on GitHub, so the kit's own docs still have gaps, and it left the testing half done.
 
-This was one run with one agent; other tools and models are still untested. The same test was run on Verdigris, the kit built on this one, and [written up too](https://www.verdigris.ch/blog/an-agent-built-this/).
+This was one run with one agent; other tools and models are still untested. The same test was run on Verdigris, the kit built on this one, and [written up too](https://www.verdigris.ch/blog/one-prompt-one-agent-timed/).
 
 ## Resources
 

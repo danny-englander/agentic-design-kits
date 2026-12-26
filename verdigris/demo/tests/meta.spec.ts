@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 // www, and every page address ends in a slash, as the site serves it.
 
 const SITE = 'https://www.verdigris.ch';
-const PAGES = ['/', '/work/', '/work/field-notes/', '/blog/', '/blog/page/2/', '/blog/one-family/', '/about/', '/forms/', '/components/', '/gallery/', '/agentic-driven-development/'];
+const PAGES = ['/', '/work/', '/work/field-notes/', '/blog/', '/blog/page/2/', '/blog/one-family-many-voices/', '/about/', '/forms/', '/components/', '/gallery/', '/agentic-driven-development/'];
 
 for (const path of PAGES) {
   test(`${path} has a canonical URL and share tags`, async ({ page }) => {
@@ -75,7 +75,7 @@ test('the home page describes the site and the kit as structured data', async ({
 });
 
 test('a post is shared as an article, with its own picture', async ({ page }) => {
-  await page.goto('/blog/copper-green/');
+  await page.goto('/blog/the-green-that-copper-grows/');
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
   await expect(page.locator('meta[property="article:published_time"]')).toHaveAttribute('content', /^\d{4}-\d{2}-\d{2}$/);
   const image = await page.locator('meta[property="og:image"]').getAttribute('content');

@@ -9,7 +9,7 @@ async function expectFeature(page: import('@playwright/test').Page) {
   await expect(feature.getByRole('heading', { level: 2 })).toHaveText('Why one typeface is enough');
   await expect(feature.getByRole('link', { name: 'Read post: Why one typeface is enough' })).toHaveAttribute(
     'href',
-    '/blog/one-typeface/',
+    '/blog/why-one-typeface-is-enough/',
   );
   await expect(feature.locator('img')).toHaveAttribute('alt', /Swiss cross/);
 }
@@ -25,7 +25,7 @@ test('the index opens with the featured post, then lists five of the rest newest
     'Notes on vermilion and azure →',
     'Thick rule, thin rule →',
   ]);
-  await expect(titles.first()).toHaveAttribute('href', '/blog/wide-blocks/');
+  await expect(titles.first()).toHaveAttribute('href', '/blog/text-at-a-measure-pictures-at-the-page/');
   // The arrow is for the eye: screen readers get the title alone.
   await expect(page.getByRole('link', { name: 'Thick rule, thin rule', exact: true })).toBeVisible();
   await expect(page.locator('.post-list time').first()).toHaveAttribute('datetime', '2026-11-25');
@@ -85,7 +85,7 @@ test('with a landscape cover, the feature runs wide over a 16:9 image', async ({
 });
 
 test('a post has its header, byline and body', async ({ page }) => {
-  await page.goto('/blog/one-typeface');
+  await page.goto('/blog/why-one-typeface-is-enough');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Why one typeface is enough');
   await expect(page.locator('.post-header-label')).toHaveAttribute('href', '/blog/');
   const meta = page.locator('.post-meta');
@@ -97,19 +97,19 @@ test('a post has its header, byline and body', async ({ page }) => {
 });
 
 test('the newest post links only back, the oldest only forward', async ({ page }) => {
-  await page.goto('/blog/wide-blocks');
+  await page.goto('/blog/text-at-a-measure-pictures-at-the-page');
   const nav = page.getByRole('navigation', { name: 'More posts' });
-  await expect(nav.locator('[rel="prev"]')).toHaveAttribute('href', '/blog/an-agent-built-this/');
+  await expect(nav.locator('[rel="prev"]')).toHaveAttribute('href', '/blog/one-prompt-one-agent-timed/');
   await expect(nav.locator('[rel="next"]')).toHaveCount(0);
 
   await page.goto('/blog/motion-that-stops');
-  await expect(nav.locator('[rel="next"]')).toHaveAttribute('href', '/blog/images-are-content/');
+  await expect(nav.locator('[rel="next"]')).toHaveAttribute('href', '/blog/images-are-content-not-filler/');
   await expect(nav.locator('[rel="prev"]')).toHaveCount(0);
 });
 
 test('the byline wraps on a phone, and Next keeps the right column from 640px', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/blog/two-pigments');
+  await page.goto('/blog/notes-on-vermilion-and-azure');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);
   await page.setViewportSize({ width: 1024, height: 800 });
@@ -118,7 +118,7 @@ test('the byline wraps on a phone, and Next keeps the right column from 640px', 
 });
 
 test('code is highlighted in the kit’s code colors, with no background of Shiki’s own', async ({ page }) => {
-  await page.goto('/blog/grid-before-words');
+  await page.goto('/blog/setting-a-grid-before-the-words');
   const block = page.locator('.post-body pre.astro-code[data-language="ts"]');
   const colors = await block.evaluate((pre) => {
     const root = getComputedStyle(document.documentElement);
@@ -146,7 +146,7 @@ test('each card on the home page has a button named for its title', async ({ pag
   await page.goto('/');
   const buttons = page.locator('.card > .btn-outline');
   await expect(buttons).toHaveCount(4);
-  await expect(page.getByRole('link', { name: 'Read this: Text at a measure, pictures at the page' })).toHaveAttribute('href', /wide-blocks/);
+  await expect(page.getByRole('link', { name: 'Read this: Text at a measure, pictures at the page' })).toHaveAttribute('href', '/blog/text-at-a-measure-pictures-at-the-page/');
   await expect(page.locator('.card-title a')).toHaveCount(0);
 });
 
@@ -161,7 +161,7 @@ test('each card and the featured post have one link, so their text can be select
 
 test('in an MDX post, text keeps to the measure and wide blocks run to the page on the same left edge', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/blog/wide-blocks');
+  await page.goto('/blog/text-at-a-measure-pictures-at-the-page');
   const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
   const text = await box('.post-body > p');
   expect(Math.round(text.width)).toBe(672); // 42rem
@@ -184,13 +184,13 @@ test('in an MDX post, text keeps to the measure and wide blocks run to the page 
 
 test('a wide block does not push the page sideways on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/blog/wide-blocks');
+  await page.goto('/blog/text-at-a-measure-pictures-at-the-page');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);
 });
 
 test('a video embed uses the no-cookie YouTube player and Vimeo with Do Not Track, lazy and titled', async ({ page }) => {
-  await page.goto('/blog/wide-blocks');
+  await page.goto('/blog/text-at-a-measure-pictures-at-the-page');
   const frames = page.locator('.embed-frame iframe');
   await expect(frames).toHaveCount(2);
   await expect(frames.nth(0)).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/l_s-Kxuu2NA?rel=0');
@@ -211,13 +211,13 @@ test('a video embed uses the no-cookie YouTube player and Vimeo with Do Not Trac
 
 test('a post card points to another post: one link, its summary and date, and its cover when it has one', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/blog/wide-blocks');
+  await page.goto('/blog/text-at-a-measure-pictures-at-the-page');
   const cards = page.locator('.post-body > .post-card');
   await expect(cards).toHaveCount(2);
 
   const plain = cards.nth(0);
   await expect(plain.locator('a')).toHaveCount(1);
-  await expect(plain.getByRole('link', { name: 'Images are content, not filler' })).toHaveAttribute('href', '/blog/images-are-content/');
+  await expect(plain.getByRole('link', { name: 'Images are content, not filler' })).toHaveAttribute('href', '/blog/images-are-content-not-filler/');
   await expect(plain.locator('.post-card-label')).toHaveText('Related post');
   await expect(plain.locator('.post-card-summary')).toContainText('A photo earns its place');
   await expect(plain.locator('time')).toHaveAttribute('datetime', '2026-06-02');
@@ -243,7 +243,7 @@ test('a post card points to another post: one link, its summary and date, and it
 
 // In Overused Grotesk, a descender touches a tall letter on the next line at any line height under 0.91.
 test('big titles leave room between their lines', async ({ page }) => {
-  for (const path of ['/blog/dark-bars', '/blog', '/components', '/agentic-driven-development', '/type-and-color']) {
+  for (const path of ['/blog/why-the-bars-stay-dark', '/blog', '/components', '/agentic-driven-development', '/type-and-color']) {
     await page.goto(path);
     const tight = await page.locator('.display, .h2, .page-title-text, .post-header-title, .post-feature-title, .post-body h2, .site-footer-name').evaluateAll((els) =>
       els.filter((el) => {

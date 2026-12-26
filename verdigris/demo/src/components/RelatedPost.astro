@@ -1,5 +1,5 @@
 ---
-// A card for another post on this blog, for use inside a post: <RelatedPost slug="copper-green" />.
+// A card for another post on this blog, for use inside a post: <RelatedPost slug="the-green-that-copper-grows" />.
 // It looks the post up by its file name and passes it to the kit's PostCard, so the card always
 // shows the post's current title, summary and cover. A slug that names no post fails the build.
 import { getEntry } from 'astro:content';
@@ -7,7 +7,7 @@ import PostCard from '@agentic-design-kits/verdigris/astro/PostCard.astro';
 import { toPost } from '../data/blog';
 
 interface Props {
-  /** The post's file name without its extension: copper-green for copper-green.md. */
+  /** The post's file name without its extension: the-green-that-copper-grows for the-green-that-copper-grows.md. */
   slug: string;
   /** The small label over the title. Default "Related post". */
   label?: string;

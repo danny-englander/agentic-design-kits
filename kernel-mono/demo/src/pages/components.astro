@@ -60,7 +60,7 @@ const sampleMenu: MenuItem[] = [
     label: 'Blog',
     children: [
       { label: 'All posts', href: '/blog/' },
-      { label: 'Type', children: [{ label: 'One family, one cell', href: '/blog/one-cell/' }] },
+      { label: 'Type', children: [{ label: 'One family, one cell', href: '/blog/one-family-one-cell/' }] },
     ],
   },
   { label: 'About', href: '/about/' },
@@ -162,7 +162,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
       <Cta
         title="One family, one cell"
         text="Why the kit sets everything, code included, in one monospace."
-        href="/blog/one-cell/"
+        href="/blog/one-family-one-cell/"
         action="Read it"
       />
     </ComponentEntry>
@@ -175,8 +175,8 @@ const noteCode = `.card-grid { container-type: inline-size; }
         columns={2}
         cards={[
           { title: 'Type and color', href: '/type-and-color/', summary: 'Every type style and every color token the kit offers, with each token\'s light and dark values and its contrast ratio. Drawn with the kit\'s own classes.', tags: ['Type', 'Color'] },
-          { title: 'Yellow on black, never on white', href: '/blog/yellow-on-black/', summary: 'The kit has one color. In dark it is the voice; in light it only ever sits on black.', tags: ['Color'] },
-          { title: 'One family, one cell', href: '/blog/one-cell/', summary: 'Everything in Martian Mono, headings and code included.' },
+          { title: 'Yellow on black, never on white', href: '/blog/yellow-on-black-never-on-white/', summary: 'The kit has one color. In dark it is the voice; in light it only ever sits on black.', tags: ['Color'] },
+          { title: 'One family, one cell', href: '/blog/one-family-one-cell/', summary: 'Everything in Martian Mono, headings and code included.' },
           { title: 'Icons need words', href: '/blog/icons-need-words/', summary: 'Every icon comes with a word beside it or a name for screen readers.' },
         ]}
       />

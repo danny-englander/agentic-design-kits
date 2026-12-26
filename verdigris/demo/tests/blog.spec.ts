@@ -9,7 +9,7 @@ async function expectFeature(page: import('@playwright/test').Page) {
   await expect(feature.getByRole('heading', { level: 2 })).toHaveText('One family, many voices');
   await expect(feature.getByRole('link', { name: 'Read post: One family, many voices' })).toHaveAttribute(
     'href',
-    '/blog/one-family/',
+    '/blog/one-family-many-voices/',
   );
   await expect(feature.locator('img')).toHaveAttribute('alt', /verdigris-green paper/);
 }
@@ -25,7 +25,7 @@ test('the index opens with the featured post, then lists five of the rest newest
     'The green that copper grows →',
     'The scotch rule →',
   ]);
-  await expect(titles.first()).toHaveAttribute('href', '/blog/pictures-and-films/');
+  await expect(titles.first()).toHaveAttribute('href', '/blog/pictures-and-films-inside-a-post/');
   // The arrow is for the eye: screen readers get the title alone.
   await expect(page.getByRole('link', { name: 'The scotch rule', exact: true })).toBeVisible();
   await expect(page.locator('.post-list time').first()).toHaveAttribute('datetime', '2026-11-26');
@@ -85,7 +85,7 @@ test('with a landscape cover, the feature runs wide over a 16:9 image', async ({
 });
 
 test('a post has its header, byline and body', async ({ page }) => {
-  await page.goto('/blog/one-family');
+  await page.goto('/blog/one-family-many-voices');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('One family, many voices');
   await expect(page.locator('.post-header-label')).toHaveAttribute('href', '/blog/');
   const meta = page.locator('.post-meta');
@@ -97,19 +97,19 @@ test('a post has its header, byline and body', async ({ page }) => {
 });
 
 test('the newest post links only back, the oldest only forward', async ({ page }) => {
-  await page.goto('/blog/pictures-and-films');
+  await page.goto('/blog/pictures-and-films-inside-a-post');
   const nav = page.getByRole('navigation', { name: 'More posts' });
-  await expect(nav.locator('[rel="prev"]')).toHaveAttribute('href', '/blog/an-agent-built-this/');
+  await expect(nav.locator('[rel="prev"]')).toHaveAttribute('href', '/blog/one-prompt-one-agent-timed/');
   await expect(nav.locator('[rel="next"]')).toHaveCount(0);
 
   await page.goto('/blog/motion-that-stops');
-  await expect(nav.locator('[rel="next"]')).toHaveAttribute('href', '/blog/images-are-content/');
+  await expect(nav.locator('[rel="next"]')).toHaveAttribute('href', '/blog/images-are-content-not-filler/');
   await expect(nav.locator('[rel="prev"]')).toHaveCount(0);
 });
 
 test('the byline wraps on a phone, and Next keeps the right column from 640px', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/blog/copper-green');
+  await page.goto('/blog/the-green-that-copper-grows');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);
   await page.setViewportSize({ width: 1024, height: 800 });
@@ -118,7 +118,7 @@ test('the byline wraps on a phone, and Next keeps the right column from 640px', 
 });
 
 test('code is highlighted in the kit’s code colors, with no background of Shiki’s own', async ({ page }) => {
-  await page.goto('/blog/grid-before-words');
+  await page.goto('/blog/setting-a-grid-before-the-words');
   const block = page.locator('.post-body pre.astro-code[data-language="ts"]');
   const colors = await block.evaluate((pre) => {
     const root = getComputedStyle(document.documentElement);
@@ -146,7 +146,7 @@ test('each card on the home page has a button named for its title', async ({ pag
   await page.goto('/');
   const buttons = page.locator('.card > .btn-outline');
   await expect(buttons).toHaveCount(4);
-  await expect(page.getByRole('link', { name: 'Read this: Pictures and films inside a post' })).toHaveAttribute('href', /pictures-and-films/);
+  await expect(page.getByRole('link', { name: 'Read this: Pictures and films inside a post' })).toHaveAttribute('href', '/blog/pictures-and-films-inside-a-post/');
   await expect(page.locator('.card-title a')).toHaveCount(0);
 });
 
@@ -161,7 +161,7 @@ test('each card and the featured post have one link, so their text can be select
 
 test('in an MDX post, a gallery and a video run wide on the text\'s axis, and a narrow video and the post cards keep to the column', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/blog/pictures-and-films');
+  await page.goto('/blog/pictures-and-films-inside-a-post');
   const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
   const text = await box('.post-body > p');
   expect(Math.round(text.width)).toBe(720); // 45rem
@@ -182,7 +182,7 @@ test('in an MDX post, a gallery and a video run wide on the text\'s axis, and a 
 });
 
 test('a video embed uses the no-cookie YouTube player and Vimeo with Do Not Track, lazy and titled', async ({ page }) => {
-  await page.goto('/blog/pictures-and-films');
+  await page.goto('/blog/pictures-and-films-inside-a-post');
   const frames = page.locator('.embed-frame iframe');
   await expect(frames).toHaveCount(2);
   await expect(frames.nth(0)).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/l_s-Kxuu2NA?rel=0');
@@ -201,11 +201,11 @@ test('a video embed uses the no-cookie YouTube player and Vimeo with Do Not Trac
 });
 
 test('a post card points to another post: one link, and its cover when it has one', async ({ page }) => {
-  await page.goto('/blog/pictures-and-films');
+  await page.goto('/blog/pictures-and-films-inside-a-post');
   const cards = page.locator('.post-body > .post-card');
   await expect(cards).toHaveCount(2);
   await expect(cards.nth(0).locator('a')).toHaveCount(1);
-  await expect(cards.nth(0).getByRole('link', { name: 'The green that copper grows' })).toHaveAttribute('href', '/blog/copper-green/');
+  await expect(cards.nth(0).getByRole('link', { name: 'The green that copper grows' })).toHaveAttribute('href', '/blog/the-green-that-copper-grows/');
   await expect(cards.nth(0).locator('img')).toHaveAttribute('alt', '');
   await expect(cards.nth(1).locator('.post-card-label')).toHaveText('Read next');
   await expect(cards.nth(1).locator('img')).toHaveCount(0);
@@ -213,7 +213,7 @@ test('a post card points to another post: one link, and its cover when it has on
 
 // In Cormorant, a descender touches a tall letter on the next line at any line height under 1.01.
 test('big titles leave room between their lines', async ({ page }) => {
-  for (const path of ['/blog/grid-before-words', '/blog', '/components', '/agentic-driven-development', '/type-and-color']) {
+  for (const path of ['/blog/setting-a-grid-before-the-words', '/blog', '/components', '/agentic-driven-development', '/type-and-color']) {
     await page.goto(path);
     const tight = await page.locator('.display, .h2, .page-title-text, .post-header-title, .post-feature-title, .post-body h2, .site-footer-name').evaluateAll((els) =>
       els.filter((el) => {
