@@ -94,7 +94,7 @@
 
   /* Radius */
   --radius-none: 0;                /* Everything: buttons, fields, rows, panels, cards */
-  --radius-round: 9999px;          /* Six small marks only */
+  --radius-round: 9999px;          /* Seven small marks only */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -493,6 +493,39 @@ html[data-drawer-open] .topbar { --tb-bg: var(--bar); --tb-fg: var(--bar-ink); }
   :is(.topbar-btn, .btn, .btn-outline)[data-tip]:hover::after { opacity: 1; transition-delay: 350ms; }
 }
 :is(.topbar-btn, .btn, .btn-outline)[data-tip]:focus-visible::after { opacity: 1; }
+
+/* Info tip: a circled "i" beside a word or a label, and the message it shows. The circle is
+   1.25rem, with a 2.25rem target around it. The message is a popover in the hover label's
+   colors, placed by kit/info-tip.js; without the script a tap opens it in the middle of the
+   screen. Markup and behavior: COMPONENTS.md (InfoTip). */
+.info-tip { --tip-bg: var(--ink); --tip-fg: var(--paper); --tip-hover: var(--accent-text); white-space: nowrap; }
+:is(.panel, .drawer, .bottom-bar, .page-title--bar, .site-footer--bar) .info-tip { --tip-bg: var(--bar-ink); --tip-fg: var(--bar); --tip-hover: var(--accent-bright); }
+.info-tip-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.25rem; height: 1.25rem; margin: 0 0.125rem; padding: 0;
+  border: 1.5px solid currentColor; border-radius: 50%;
+  background: transparent; color: inherit;
+  font-family: inherit; font-size: var(--size-100); font-weight: var(--weight-strong); line-height: 1;
+  letter-spacing: normal; text-transform: none; vertical-align: middle;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+.info-tip-btn::after { content: ""; position: absolute; inset: calc(-0.5rem - 1.5px); }   /* the target */
+.info-tip-btn:hover { color: var(--tip-hover); }
+.info-tip-btn:has(+ .info-tip-text:popover-open) { border-color: var(--tip-bg); background: var(--tip-bg); color: var(--tip-fg); }
+.info-tip-text {
+  position: fixed;
+  width: max-content; max-width: min(20rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.85rem; border: 0;
+  background: var(--tip-bg); color: var(--tip-fg);
+  outline: 1px solid var(--tip-fg);   /* an edge where it crosses a block of its own color */
+  font-size: var(--size-200); font-weight: var(--weight-medium); line-height: var(--leading-small);
+  letter-spacing: normal; text-align: left; text-transform: none; white-space: normal; overflow-wrap: break-word;
+  opacity: 0;
+  transition: opacity 150ms, overlay 150ms allow-discrete, display 150ms allow-discrete;
+}
+.info-tip-text:popover-open { opacity: 1; }
+@starting-style { .info-tip-text:popover-open { opacity: 0; } }
 
 /* "New" dot: a small accent dot on a button's top-right corner, ringed in the bar's color so it
    stands clear of the border, and a matching one after a tab's label. Both sit out of the text

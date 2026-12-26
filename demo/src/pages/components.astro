@@ -18,6 +18,7 @@ import TimeField from '@agentic-design-kits/swiss-minimal/astro/TimeField.astro'
 import SummaryList from '@agentic-design-kits/swiss-minimal/astro/SummaryList.astro';
 import OutputPanel from '@agentic-design-kits/swiss-minimal/astro/OutputPanel.astro';
 import Dialog from '@agentic-design-kits/swiss-minimal/astro/Dialog.astro';
+import InfoTip from '@agentic-design-kits/swiss-minimal/astro/InfoTip.astro';
 import FavoriteButton from '@agentic-design-kits/swiss-minimal/astro/FavoriteButton.astro';
 import FeaturesList from '@agentic-design-kits/swiss-minimal/astro/FeaturesList.astro';
 import MenuItems from '@agentic-design-kits/swiss-minimal/astro/MenuItems.astro';
@@ -181,7 +182,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
   </Section>
 
   <div class="[--tb-bg:var(--paper)] [--tb-fg:var(--ink)]">
-    <Section id="feedback" title="Feedback" range="06–10">
+    <Section id="feedback" title="Feedback" range="06–11">
       <ComponentEntry num={n()} name="Activity indicators" classes=".eq, .spinner">
         <Fragment slot="about">The equalizer marks what is playing now; the spinner says something is loading.</Fragment>
         <div class="flex items-center gap-8">
@@ -217,6 +218,16 @@ const noteCode = `.card-grid { container-type: inline-size; }
           </button>
         </p>
       </ComponentEntry>
+      <ComponentEntry num={n()} name="Info tip" classes=".info-tip">
+        <Fragment slot="about">A circled “i” with a short message behind it. Tap it, rest the mouse on it or tab to it; Escape or a tap elsewhere closes it.</Fragment>
+        <div class="flex flex-col items-start gap-6">
+          <p>Export size <InfoTip about="export size">Up to 20 MB for each file. Larger ones are split into parts.</InfoTip></p>
+          <div class="w-full max-w-sm">
+            <span class="flex items-baseline gap-2"><label class="field-label" for="cmp-tip-field">Project code</label><InfoTip about="the project code">Four letters, from the top of your invoice.</InfoTip></span>
+            <input class="field" id="cmp-tip-field" autocomplete="off" />
+          </div>
+        </div>
+      </ComponentEntry>
       <ComponentEntry num={n()} name="Output panel" classes=".output, .output-log">
         <Fragment slot="about">A task's live output: a status beside the heading, a spinner while it runs, and the log in a dark block that scrolls. See it run on <a class="link" href="/forms/">Forms</a>.</Fragment>
         <!-- Inside an entry, so its heading is an h4 under the entry's h3. -->
@@ -229,7 +240,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </Section>
   </div>
 
-  <Section id="forms" title="Forms" range="11–16">
+  <Section id="forms" title="Forms" range="12–17">
     <ComponentEntry num={n()} name="Date and time" classes='.date-wrap, .field, type="date", "time"'>
       <Fragment slot="about">The browser's own date and time inputs as fields. Each opens a popup in the kit's style, with full keyboard control. The format follows the visitor's settings.</Fragment>
       <div class="grid max-w-md gap-x-6 gap-y-5 sm:grid-cols-2">
@@ -285,7 +296,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="lists" title="Lists" range="17–23">
+  <Section id="lists" title="Lists" range="18–24">
     <ComponentEntry num={n()} name="Closing note" classes=".closing-note">
       <Fragment slot="about">A bold rule that ends a list, over one quiet line about it.</Fragment>
       <p class="closing-note max-w-md">Kept on this device only.</p>
@@ -372,7 +383,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="number-circle" title="Number circle" range="24">
+  <Section id="number-circle" title="Number circle" range="25">
     <ComponentEntry num={n()} name="Number circle" classes=".num-circle, .num-circle--solid, .num-circle--accent, text-sm to text-4xl">
       <Fragment slot="about">A number in a circle, outlined or solid, for steps or for list rows. The accent version sets numbers apart, as on the entries of this page. It takes the color and size of the text around it, so a text utility sizes it, never below <code>text-sm</code>.</Fragment>
       <ul class="flex flex-wrap items-end gap-x-6 gap-y-4">
@@ -401,7 +412,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="frame" title="Page frame" range="25–32">
+  <Section id="frame" title="Page frame" range="26–33">
     <ComponentEntry num={n()} name="Banner" classes=".banner, .banner-close">
       <Fragment slot="about">The dark message under this page’s top bar, until you close it. Your browser remembers that, and a new message shows again.</Fragment>
       <button type="button" class="btn-outline" data-banner-again={banner.key}>Show it again</button>
@@ -437,7 +448,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="text" title="Text and images" range="33–36">
+  <Section id="text" title="Text and images" range="34–37">
     <ComponentEntry num={n()} name="Code block" classes="pre, .pre--bar">
       <Fragment slot="about">Code in Source Code Pro. Terminal output and logs go on the dark block, the same in both themes.</Fragment>
       <Code class="mb-4" code={'@import "@agentic-design-kits/swiss-minimal/tailwind.css";'} lang="css" theme="css-variables" />
@@ -488,7 +499,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="titles" title="Titles, menus and footers" range="37–39">
+  <Section id="titles" title="Titles, menus and footers" range="38–40">
     <ComponentEntry num={n()} name="Footer" classes=".site-footer, .site-footer--bar">
       <Fragment slot="about">The traditional footer, as at the end of every page here: the name and a note on the left, the site's links on the right. It stacks on a phone. Plain, or on a dark block.</Fragment>
       <!-- Samples inside the entry are not the page's footer, so each names its links apart. -->
