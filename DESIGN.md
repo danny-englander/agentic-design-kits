@@ -150,7 +150,7 @@ Overused Grotesk has alternate letters, boxed and circled figures and a few nume
 - Pages end with a `Footer`: the 2px rule, the site name and its links.
 - A fixed bottom bar (`BottomBar`) is optional, and goes only on pages where something stays current while the page scrolls. On those pages, set `bar-h` to its height and reserve that space at the bottom of the page (`BaseLayout`'s `barHeight` prop does both). Without one, `--bar-h` is `0rem`.
 - A page that needs a name but no hero opens with a `PageTitle`: one big `h1` across the width of `.page`, on the paper or on a `bar` block.
-- A blog's index may open with a `PostFeature` (one post beside a square image) in place of a hero, kept at the top of every page when a `Pager` splits the list. A blog post opens with a `PostHeader`, its text in a `.post-body` at a 42rem measure, and ends with a `PostNav`. A wide block in a post (a `Gallery`, a `VideoEmbed`, a `PostWide`) keeps the text's left edge and runs on to the width of the page; text never runs wide.
+- A blog's index may open with a `PostFeature` (one post beside a square image) in place of a hero, kept at the top of every page when a `Pager` splits the list. A blog post opens with a `PostHeader`, its text in a `.post-body` at a 42rem measure, and ends with a `PostNav`. A post's address is its full title: "Why one typeface is enough" is `/blog/why-one-typeface-is-enough/`, never a shortened one. A wide block in a post (a `Gallery`, a `VideoEmbed`, a `PostWide`) keeps the text's left edge and runs on to the width of the page; text never runs wide.
 - Everything is square: `radius-none`. `radius-round` is for eight marks only: the spinner, the "new" dot (`.new-dot`), the drawer's "more below" arrow (`.drawer-more`), the radio button (`.radio`), the oval badge (`.ellipse`, at 50%), the number circle (`.num-circle`, at 50%), the circle around the banner's X (`.banner-close`, at 50%) and the info tip's "i" (`.info-tip-btn`, at 50%). The switch stays square.
 
 ## Iconography
@@ -270,6 +270,7 @@ This is the default setup, and the one the demos use.
 - Let text keep moving forever, or move at all with Reduce Motion on.
 - Hide focus rings or drop the hand cursor.
 - Use an icon font, a brand's colors, or icons beyond brand marks and a few actions.
+- Shorten a blog post's address: it is the post's full title.
 
 ## License
 

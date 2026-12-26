@@ -117,7 +117,7 @@ One family, `--font-sans` and `--font-mono` alike: Martian Mono, falling back to
 - Pages end with a `Footer`: the 2px rule, the site name and its links.
 - A fixed bottom bar (`BottomBar`) is optional, and goes only on pages where something stays current while the page scrolls. On those pages, set `bar-h` to its height and reserve that space at the bottom of the page (`BaseLayout`'s `barHeight` prop does both). Without one, `--bar-h` is `0rem`.
 - A page that needs a name but no hero opens with a `PageTitle`: one big `h1` across the width of `.page`, on the paper or on the slab (`tone="bar"`).
-- A blog's index may open with a `PostFeature` (one post beside a square image) in place of a hero, kept at the top of every page when a `Pager` splits the list. A blog post opens with a `PostHeader`, its text in a `.post-body` under it, and ends with a `PostNav`. A gallery or a video in a post runs the width of the page; `width="text"` keeps one in the column.
+- A blog's index may open with a `PostFeature` (one post beside a square image) in place of a hero, kept at the top of every page when a `Pager` splits the list. A blog post opens with a `PostHeader`, its text in a `.post-body` under it, and ends with a `PostNav`. A post's address is its full title: "Yellow on black, never on white" is `/blog/yellow-on-black-never-on-white/`, never a shortened one. A gallery or a video in a post runs the width of the page; `width="text"` keeps one in the column.
 - Everything is square: `radius-none`. `radius-round` is for eight marks only: the spinner, the "new" dot (`.new-dot`), the drawer's "more below" arrow (`.drawer-more`), the radio button (`.radio`), the oval badge (`.ellipse`, at 50%), the number circle (`.num-circle`, at 50%), the circle around the banner's X (`.banner-close`, at 50%) and the info tip's "i" (`.info-tip-btn`, at 50%). The switch stays square.
 
 ## Iconography
@@ -238,6 +238,7 @@ This is the default setup, and the default.
 - Let text keep moving forever, or move at all with Reduce Motion on.
 - Hide focus rings or drop the hand cursor.
 - Use an icon font or a brand's colors.
+- Shorten a blog post's address: it is the post's full title.
 
 ## License
 

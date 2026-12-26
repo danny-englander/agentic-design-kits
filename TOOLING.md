@@ -168,6 +168,7 @@ In Astro markup, write it as `{/* kit-allow: muted-paragraph — a sample of the
 | `focus-hidden`, `cursor-dropped` | FAIL | `outline: none`, `outline-none`; a default cursor on a button or link |
 | `new-tab-unannounced` | WARN | A link to a new tab that doesn't say "(opens in a new tab)" |
 | `icon-font` | FAIL | An icon font or icon CDN |
+| `post-address` | FAIL | A blog post (Markdown in a `blog` or `posts` folder) whose file name or `slug` isn't its full title |
 | `three-value-box` | WARN | Padding or margin with three values |
 | `one-plate`, `one-fleuron-rule`, `one-slab-hero` | FAIL | Verdigris's plate and fleuron rule, Kernel Mono's slab hero: more than one on a page |
 | `kit-css`, `double-tailwind` | FAIL | Astro: no stylesheet imports the kit's `tailwind.css`. Any site: `@import "tailwindcss"` beside it |
