@@ -38,6 +38,41 @@ A link to the page's main content, the first thing the Tab key reaches, so a key
 
 **Don't.** Leave `<main>` out, or show the link before it has focus.
 
+## Banner
+
+One short message directly under the top bar, with an optional link and a close button: a notice every visitor should see once ("The shop is closed until Monday."). It uses the `Toast`'s look, a `bar` block with a 6px `accent-bright` left edge.
+
+**Markup.** The first thing in `[data-panel-page]`, inside a `.page`, so it lines up with the top bar's rule and goes inert with the page while the panel is open. The inline script goes before it, so a closed banner is hidden before it is drawn:
+
+```html
+<div data-panel-page>
+  <div class="page">
+    <script>
+      try {
+        if (localStorage.getItem('banner-dismissed') === 'The shop is closed until Monday.')
+          document.documentElement.setAttribute('data-banner-dismissed', '');
+      } catch (e) {}
+    </script>
+    <section class="banner" aria-label="Announcement" data-banner="The shop is closed until Monday." data-banner-key="banner-dismissed">
+      <p class="banner-text">The shop is closed until Monday. <a class="link" href="/hours/">See the hours</a></p>
+      <button type="button" class="banner-close" data-banner-close aria-label="Dismiss announcement" title="Dismiss"><i></i><i></i></button>
+    </section>
+    <main id="main" tabindex="-1">…</main>
+  </div>
+</div>
+```
+
+Load `kit/banner.js`. In Astro, pass `banner={{ message: 'The shop is closed until Monday.', link: { label: 'See the hours', href: '/hours/' } }}` to `BaseLayout`, which writes all of it. Keep that object in one place, such as a site settings file; with an empty message, nothing renders.
+
+- **Closing it lasts.** `data-banner` (the message and its link) is saved under `data-banner-key`, so the same message stays closed on every page and a new one shows again. Any change to the wording counts as new. Without storage it still closes, for that page view.
+- **Focus.** The button goes away with focus on it, so focus moves to `<main>` and the next Tab carries on from there.
+- **In the page's flow.** It scrolls away with the page; only the top bar sticks. Nothing about it moves, so Reduce Motion changes nothing.
+- **Type.** 1.25rem (20px), `weight-medium`. Text wraps under itself, clear of the X, which stays level with the first line. The X is 2.75rem square, `accent-bright` on hover.
+- **Link.** A `.link` after the message, `accent-bright` on hover. In Astro, one to another site opens in a new tab, with ↗ and "(opens in a new tab)" for screen readers.
+- Without JavaScript the message shows and the X doesn't.
+
+**Do.** Keep it to a sentence, and take it down when it is out of date. **Don't.** Show two, put a button or a form in it, or use it to confirm something the visitor did (that is a `Toast`).
+
 ## OutlinedButton
 
 The quiet button: 1px border in `currentColor`, transparent, inverts on hover. Used in the top bar for Menu, the theme toggle and the burger.

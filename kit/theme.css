@@ -202,7 +202,7 @@ body {
 .skip-link:focus { transform: none; }
 html[data-menu="open"] .skip-link, html[data-drawer-open] .skip-link { visibility: hidden; }
 main[tabindex="-1"] { scroll-margin-top: 4rem; }
-main[tabindex="-1"]:focus { outline: none; }     /* only ever focused by the skip link */
+main[tabindex="-1"]:focus { outline: none; }     /* only ever focused by the skip link and a closed banner */
 
 /* Every clickable thing gets the hand cursor. */
 button:not(:disabled), [role="tab"], summary, input[type="range"], label[for] { cursor: pointer; }
@@ -479,6 +479,7 @@ html[data-drawer-open] .topbar { --tb-bg: var(--bar); --tb-fg: var(--bar-ink); }
   transform: translateX(-50%);
   padding: 0.35rem 0.6rem;
   background: var(--tb-fg); color: var(--tb-bg);
+  outline: 1px solid var(--tb-bg);   /* unseen on the bar's own ground; an edge where the label crosses a dark banner */
   font-size: var(--size-100); font-weight: var(--weight-medium); line-height: 1.2;
   letter-spacing: normal; text-transform: none; white-space: nowrap;
   opacity: 0; pointer-events: none;
@@ -507,6 +508,35 @@ html[data-drawer-open] .topbar { --tb-bg: var(--bar); --tb-fg: var(--bar-ink); }
   border: 2px solid var(--tb-bg);
 }
 .new-dot--tab { position: absolute; top: 0; right: -0.7rem; }
+
+/* Banner: one message under the top bar, on the toast's dark block and accent edge. It is in the
+   page's flow, so it scrolls away with the page. The X is two bars, like the dialog's.
+   Markup and behavior: COMPONENTS.md (Banner) and kit/banner.js. */
+.banner {
+  --link-hover: var(--accent-bright);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+  border-left: 6px solid var(--accent-bright);
+  background: var(--bar); color: var(--bar-ink);
+  font-size: var(--size-200); line-height: 1.5;
+}
+html[data-banner-dismissed] .banner { display: none; }
+.banner-text { margin: 0; padding: 0.625rem 0; font-size: inherit; font-weight: var(--weight-medium); line-height: inherit; overflow-wrap: anywhere; }
+.banner-close {
+  position: relative; flex: none;
+  width: 2.75rem; height: 2.75rem;
+  border: 0; padding: 0; background: transparent; color: inherit;
+  transition: color 150ms;
+}
+.banner-close i {
+  position: absolute; left: 50%; top: 50%;
+  width: 16px; height: 2px; margin: -1px 0 0 -8px;
+  background: currentColor;
+}
+.banner-close i:nth-child(1) { transform: rotate(45deg); }
+.banner-close i:nth-child(2) { transform: rotate(-45deg); }
+.banner-close:hover { color: var(--accent-bright); }
+@media (scripting: none) { .banner-close { display: none; } }   /* nothing would close it */
 
 /* Buttons: primary (.btn, filled) and secondary (.btn-outline, further down) are the same size. */
 .btn, .btn-outline {

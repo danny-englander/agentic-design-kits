@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/swiss-minimal/types';
 export const features: Feature[] = [
   {
     date: '2026-12-26',
+    title: 'A banner for announcements',
+    body: 'A new component shows one short message, with an optional link, right under the top bar. Close it and it stays closed, until the message changes. The Components page has one at the top.',
+    details: [
+      'In Astro, pass `banner` to `BaseLayout`. In plain HTML, copy the markup in `COMPONENTS.md` and load `kit/banner.js`.',
+    ],
+  },
+  {
+    date: '2026-12-26',
     title: 'Lines of a big title no longer touch',
     body: 'A hero or page title on two or more lines has a little more room between them. Before, the tail of a “y” could touch a tall letter on the line below.',
     details: [

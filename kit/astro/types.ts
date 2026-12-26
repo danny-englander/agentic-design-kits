@@ -31,6 +31,18 @@ export interface PanelTab {
   html?: string;
 }
 
+/** The dismissible message under the top bar (Banner, or BaseLayout's `banner` prop). */
+export interface BannerContent {
+  /** One short sentence. An empty one renders nothing. */
+  message: string;
+  /** A link after the message. One to another site (http...) opens in a new tab. */
+  link?: { label: string; href: string };
+  /** The banner's name for screen readers. Default "Announcement". */
+  label?: string;
+  /** localStorage key for the message last closed, e.g. "mysite:banner-dismissed". */
+  key?: string;
+}
+
 /** The "new" dot on the menu button and on one tab (kit/new-dot.js). */
 export interface NewDot {
   /** The newest entry's date, YYYY-MM-DD. */

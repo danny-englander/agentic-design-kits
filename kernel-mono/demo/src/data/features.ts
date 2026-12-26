@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
 export const features: Feature[] = [
   {
     date: '2026-12-26',
+    title: 'A banner for announcements',
+    body: 'A new component shows one short message, with an optional link, right under the top bar. Close it and it stays closed, until the message changes. The Components page has one at the top.',
+    details: [
+      'In Astro, pass `banner` to `BaseLayout`. In plain HTML, copy the markup in `COMPONENTS.md` and load `kit/banner.js`.',
+    ],
+  },
+  {
+    date: '2026-12-26',
     title: 'Big titles no longer run into themselves',
     body: 'A title on two or more lines has more room between them. Before, the tail of a “y” could touch the dot of an “i” on the line below.',
     details: [
