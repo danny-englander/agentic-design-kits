@@ -11,11 +11,12 @@
 // "mark" goes just before the tagline, inside the home link (a small decorative inline SVG).
 // "overlays" sits outside the page, for a <Drawer />, a bottom bar or a toast.
 // "head" adds to <head> (meta tags, or an inline script that must run before first paint).
+import Banner from './Banner.astro';
 import font from './font';
 import MenuButton from './MenuButton.astro';
 import MenuPanel from './MenuPanel.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import type { MenuItem, NewDot, PanelTab } from './types';
+import type { BannerContent, MenuItem, NewDot, PanelTab } from './types';
 
 interface Props {
   title: string;
@@ -26,6 +27,8 @@ interface Props {
   panelTabs?: PanelTab[];
   /** The "new" dot on the menu button and one tab. */
   newDot?: NewDot;
+  /** A dismissible message under the top bar. Leave it out, or its message empty, for none. */
+  banner?: BannerContent;
   /** The site's name, at the left of the top bar (TopBar in COMPONENTS.md). It is the home link's text. */
   tagline?: string;
   /**
@@ -49,6 +52,7 @@ const {
   menu = [],
   panelTabs = [],
   newDot,
+  banner,
   tagline = '',
   home,
   barHeight = '0rem',
@@ -144,6 +148,7 @@ const tabs = await Promise.all(
          The bottom padding keeps the end of the page clear of a fixed bottom bar. -->
     <div data-panel-page class="pb-(--bar-h)">
       <div class="page">
+        {banner && <Banner {...banner} />}
         <main id="main" tabindex="-1">
           <slot />
         </main>

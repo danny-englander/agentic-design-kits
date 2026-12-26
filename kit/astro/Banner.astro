@@ -1,0 +1,41 @@
+---
+// One short message under the top bar, with an optional link and a close button (Banner in
+// COMPONENTS.md). Pass it to BaseLayout as `banner={{ message: 'Closed until Monday.' }}`, which
+// puts it in the right place; on another layout, make it the first thing in [data-panel-page],
+// inside a .page. An empty message renders nothing.
+// Closing it is remembered in the browser until the message or its link changes.
+import type { BannerContent } from './types';
+
+type Props = BannerContent;
+const { message, link, label = 'Announcement', key = 'banner-dismissed' } = Astro.props;
+// What a dismissal is tied to: new wording or a new link shows the banner again.
+const id = [message, link?.label, link?.href].filter(Boolean).join(' ');
+const external = link ? /^https?:/.test(link.href) : false;
+---
+
+{
+  message && (
+    <>
+      {/* Runs before the banner is parsed, so a closed one never flashes in. */}
+      <script is:inline define:vars={{ id, key }}>
+        try {
+          if (localStorage.getItem(key) === id) document.documentElement.setAttribute('data-banner-dismissed', '');
+        } catch {}
+      </script>
+      <section class="banner" aria-label={label} data-banner={id} data-banner-key={key}>
+        <p class="banner-text">
+          {message}{link && (
+            <>
+              {' '}<a class="link" href={link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{link.label}{external && <><span aria-hidden="true">&nbsp;↗</span><span class="sr-only"> (opens in a new tab)</span></>}</a>
+            </>
+          )}
+        </p>
+        <button type="button" class="banner-close" aria-label={`Dismiss ${label.toLowerCase()}`} title="Dismiss" data-banner-close><i></i><i></i></button>
+      </section>
+    </>
+  )
+}
+
+<script>
+  import '../banner.js';
+</script>
