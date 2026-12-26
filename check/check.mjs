@@ -125,7 +125,7 @@ function rulesFor(kit) {
     },
     {
       id: 'round-mark', level: 'WARN', files: ALL,
-      says: 'A circle or oval is for the kit\'s seven marks only (spinner, "new" dot, radio, drawer arrow, Ellipse, NumCircle, the banner\'s X). Use the component if it is one.',
+      says: 'A circle or oval is for the kit\'s eight marks only (spinner, "new" dot, radio, drawer arrow, Ellipse, NumCircle, the banner\'s X, InfoTip). Use the component if it is one.',
       test: (l) =>
         first(l, /border(?:-[a-z]+)*-radius\s*:\s*(?:50%|var\(--radius-round\))/) ??
         first(classText(l), /(?<![\w-])(?:[a-z0-9-]+:)*rounded-full(?![\w-])/),

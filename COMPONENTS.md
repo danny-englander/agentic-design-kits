@@ -96,6 +96,33 @@ A small label under a button saying what it does ("Menu", "Switch to dark theme"
 
 **Do.** Use the same words as the `aria-label`, or its short form. **Don't.** Put one on a link in running text, or write more than a few words.
 
+## InfoTip
+
+A circled "i" beside a word or a label. Tap it, rest the mouse on it or tab to it, and it shows a short message: what a term means, or why a field is asked for.
+
+**Markup.**
+
+```html
+Export size
+<span class="info-tip">
+  <button type="button" class="info-tip-btn" popovertarget="tip-size" aria-label="About export size" aria-describedby="tip-size"><span aria-hidden="true">i</span></button>
+  <span class="info-tip-text" id="tip-size" role="tooltip" popover>Up to 20 MB for each file.</span>
+</span>
+```
+
+Load `kit/info-tip.js`. In Astro, `<InfoTip about="export size">Up to 20 MB for each file.</InfoTip>`; `about` finishes the button's name, "About export size". Pass an `id` too when two on a page are about the same thing.
+
+- **Touch.** A tap opens it; a second tap, or a tap anywhere else, closes it.
+- **Mouse.** It opens after a 350ms rest, as a `HoverLabel` does, and stays while the pointer is on the "i" or the message. A click keeps it open.
+- **Keyboard.** Focus opens it at once and moving on closes it. Escape closes the message only, not the panel or drawer it sits in.
+- **Screen readers** hear the button's name and then the message, without opening it.
+- **Placement.** Under the "i" and lined up with its left edge, or above when there is no room, and always 1rem or more from the sides of the screen. It is a native popover, so nothing clips it and only one is open at a time.
+- **Shape.** The circle is 1.25rem (`radius-round`, at 50%) with a 1.5px rule in the text's color and a 2.25rem target. The "i" is the font's own letter, not an icon. The circle fills while its message is open.
+- **Color.** The message is the hover label's: `ink` with `paper` text on the page, `bar-ink` with `bar` text on a dark surface. 1rem, `weight-medium`, up to 20rem wide.
+- It fades in over 150ms; not under Reduce Motion.
+
+**Do.** Keep it to a sentence or two of plain text, and put it after a form label's text but outside the `<label>`, so tapping it doesn't move to the field. **Don't.** Hide anything a visitor needs in order to go on, put a link or a button in it, or use it to name a button (that is a `HoverLabel`).
+
 ## PrimaryButton
 
 The one filled button: `accent-text` fill, `accent-ink` text, sentence case, 1.125rem bold. It is the same size as a `SecondaryButton`, and the only place the accent fills a small area.
