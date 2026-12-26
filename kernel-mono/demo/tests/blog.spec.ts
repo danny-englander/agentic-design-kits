@@ -39,3 +39,17 @@ test('code in a post is in the text’s own family, and a post never scrolls sid
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBe(0);
 });
+
+// Martian Mono's descenders are deep: under about 1.11, the "y" of "Why" touches the "i" of
+// "blinking" on the next line. Every big heading keeps clear of that.
+test('big titles leave room between their lines', async ({ page }) => {
+  for (const path of ['/blog/cursor', '/blog', '/components', '/agentic-driven-development', '/type-and-color']) {
+    await page.goto(path);
+    const tight = await page.locator('.display, .h2, .page-title-text, .post-header-title, .post-feature-title, .post-body h2, .dialog-title').evaluateAll((els) =>
+      els.filter((el) => {
+        const { lineHeight, fontSize } = getComputedStyle(el);
+        return !(parseFloat(lineHeight) / parseFloat(fontSize) > 1.11);
+      }).map((el) => `${el.className}: ${el.textContent?.trim()}`));
+    expect(tight, path).toEqual([]);
+  }
+});
