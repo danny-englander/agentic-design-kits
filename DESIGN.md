@@ -82,8 +82,8 @@ One family, `--font-sans` (Overused Grotesk, falling back to Helvetica Neue, Hel
 
 | Style | Use |
 | --- | --- |
-| `display` | Hero title, `clamp(4rem, 13vw, 10.5rem)`, 700, line height 0.88, -0.02em |
-| `h2` | Section title, 2.25rem then 3rem from 768px, 700, -0.025em |
+| `display` | Hero title, `clamp(4rem, 13vw, 10.5rem)`, 700, line height 0.95, -0.02em |
+| `h2` | Section title, 2.25rem then 3rem from 768px, 700, line height 1, -0.025em |
 | `title` | A list item's name, 1.25rem then 1.5rem, 700, +0.01em |
 | `lead` | Intro paragraph, 1.375rem then 1.5rem from 768px, a step above body, line height 1.375. A post header's lead is the same style |
 | `h3` | A heading under a section's `h2`: a plain `h3`, or `.h3` on any element. A subheading is always `h3` or `.h3`, never `.title`, which is a name in a list. `size-600` (1.5rem) then `size-700` (1.75rem) from 768px, 700, line height 1.15, -0.01em. An `h3` with a class (`.title`, `.label`) takes only its class |
@@ -94,7 +94,8 @@ One family, `--font-sans` (Overused Grotesk, falling back to Helvetica Neue, Hel
 | `label` | 1 to 2 words, uppercase, 500, 0.08em |
 | `code` | Code, file names, commands, keys: `--font-mono` at 0.875em of the text around it, never under 0.875rem |
 
-- Every size, weight, line height and label style is a token at the top of `theme.css` (`--size-100` to `--size-1000`, `--size-display` and the other fluid sizes, `--weight-*`, `--leading-body`, `--leading-lead`, `--leading-small`, `--leading-tight`, `--heading-color`, `--heading-color-bar`, `--label-case`, `--label-tracking`), so a theme built on this kit changes type in one place. A new rule uses these tokens, never a raw value.
+- Every size, weight, line height and label style is a token at the top of `theme.css` (`--size-100` to `--size-1000`, `--size-display` and the other fluid sizes, `--weight-*`, `--leading-body`, `--leading-lead`, `--leading-small`, `--leading-tight`, `--leading-title`, `--leading-heading`, `--heading-color`, `--heading-color-bar`, `--label-case`, `--label-tracking`), so a theme built on this kit changes type in one place. A new rule uses these tokens, never a raw value.
+- **Lines of a title never touch.** The largest titles (`display`, page and post titles) share `--leading-title` (0.95). Under about 0.91, the tail of a "y" meets a tall letter on the next line.
 - **14px is the floor.** Nothing is smaller.
 - **A paragraph is never `muted`.** Every `p` is `ink`, whether body text or `small`: never put `muted` or `text-muted` on one. `muted` belongs to meta, dates, numbers and labels, and to the kit classes that set it themselves (captions, footnotes, a post's meta line).
 - Add `.num` (tabular numerals) to any number that lines up in a column.
