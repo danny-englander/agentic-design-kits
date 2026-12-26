@@ -84,8 +84,8 @@ One family, `--font-sans` and `--font-mono` alike: Martian Mono, falling back to
 
 | Style | Use |
 | --- | --- |
-| `display` | Hero title, `clamp(3rem, 10vw, 8rem)`, 800, width 112.5%, line height 0.96, -0.04em |
-| `h2` | Section title, 2rem then 2.75rem from 768px, 800, width 112.5%, line height 1, -0.04em |
+| `display` | Hero title, `clamp(3rem, 10vw, 8rem)`, 800, width 112.5%, line height 1.2, -0.04em |
+| `h2` | Section title, 2rem then 2.75rem from 768px, 800, width 112.5%, line height 1.2, -0.04em |
 | `title` | A list item's name, 1rem then 1.25rem, 600 |
 | `lead` | Intro paragraph, 1.125rem then 1.25rem from 768px, 300, line height 1.45. A post header's lead is the same style |
 | `h3` | A heading under a section's `h2`: a plain `h3`, or `.h3` on any element. A subheading is always `h3` or `.h3`, never `.title`, which is a name in a list. `size-600` (1.25rem) then `size-700` (1.5rem) from 768px, 600, line height 1.15. Yellow type: straight on the page in dark; in light on a black block that hugs the words (`--heading-bg`) |
@@ -100,8 +100,9 @@ One family, `--font-sans` and `--font-mono` alike: Martian Mono, falling back to
 - **Three weights:** 400 for reading, 600 for labels, names and inline code, 800 for headings. A lead may go light (300). No other weights.
 - **Width is a level.** `font-stretch: var(--wide)` (112.5%) for every big heading; 100% for everything else. On a phone the top bar's site name narrows to 75% so it keeps to two lines beside its buttons. No other widths.
 - **A paragraph is never `muted`.** Every `p` is `ink`, whether body text or `small`: never put `muted` or `text-muted` on one. `muted` belongs to meta, dates, numbers and labels, and to the kit classes that set it themselves.
+- **Big headings share one line height,** `--leading-title` (1.2). Martian Mono's descenders are deep, so under about 1.11 the tail of a "y" touches the dot of an "i" on the next line. Never set a title tighter.
 - Ligatures are off: in a monospace every character keeps its cell. Figures are tabular already.
-- Every size, weight, line height (`--leading-body`, `--leading-lead`, `--leading-small`, `--leading-tight`) and label style is a token at the top of `theme.css`, set for Kernel Mono in `kernel-mono.css`. A new rule uses these tokens, never a raw value.
+- Every size, weight, line height (`--leading-body`, `--leading-lead`, `--leading-small`, `--leading-tight`, `--leading-title`) and label style is a token at the top of `theme.css`, set for Kernel Mono in `kernel-mono.css`. A new rule uses these tokens, never a raw value.
 - Code is plain HTML, no class, as in Swiss Minimal; see CodeBlock in `COMPONENTS.md`.
 
 ## Layout

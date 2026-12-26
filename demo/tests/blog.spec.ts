@@ -240,3 +240,16 @@ test('a post card points to another post: one link, its summary and date, and it
   // Plain at rest, like a post list's titles.
   await expect(plain.locator('.post-card-title a')).toHaveCSS('text-decoration-line', 'none');
 });
+
+// In Overused Grotesk, a descender touches a tall letter on the next line at any line height under 0.91.
+test('big titles leave room between their lines', async ({ page }) => {
+  for (const path of ['/blog/dark-bars', '/blog', '/components', '/agentic-driven-development', '/type-and-color']) {
+    await page.goto(path);
+    const tight = await page.locator('.display, .h2, .page-title-text, .post-header-title, .post-feature-title, .post-body h2, .site-footer-name').evaluateAll((els) =>
+      els.filter((el) => {
+        const { lineHeight, fontSize } = getComputedStyle(el);
+        return !(parseFloat(lineHeight) / parseFloat(fontSize) > 0.91);
+      }).map((el) => `${el.className}: ${el.textContent?.trim()}`));
+    expect(tight, path).toEqual([]);
+  }
+});

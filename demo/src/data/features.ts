@@ -15,6 +15,14 @@ export const features: Feature[] = [
     ],
   },
   {
+    date: '2026-12-26',
+    title: 'Lines of a big title no longer touch',
+    body: 'A hero or page title on two or more lines has a little more room between them. Before, the tail of a “y” could touch a tall letter on the line below.',
+    details: [
+      'The line heights are now two tokens, `--leading-title` for the largest titles and `--leading-heading` for section titles, so a theme can set its own.',
+    ],
+  },
+  {
     date: '2026-12-16',
     title: 'Date and time popups in the kit’s own style',
     body: 'A date field can now open a calendar that matches the site, and a time field opens columns for the hour, minute, and AM or PM. You can do everything from the keyboard. The fields themselves are still the browser’s, so typing a date or time works as before.',
