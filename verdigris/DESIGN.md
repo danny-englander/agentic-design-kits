@@ -86,8 +86,8 @@ One family, `--font-sans` (Cormorant, falling back to Garamond, Iowan Old Style,
 
 | Style | Use |
 | --- | --- |
-| `display` | Hero title, `clamp(4.75rem, 12.4vw, 11rem)`, 300, line height 0.88, -0.02em |
-| `h2` | Section title, 2.75rem then 3.75rem from 768px, 300, -0.025em. In `ink`: its size marks it, and its light hairlines need ink to hold |
+| `display` | Hero title, `clamp(4.75rem, 12.4vw, 11rem)`, 300, line height 1.05, -0.02em |
+| `h2` | Section title, 2.75rem then 3.75rem from 768px, 300, line height 1.05, -0.025em. In `ink`: its size marks it, and its light hairlines need ink to hold |
 | `title` | A list item's name, 1.625rem then 1.875rem, 600, +0.01em |
 | `lead` | Intro paragraph, 1.75rem then 1.875rem from 768px, 300 italic, line height 1.22. A post header's lead is the same style |
 | `h3` | A heading under a section's `h2`: a plain `h3`, or `.h3` on any element. A subheading is always `h3` or `.h3`, never `.title`, which is a name in a list. `size-600` (1.875rem) then `size-700` (2.125rem) from 768px, 600, line height 1.15, -0.01em. An `h3` with a class (`.title`, `.label`) takes only its class. In `copper-text` (`copper-bright` on `bar`) |
@@ -98,12 +98,13 @@ One family, `--font-sans` (Cormorant, falling back to Garamond, Iowan Old Style,
 | `label` | 1 to 2 words, sentence case, 600 |
 | `code` | Code, file names, commands, keys: `--font-mono` at 0.68em, never under 0.875rem; a code block at 0.65em, never under 16px (the 18px floor is for Cormorant, not Source Code Pro) |
 
+- **Lines of a title never touch.** `--leading-title` and `--leading-heading` are both 1.05, looser than Swiss Minimal's: under about 1.01, Cormorant's descenders meet the tall letters on the next line. A page title is 1.1.
 - **18px is the floor.** Cormorant's x-height is 0.386 of its size against Overused Grotesk's 0.5, so 18px reads about as tall as 14px there. Code is the exception, as its x-height is large.
 - **A paragraph is never `muted`.** Every `p` is `ink`, whether body text or `small`: never put `muted` or `text-muted` on one. `muted` belongs to meta, dates, numbers and labels, and to the kit classes that set it themselves (captions, footnotes, a post's meta line).
 - **Weight follows size.** Light at display sizes, medium for reading, semibold for names. Never light under 1.75rem: the hairlines disappear.
 - Figures are old-style in text. Add `.num` (lining, tabular) to any number that lines up in a column.
 - Ligatures (`dlig`, `hlig`) and calligraphic forms (`ss01`) are for display sizes only.
-- Every size, weight, line height (`--leading-body`, `--leading-lead`, `--leading-small`, `--leading-tight`), heading color (`--heading-color`, `--heading-color-bar`) and label style is a token at the top of `theme.css`, set for Verdigris in `verdigris.css`. A new rule uses these tokens, never a raw value.
+- Every size, weight, line height (`--leading-body`, `--leading-lead`, `--leading-small`, `--leading-tight`, `--leading-title`, `--leading-heading`), heading color (`--heading-color`, `--heading-color-bar`) and label style is a token at the top of `theme.css`, set for Verdigris in `verdigris.css`. A new rule uses these tokens, never a raw value.
 - Code is plain HTML, no class, as in Swiss Minimal; see CodeBlock in `COMPONENTS.md`. Monospace never goes beyond code.
 
 ### OpenType features

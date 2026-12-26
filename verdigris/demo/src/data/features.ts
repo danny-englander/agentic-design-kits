@@ -7,6 +7,14 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-26',
+    title: 'Lines of a big title no longer touch',
+    body: 'A big title on two or more lines has more room between them, to suit Cormorant’s long ascenders and descenders. Before, the tail of a “g” or “y” could touch a tall letter on the line below.',
+    details: [
+      'The line heights are two tokens, `--leading-title` for the largest titles and `--leading-heading` for section titles.',
+    ],
+  },
+  {
     date: '2026-12-16',
     title: 'Date and time popups in the kit’s own style',
     body: 'A date field can now open a calendar that matches the site, and a time field opens columns for the hour, minute, and AM or PM. You can do everything from the keyboard. The fields themselves are still the browser’s, so typing a date or time works as before.',
