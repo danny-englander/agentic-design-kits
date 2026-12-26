@@ -81,3 +81,12 @@ test('fits a 320px screen', async ({ page }) => {
   const x = (await dismiss(page).boundingBox())!;
   expect(Math.min(x.width, x.height)).toBeGreaterThanOrEqual(44);
 });
+
+test('the X sits in a true circle', async ({ page }) => {
+  await page.goto('/components');
+  const ring = await dismiss(page).evaluate((el) => {
+    const { width, height, borderRadius, borderTopWidth } = getComputedStyle(el, '::before');
+    return { width, height, borderRadius, borderTopWidth };
+  });
+  expect(ring).toEqual({ width: '28px', height: '28px', borderRadius: '50%', borderTopWidth: '2px' });
+});

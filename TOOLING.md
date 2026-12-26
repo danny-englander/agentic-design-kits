@@ -150,7 +150,7 @@ In Astro markup, write it as `{/* kit-allow: muted-paragraph — a sample of the
 | Rule | Level | Finds |
 | --- | --- | --- |
 | `shadow`, `gradient`, `rounded`, `glass` | FAIL | `box-shadow`, gradients, a radius, a backdrop blur, in CSS or as Tailwind classes |
-| `round-mark` | WARN | A circle or oval (`50%`, `rounded-full`): one of the kit's six marks, or not |
+| `round-mark` | WARN | A circle or oval (`50%`, `rounded-full`): one of the kit's eight marks, or not |
 | `weight` | FAIL | A weight the kit doesn't use (`font-semibold`, `font-weight: 600` in Swiss Minimal) |
 | `second-family` | FAIL | A `font-family` other than the kit's, `font-serif`, a web font from a service |
 | `mono-outside-code` | WARN | `font-mono` on something that isn't code (Kernel Mono, all monospace, skips it) |

@@ -94,7 +94,7 @@
 
   /* Radius */
   --radius-none: 0;                /* Everything: buttons, fields, rows, panels, cards */
-  --radius-round: 9999px;          /* Seven small marks only */
+  --radius-round: 9999px;          /* Eight small marks only */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -543,8 +543,8 @@ html[data-drawer-open] .topbar { --tb-bg: var(--bar); --tb-fg: var(--bar-ink); }
 .new-dot--tab { position: absolute; top: 0; right: -0.7rem; }
 
 /* Banner: one message under the top bar, on the toast's dark block and accent edge. It is in the
-   page's flow, so it scrolls away with the page. The X is two bars, like the dialog's.
-   Markup and behavior: COMPONENTS.md (Banner) and kit/banner.js. */
+   page's flow, so it scrolls away with the page. The X is two bars, like the dialog's,
+   in a circle that is smaller than the target.    Markup and behavior: COMPONENTS.md (Banner) and kit/banner.js. */
 .banner {
   --link-hover: var(--accent-bright);
   display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
@@ -561,9 +561,13 @@ html[data-banner-dismissed] .banner { display: none; }
   border: 0; padding: 0; background: transparent; color: inherit;
   transition: color 150ms;
 }
+.banner-close::before {   /* the circle */
+  content: ""; position: absolute; inset: 0.5rem;
+  border: 2px solid currentColor; border-radius: 50%;
+}
 .banner-close i {
   position: absolute; left: 50%; top: 50%;
-  width: 16px; height: 2px; margin: -1px 0 0 -8px;
+  width: 14px; height: 2px; margin: -1px 0 0 -7px;
   background: currentColor;
 }
 .banner-close i:nth-child(1) { transform: rotate(45deg); }
