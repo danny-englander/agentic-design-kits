@@ -53,6 +53,8 @@
   --leading-body: 1.6;     /* 35px lines from 768px, 32px on phones */
   --leading-lead: 1.22;
   --leading-small: 1.4;
+  --leading-title: 1.05;   /* Cormorant's long ascenders and descenders touch the next line under 1.01 */
+  --leading-heading: 1.05;
   --heading-color: var(--copper-text);     /* h3 and h4 in copper, like rubrics; h2 stays ink */
   --heading-color-bar: var(--copper-bright);
   --picker-stroke: 1.25px; /* a date field's icon, in the line of the marks */
@@ -120,7 +122,7 @@ body {
 .display, .h2, .page-title-text, .post-feature-title, .post-header-title {
   font-feature-settings: "kern", "liga", "dlig";
 }
-/* Cormorant's tall ascenders and descenders need more room than Swiss Minimal's tight 0.9. */
+/* A page title is looser still than --leading-title. */
 .page-title-text { line-height: 1.1; }
 .lead { font-style: italic; font-weight: 300; }
 .figure > figcaption, .post-body figcaption { font-style: italic; }
@@ -224,7 +226,7 @@ a.post-header-label:hover { color: var(--accent-text); }
 }
 .post-header-label::before { margin-right: 0.5em; }
 .post-header-label::after { margin-left: 0.5em; }
-.post-header-title { line-height: 0.98; letter-spacing: -0.015em; }
+.post-header-title { letter-spacing: -0.015em; }
 .post-header-lead { max-width: 28em; margin-top: 1.25rem; }
 .post-meta {
   justify-content: center; gap: 0.25rem 1rem;
