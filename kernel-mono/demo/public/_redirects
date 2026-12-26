@@ -1,3 +1,11 @@
 # The Agents page moved; old links keep working.
 /agents/  /agentic-driven-development/  301
 /agents   /agentic-driven-development/  301
+
+# A post's address is its full title; the shorter ones it had before keep working.
+/blog/cursor/           /blog/why-the-cursor-stops-blinking/  301
+/blog/cursor            /blog/why-the-cursor-stops-blinking/  301
+/blog/one-cell/         /blog/one-family-one-cell/  301
+/blog/one-cell          /blog/one-family-one-cell/  301
+/blog/yellow-on-black/  /blog/yellow-on-black-never-on-white/  301
+/blog/yellow-on-black   /blog/yellow-on-black-never-on-white/  301

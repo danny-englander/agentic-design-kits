@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // The blog's posts: one Markdown or MDX file each in src/content/blog/, named for its address
-// (one-typeface.md is /blog/one-typeface/). MDX is for a post that imports components.
+// (why-one-typeface-is-enough.md is /blog/why-one-typeface-is-enough/). MDX is for a post that imports components.
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: ({ image }) =>

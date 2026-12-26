@@ -1060,7 +1060,7 @@ A few linked things side by side, each with a number, a title, a short teaser, u
     <ul class="card-tags">
       <li class="label muted">Type</li>
     </ul>
-    <a class="btn-outline btn-outline--tertiary" href="/blog/one-typeface/" aria-label="Read this: Why one typeface is enough">Read this</a>
+    <a class="btn-outline btn-outline--tertiary" href="/blog/why-one-typeface-is-enough/" aria-label="Read this: Why one typeface is enough">Read this</a>
   </li>
 </ul>
 ```
@@ -1086,7 +1086,7 @@ A blog's index, newest first: each post's date beside its linked title, with a s
   <li>
     <time datetime="2026-10-20">Oct 20, 2026</time>
     <div>
-      <h2 class="post-list-title"><a href="/blog/one-typeface/">Why one typeface is enough<span aria-hidden="true">&nbsp;→</span></a></h2>
+      <h2 class="post-list-title"><a href="/blog/why-one-typeface-is-enough/">Why one typeface is enough<span aria-hidden="true">&nbsp;→</span></a></h2>
       <p class="post-list-summary">A site set in a single monospace…</p>
       <p class="post-list-meta">Type · 2 min read</p>
     </div>
@@ -1114,7 +1114,7 @@ One post pointed to from inside another: a "related post" or "read next" between
 <div class="post-card post-card--image">
   <div>
     <p class="post-card-label label muted">Related post</p>
-    <p class="post-card-title"><a href="/blog/two-pigments/">Yellow on black, never on white<span aria-hidden="true">&nbsp;→</span></a></p>
+    <p class="post-card-title"><a href="/blog/yellow-on-black-never-on-white/">Yellow on black, never on white<span aria-hidden="true">&nbsp;→</span></a></p>
     <p class="post-card-summary">The kit offers two accents, one warm and one cool…</p>
     <p class="post-card-meta"><time datetime="2026-09-02">Sep 2, 2026</time> · Color · 1 min read</p>
   </div>
@@ -1158,7 +1158,7 @@ One post at the top of a blog's index, in one of two layouts. **Split**, like a 
     <h2 class="post-feature-title">Why one typeface is enough</h2>
     <p class="lead post-feature-summary">A site set in a single monospace…</p>
     <p class="post-feature-meta"><time datetime="2026-10-20">Oct 20, 2026</time> · Type · 2 min read</p>
-    <a class="btn" href="/blog/one-typeface/" aria-label="Read post: Why one typeface is enough">Read post</a>
+    <a class="btn" href="/blog/why-one-typeface-is-enough/" aria-label="Read post: Why one typeface is enough">Read post</a>
   </div>
   <img class="media media--1x1" src="…" alt="…" width="2000" height="2000" fetchpriority="high">
 </article>
@@ -1281,8 +1281,8 @@ The previous and next posts, at the end of a post.
 
 ```html
 <nav class="post-nav" aria-label="More posts">
-  <a href="/blog/older/" rel="prev"><span class="post-nav-label"><span aria-hidden="true">← </span>Previous</span><span class="post-nav-title">Older post</span></a>
-  <a class="post-nav-next" href="/blog/newer/" rel="next"><span class="post-nav-label">Next<span aria-hidden="true"> →</span></span><span class="post-nav-title">Newer post</span></a>
+  <a href="/blog/older-post/" rel="prev"><span class="post-nav-label"><span aria-hidden="true">← </span>Previous</span><span class="post-nav-title">Older post</span></a>
+  <a class="post-nav-next" href="/blog/newer-post/" rel="next"><span class="post-nav-label">Next<span aria-hidden="true"> →</span></span><span class="post-nav-title">Newer post</span></a>
 </nav>
 ```
 

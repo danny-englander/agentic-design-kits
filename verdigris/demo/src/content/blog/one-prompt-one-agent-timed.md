@@ -68,4 +68,4 @@ This was one run with one agent; other tools and models are still untested.
 - [Agentic Driven Development](/agentic-driven-development/), where the prompt lives
 - [USING.md](https://github.com/danny-englander/agentic-design-kits/blob/main/verdigris/USING.md), the steps the agent followed
 - [TOOLING.md](https://github.com/danny-englander/agentic-design-kits/blob/main/TOOLING.md), the tests it copied
-- [The Swiss Minimal run](https://www.swissminimal.ch/blog/an-agent-built-this/), the same test on the kit this one is built on
+- [The Swiss Minimal run](https://www.swissminimal.ch/blog/one-prompt-one-agent-timed/), the same test on the kit this one is built on
