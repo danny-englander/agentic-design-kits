@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/swiss-minimal/types';
 export const features: Feature[] = [
   {
     date: '2026-12-26',
+    title: 'Info tips',
+    body: 'A new component puts a circled “i” beside a word or a label. Tap it on a phone, rest the mouse on it or tab to it, and it shows a short message. Try it under Feedback on the Components page.',
+    details: [
+      'In Astro, use `InfoTip`. In plain HTML, copy the markup in `COMPONENTS.md` and load `kit/info-tip.js`.',
+    ],
+  },
+  {
+    date: '2026-12-26',
     title: 'A banner for announcements',
     body: 'A new component shows one short message, with an optional link, right under the top bar. Close it and it stays closed, until the message changes. The Components page has one at the top.',
     details: [
