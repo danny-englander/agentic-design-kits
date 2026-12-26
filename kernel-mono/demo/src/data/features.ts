@@ -8,8 +8,8 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
 export const features: Feature[] = [
   {
     date: '2026-12-26',
-    title: 'Blog addresses match their titles',
-    body: 'The address of a blog post is now its full title: “Yellow on black, never on white” is at `/blog/yellow-on-black-never-on-white/`. The old, shorter addresses still work and lead to the new ones.',
+    title: 'Blog URL slugs match their titles',
+    body: 'The URL slug of a blog post is now its full title: “Yellow on black, never on white” is at `/blog/yellow-on-black-never-on-white/`. The old, shorter URLs still work and lead to the new ones.',
     details: [
       'This is now a rule of the kit. The design check, `npx kernel-mono-check`, fails a post whose file name or `slug` is not its full title.',
     ],

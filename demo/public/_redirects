@@ -2,7 +2,7 @@
 /agents/  /agentic-driven-development/  301
 /agents   /agentic-driven-development/  301
 
-# A post's address is its full title; the shorter ones it had before keep working.
+# A post's URL slug is its full title; the shorter ones it had before keep working.
 /blog/an-agent-built-this/  /blog/one-prompt-one-agent-timed/  301
 /blog/an-agent-built-this   /blog/one-prompt-one-agent-timed/  301
 /blog/dark-bars/            /blog/why-the-bars-stay-dark/  301
