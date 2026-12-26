@@ -9,6 +9,7 @@ import FeaturesList from '@agentic-design-kits/verdigris/astro/FeaturesList.astr
 import Footer from '@agentic-design-kits/verdigris/astro/Footer.astro';
 import RecentDrawer from '../components/RecentDrawer.astro';
 import SiteMark from '../components/SiteMark.astro';
+import type { BannerContent } from '@agentic-design-kits/verdigris/types';
 import { menuFor } from '../data/menu';
 import { related } from '../data/related';
 import { features, latestFeatureDate } from '../data/features';
@@ -24,6 +25,8 @@ interface Props {
   article?: { published: string; author: string; image?: { src: string; width: number; height: number; alt?: string } };
   /** Show the fixed bottom bar ("Now" and a scrolling title). */
   bottomBar?: boolean;
+  /** A dismissible message under the top bar. */
+  banner?: BannerContent;
 }
 const {
   title,
@@ -31,6 +34,7 @@ const {
   article,
   description = 'An agentic design kit in plain CSS, for any web stack: rules your AI coding agent reads and builds from. A strict grid, Cormorant, and ornament that earns its place.',
   bottomBar = false,
+  banner,
 } = Astro.props;
 const menu = menuFor(Astro.url.pathname);
 // The footer lists the menu's pages, plus Contact, which opens the panel's Contact tab.
@@ -106,6 +110,7 @@ const tabs = [
   }}
   tagline="A design kit in patina and print"
   barHeight={bottomBar ? '5rem' : undefined}
+  banner={banner}
 >
   <Fragment slot="head">
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

@@ -28,6 +28,13 @@ import { features } from '../data/features';
 import shapes from '../assets/shapes.jpg';
 import Command from '../components/Command.astro';
 
+// The banner under this page's top bar, and the key its entry's button clears to show it again.
+const banner = {
+  message: 'This is a banner: one short message for every visitor.',
+  link: { label: 'See how it works', href: '#frame' },
+  key: 'kernel-mono-demo:banner-dismissed',
+};
+
 // Entries number themselves in the order they appear, so adding one never means renumbering.
 // Only the group ranges below are written by hand.
 let count = 0;
@@ -71,7 +78,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
 }`;
 ---
 
-<SiteLayout title="Components" description="Every component in Kernel Mono, an agentic design kit, on one page: what your AI coding agent has to build with." bottomBar>
+<SiteLayout title="Components" description="Every component in Kernel Mono, an agentic design kit, on one page: what your AI coding agent has to build with." bottomBar banner={banner}>
   <Hero lead="Every component in the kit on one page, grouped by what it does, with the groups and what is in them A to Z. There is no code to copy: your agent reads the markup from the kit's docs.">
     <!-- At the display minimum (64px) the word is wider than a 375px phone, so it may break here. -->
     <Fragment slot="title">Compo&shy;nents</Fragment>
@@ -396,7 +403,11 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="frame" title="Page frame" range="25–31">
+  <Section id="frame" title="Page frame" range="25–32">
+    <ComponentEntry num={n()} name="Banner" classes=".banner, .banner-close">
+      <Fragment slot="about">The dark message under this page’s top bar, until you close it. Your browser remembers that, and a new message shows again.</Fragment>
+      <button type="button" class="btn-outline" data-banner-again={banner.key}>Show it again</button>
+    </ComponentEntry>
     <ComponentEntry num={n()} name="Bottom bar" classes=".bottom-bar, .marquee, .jump-btn">
       <Fragment slot="about">The dark bar fixed along the bottom of this page. A page opts in. Its title scrolls three times when it is too long, then rests.</Fragment>
     </ComponentEntry>
@@ -428,7 +439,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="text" title="Text and images" range="32–35">
+  <Section id="text" title="Text and images" range="33–36">
     <ComponentEntry num={n()} name="Code block" classes="pre, .pre--bar">
       <Fragment slot="about">Code in Martian Mono, the text’s own family. Terminal output and logs go on the dark block, the same in both themes.</Fragment>
       <Code class="mb-4" code={'@import "@agentic-design-kits/kernel-mono/tailwind.css";'} lang="css" theme="css-variables" />
@@ -479,7 +490,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="titles" title="Titles, menus and footers" range="36–38">
+  <Section id="titles" title="Titles, menus and footers" range="37–39">
     <ComponentEntry num={n()} name="Footer" classes=".site-footer, .site-footer--bar">
       <Fragment slot="about">The traditional footer, as at the end of every page here: the name and a note on the left, the site's links on the right. It stacks on a phone. Plain, or on a dark block.</Fragment>
       <!-- Samples inside the entry are not the page's footer, so each names its links apart. -->
@@ -504,7 +515,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
       <div class="page-title page-title--long mt-8 py-0"><p class="page-title-text">A longer title, over thirty characters</p></div>
     </ComponentEntry>
   </Section>
-  <Section id="kernel" title="Kernel Mono" range="39–41">
+  <Section id="kernel" title="Kernel Mono" range="40–42">
     <ComponentEntry num={n()} name="Slab hero" classes="SlabHero.astro, .slab, .slab-mark" wide>
       <Fragment slot="about">The home page's hero: a slab across the page, the title's second word on a block in the slab's colors reversed. Black with yellow in light, yellow with black in dark. Once, on the home page.</Fragment>
       <div class="slab slab-hero m-0"><p class="display">Kernel<br /><span class="slab-mark">Mono</span></p></div>
@@ -533,6 +544,14 @@ const noteCode = `.card-grid { container-type: inline-size; }
 
 <script>
   const toast = (text: string) => document.dispatchEvent(new CustomEvent('toast', { detail: text }));
+
+  // Forget that the banner was closed, and open the page again from the top.
+  document.querySelector<HTMLElement>('[data-banner-again]')?.addEventListener('click', (e) => {
+    try {
+      localStorage.removeItem((e.currentTarget as HTMLElement).dataset.bannerAgain ?? '');
+    } catch {}
+    location.assign(location.pathname);
+  });
 
   document.querySelectorAll<HTMLElement>('[data-toast-text]').forEach((button) => {
     button.addEventListener('click', () => toast(button.dataset.toastText ?? ''));

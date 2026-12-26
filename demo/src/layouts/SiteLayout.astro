@@ -10,6 +10,7 @@ import Footer from '@agentic-design-kits/swiss-minimal/astro/Footer.astro';
 import RecentDrawer from '../components/RecentDrawer.astro';
 import AccentSwitcher from '../components/AccentSwitcher.astro';
 import SiteMark from '../components/SiteMark.astro';
+import type { BannerContent } from '@agentic-design-kits/swiss-minimal/types';
 import { menuFor } from '../data/menu';
 import { related } from '../data/related';
 import { features, latestFeatureDate } from '../data/features';
@@ -25,6 +26,8 @@ interface Props {
   article?: { published: string; author: string; image?: { src: string; width: number; height: number; alt?: string } };
   /** Show the fixed bottom bar ("Now" and a scrolling title). */
   bottomBar?: boolean;
+  /** A dismissible message under the top bar. */
+  banner?: BannerContent;
 }
 const {
   title,
@@ -32,6 +35,7 @@ const {
   article,
   description = 'An agentic design kit in plain CSS, for any web stack: Swiss / Bauhaus rules your AI coding agent reads and builds from. Type-led, flat color, one typeface.',
   bottomBar = false,
+  banner,
 } = Astro.props;
 const menu = menuFor(Astro.url.pathname);
 // The footer lists the menu's pages, plus Contact, which opens the panel's Contact tab.
@@ -107,6 +111,7 @@ const tabs = [
   }}
   tagline="A UI inspired by Swiss design"
   barHeight={bottomBar ? '5rem' : undefined}
+  banner={banner}
 >
   <Fragment slot="head">
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

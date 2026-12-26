@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
 export const features: Feature[] = [
   {
     date: '2026-12-26',
+    title: 'A banner for announcements',
+    body: 'A new component shows one short message, with an optional link, right under the top bar. Close it and it stays closed, until the message changes. The Components page has one at the top.',
+    details: [
+      'In Astro, pass `banner` to `BaseLayout`. In plain HTML, copy the markup in `COMPONENTS.md` and load `kit/banner.js`.',
+    ],
+  },
+  {
+    date: '2026-12-26',
     title: 'Lines of a big title no longer touch',
     body: 'A big title on two or more lines has more room between them, to suit Cormorant’s long ascenders and descenders. Before, the tail of a “g” or “y” could touch a tall letter on the line below.',
     details: [
