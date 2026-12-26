@@ -29,6 +29,9 @@ const title = page === 1 ? 'Blog' : `Blog · Page ${page}`;
       </PostFeature>
     )
   }
-  <PostList posts={shown.map(toPost)} />
-  <Pager current={page} total={pages} url={pageUrl} label="Blog pages" prev="Newer" next="Older" />
+  <!-- The pages turn in place: only what is in here changes. -->
+  <div data-paged>
+    <PostList posts={shown.map(toPost)} />
+    <Pager current={page} total={pages} url={pageUrl} label="Blog pages" prev="Newer" next="Older" />
+  </div>
 </SiteLayout>
