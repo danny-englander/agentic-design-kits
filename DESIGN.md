@@ -35,7 +35,7 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
 ## Principles
 
 - **Type does the work.** Big bold headings, small quiet labels, nothing decorative.
-- **Flat.** No shadows, gradients, rounded corners or glass in the interface. The UI draws only six curves: the spinner, the "new" dot, the drawer's round "more below" arrow, the radio button, the `Ellipse` badge and the number circle, all marks that must read as different from the square controls around them. (One exception: a scrolling title fades at its edges; that fade hides text, it is not decoration.) Images are content and keep their own color and shapes; see Images.
+- **Flat.** No shadows, gradients, rounded corners or glass in the interface. The UI draws only seven curves: the spinner, the "new" dot, the drawer's round "more below" arrow, the radio button, the `Ellipse` badge, the number circle and the circle around the banner's X, all marks that must read as different from the square controls around them. (One exception: a scrolling title fades at its edges; that fade hides text, it is not decoration.) Images are content and keep their own color and shapes; see Images.
 - **One typeface, two weights.** Overused Grotesk at 700 (headings, names) and 500 (small labels). Body copy is 400. Never a third weight. The one exception is code, which is set in Source Code Pro (see Type).
 - **Thick rule, thin rule.** A 2px `ink` rule starts each section and ends the top bar. Rows are separated by a 1px `rule`, with none after the last one.
 - **One grid.** Section headings, list rows and descriptions share the same columns, so a range label sits over the numbers, the title over the names and the blurb over the descriptions.
@@ -151,7 +151,7 @@ Overused Grotesk has alternate letters, boxed and circled figures and a few nume
 - A fixed bottom bar (`BottomBar`) is optional, and goes only on pages where something stays current while the page scrolls. On those pages, set `bar-h` to its height and reserve that space at the bottom of the page (`BaseLayout`'s `barHeight` prop does both). Without one, `--bar-h` is `0rem`.
 - A page that needs a name but no hero opens with a `PageTitle`: one big `h1` across the width of `.page`, on the paper or on a `bar` block.
 - A blog's index may open with a `PostFeature` (one post beside a square image) in place of a hero, kept at the top of every page when a `Pager` splits the list. A blog post opens with a `PostHeader`, its text in a `.post-body` at a 42rem measure, and ends with a `PostNav`. A wide block in a post (a `Gallery`, a `VideoEmbed`, a `PostWide`) keeps the text's left edge and runs on to the width of the page; text never runs wide.
-- Everything is square: `radius-none`. `radius-round` is for six marks only: the spinner, the "new" dot (`.new-dot`), the drawer's "more below" arrow (`.drawer-more`), the radio button (`.radio`), the oval badge (`.ellipse`, at 50%) and the number circle (`.num-circle`, at 50%). The switch stays square.
+- Everything is square: `radius-none`. `radius-round` is for seven marks only: the spinner, the "new" dot (`.new-dot`), the drawer's "more below" arrow (`.drawer-more`), the radio button (`.radio`), the oval badge (`.ellipse`, at 50%), the number circle (`.num-circle`, at 50%) and the circle around the banner's X (`.banner-close`, at 50%). The switch stays square.
 
 ## Iconography
 

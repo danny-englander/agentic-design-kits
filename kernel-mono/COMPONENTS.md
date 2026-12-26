@@ -67,7 +67,7 @@ Load `kit/banner.js`. In Astro, pass `banner={{ message: 'The shop is closed unt
 - **Closing it lasts.** `data-banner` (the message and its link) is saved under `data-banner-key`, so the same message stays closed on every page and a new one shows again. Any change to the wording counts as new. Without storage it still closes, for that page view.
 - **Focus.** The button goes away with focus on it, so focus moves to `<main>` and the next Tab carries on from there.
 - **In the page's flow.** It scrolls away with the page; only the top bar sticks. Nothing about it moves, so Reduce Motion changes nothing.
-- **Type.** 0.9375rem (15px), `weight-medium`. Text wraps under itself, clear of the X, which stays level with the first line. The X is 2.75rem square, `accent-bright` on hover.
+- **Type.** 0.9375rem (15px), `weight-medium`. Text wraps under itself, clear of the X, which stays level with the first line. The X sits in a 1.75rem circle (`radius-round`, at 50%) with a 2px rule, the weight of its bars, inside a 2.75rem target. Circle and X turn `accent-bright` on hover.
 - **Link.** A `.link` after the message, `accent-bright` on hover. In Astro, one to another site opens in a new tab, with ↗ and "(opens in a new tab)" for screen readers.
 - Without JavaScript the message shows and the X doesn't.
 

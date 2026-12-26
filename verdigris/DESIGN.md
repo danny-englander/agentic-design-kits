@@ -42,7 +42,7 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
 - **One grid.** Section headings, list rows and descriptions share the same columns.
 - **Two metals.** `accent` (verdigris) marks the one thing that matters on a screen. Copper is for headings, labels and ornament, and never marks an action.
 - **No capitals.** No all-caps text and no small caps, anywhere. See Content and voice.
-- **Flat.** No shadows, gradients or glass in the interface. The kit's six round marks stay, and the rosette is line art, not a surface.
+- **Flat.** No shadows, gradients or glass in the interface. The kit's seven round marks stay, and the rosette is line art, not a surface.
 
 ## Content and voice
 
@@ -159,7 +159,7 @@ Cormorant has many optional glyphs. Verdigris already sets these: `kern`, `liga`
 - A fixed bottom bar (`BottomBar`) is optional, and goes only on pages where something stays current while the page scrolls. On those pages, set `bar-h` to its height and reserve that space at the bottom of the page (`BaseLayout`'s `barHeight` prop does both). Without one, `--bar-h` is `0rem`.
 - A page that needs a name but no hero opens with a `PageTitle`: one big `h1` across the width of `.page`, on the paper or on a `bar` block.
 - A blog's index may open with a `PostFeature` (one post beside a square image) in place of a hero, kept at the top of every page when a `Pager` splits the list. A blog post opens with a `PostHeader`, centered, its text in a `.post-body` at a 45rem measure under it, and ends with a `PostNav`. A gallery or a video in a post runs the width of the page, centered like the text; `width="text"` keeps one in the column.
-- Everything is square: `radius-none`. `radius-round` is for six marks only: the spinner, the "new" dot (`.new-dot`), the drawer's "more below" arrow (`.drawer-more`), the radio button (`.radio`), the oval badge (`.ellipse`, at 50%) and the number circle (`.num-circle`, at 50%). The switch stays square.
+- Everything is square: `radius-none`. `radius-round` is for seven marks only: the spinner, the "new" dot (`.new-dot`), the drawer's "more below" arrow (`.drawer-more`), the radio button (`.radio`), the oval badge (`.ellipse`, at 50%), the number circle (`.num-circle`, at 50%) and the circle around the banner's X (`.banner-close`, at 50%). The switch stays square.
 
 ## Iconography
 
