@@ -1,0 +1,20 @@
+---
+// A circled "i" that shows a short message on tap, on hover and on keyboard focus (InfoTip in
+// COMPONENTS.md). The slot is the message, as plain text:
+//   Export size <InfoTip about="export size">Up to 20 MB for each file.</InfoTip>
+interface Props {
+  /** What the message explains, for the button's name: "About export size". */
+  about: string;
+  /** The message's id. Made from `about`; pass one when two on a page are about the same thing. */
+  id?: string;
+  class?: string;
+}
+const { about, class: className } = Astro.props;
+const { id = `tip-${about.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-')}` } = Astro.props;
+---
+
+<span class:list={['info-tip', className]}><button type="button" class="info-tip-btn" popovertarget={id} aria-label={`About ${about}`} aria-describedby={id}><span aria-hidden="true">i</span></button><span class="info-tip-text" id={id} role="tooltip" popover><slot /></span></span>
+
+<script>
+  import '../info-tip.js';
+</script>
