@@ -23,6 +23,14 @@ export const features: Feature[] = [
     ],
   },
   {
+    date: '2026-12-26',
+    title: 'Big titles no longer run into themselves',
+    body: 'A title on two or more lines has more room between them. Before, the tail of a “y” could touch the dot of an “i” on the line below.',
+    details: [
+      'Every big heading now takes its line height from one token, `--leading-title`.',
+    ],
+  },
+  {
     date: '2026-12-25',
     title: 'A gallery page',
     body: 'The menu has a new Gallery page: twelve artworks, each shown whole at its own shape and never cropped, with alt text and a caption. They appear in the kit’s two layouts, masonry columns and rows that share a height.',

@@ -210,3 +210,16 @@ test('a post card points to another post: one link, and its cover when it has on
   await expect(cards.nth(1).locator('.post-card-label')).toHaveText('Read next');
   await expect(cards.nth(1).locator('img')).toHaveCount(0);
 });
+
+// In Cormorant, a descender touches a tall letter on the next line at any line height under 1.01.
+test('big titles leave room between their lines', async ({ page }) => {
+  for (const path of ['/blog/grid-before-words', '/blog', '/components', '/agentic-driven-development', '/type-and-color']) {
+    await page.goto(path);
+    const tight = await page.locator('.display, .h2, .page-title-text, .post-header-title, .post-feature-title, .post-body h2, .site-footer-name').evaluateAll((els) =>
+      els.filter((el) => {
+        const { lineHeight, fontSize } = getComputedStyle(el);
+        return !(parseFloat(lineHeight) / parseFloat(fontSize) > 1.01);
+      }).map((el) => `${el.className}: ${el.textContent?.trim()}`));
+    expect(tight, path).toEqual([]);
+  }
+});

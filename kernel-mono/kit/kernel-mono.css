@@ -56,6 +56,7 @@
   --leading-lead: 1.45;
   --leading-small: 1.5;
   --leading-tight: 1.3;
+  --leading-title: 1.2;    /* every big heading; under 1.11 a "y" touches the "i" on the next line */
   --picker-stroke: 1.5px;  /* a date field's icon, in the line of the marks */
   --label-case: none;      /* no capitals anywhere: see DESIGN.md */
   --label-tracking: 0;
@@ -145,9 +146,10 @@ body { font-feature-settings: "kern"; font-variant-ligatures: none; }
   font-stretch: var(--wide);
   letter-spacing: -0.04em;
 }
-.display { line-height: 0.96; }
-.h2, .page-title-text { line-height: 1; }
-.post-header-title, .post-feature-title, .page-title--long .page-title-text { line-height: 1.04; letter-spacing: -0.03em; }
+.post-header-title, .post-feature-title, .page-title--long .page-title-text { letter-spacing: -0.03em; }
+/* Martian Mono's descenders drop 0.22em and the dot of its "i" rises 0.884em, so Swiss Minimal's
+   tighter title line heights would run one line into the next. */
+.display, .h2, .page-title-text, .post-feature-title, .post-header-title, .post-body h2, .dialog-title { line-height: var(--leading-title); }
 .lead { font-weight: 300; }
 /* h3 and h4: the accent in dark (--heading-color); in light, ink on a yellow highlight that hugs
    the words. Dark surfaces and the slab drop the highlight and take --heading-color-bar. */
