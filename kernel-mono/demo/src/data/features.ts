@@ -7,6 +7,15 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-28',
+    title: 'Link straight to an accordion',
+    body: 'A link to an accordion now brings you to it already open. To get the link, open the accordion and press Copy link. Try it on “A starting AGENTS.md” on Agentic Driven Development.',
+    details: [
+      'In Astro, use the new `PageAccordion`, which makes the link’s ending from the title. In plain HTML, give each `page-acc` an `id`, copy the button from `COMPONENTS.md` and load `kit/page-acc.js`.',
+      'Existing links that end in an accordion’s `id` open it too.',
+    ],
+  },
+  {
     date: '2026-12-26',
     title: 'Pages that turn in place',
     body: 'The pages of a long list, such as a blog’s, can now turn without a reload, gliding back up to the top of the list. The Back button returns to where you were.',

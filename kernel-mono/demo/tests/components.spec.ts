@@ -5,7 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('a chip presses alone, and the accordion says what it shows', async ({ page }) => {
   await page.goto('/components');
-  const acc = page.locator('details.page-acc');
+  const acc = page.locator('#filter-by-category');
   await acc.locator('summary').click();
   const group = acc.getByRole('group', { name: 'Category' });
   await group.getByRole('button', { name: /Type/ }).click();

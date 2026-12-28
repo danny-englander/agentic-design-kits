@@ -17,6 +17,7 @@ import FilePicker from '@agentic-design-kits/swiss-minimal/astro/FilePicker.astr
 import TimeField from '@agentic-design-kits/swiss-minimal/astro/TimeField.astro';
 import SummaryList from '@agentic-design-kits/swiss-minimal/astro/SummaryList.astro';
 import OutputPanel from '@agentic-design-kits/swiss-minimal/astro/OutputPanel.astro';
+import PageAccordion from '@agentic-design-kits/swiss-minimal/astro/PageAccordion.astro';
 import Dialog from '@agentic-design-kits/swiss-minimal/astro/Dialog.astro';
 import InfoTip from '@agentic-design-kits/swiss-minimal/astro/InfoTip.astro';
 import FavoriteButton from '@agentic-design-kits/swiss-minimal/astro/FavoriteButton.astro';
@@ -352,16 +353,10 @@ const noteCode = `.card-grid { container-type: inline-size; }
       </ul>
     </ComponentEntry>
     <ComponentEntry num={n()} name="Page accordion" classes=".page-acc">
-      <Fragment slot="about">Folds a filter row away, with a line saying what it shows. Open it and pick a chip.</Fragment>
-      <details class="page-acc">
-        <summary>
-          <span>
-            <span class="page-acc-title">Filter by category</span>
-            <span class="page-acc-status" data-demo-status>All items</span>
-          </span>
-          <span class="acc-icon" aria-hidden="true"><i></i><i></i></span>
-        </summary>
-        <div class="page-acc-body chip-group" role="group" aria-label="Category" data-demo-chips>
+      <Fragment slot="about">Folds a filter row or a longer answer away. Open Delivery times and press Copy link: the link brings a visitor to it, already open. Or <a class="link" href="#delivery-times">open it from here</a>.</Fragment>
+      <PageAccordion title="Filter by category" copyLink={false} class="mb-8">
+        <span slot="status" data-demo-status>All items</span>
+        <div class="chip-group" role="group" aria-label="Category" data-demo-chips>
           {
             chips.map((c, i) => (
               <button type="button" class="chip" data-label={c.label} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -370,7 +365,10 @@ const noteCode = `.card-grid { container-type: inline-size; }
             ))
           }
         </div>
-      </details>
+      </PageAccordion>
+      <PageAccordion title="Delivery times" status="A link to this one opens it">
+        <p>Two to four days in Switzerland, and up to ten days anywhere else.</p>
+      </PageAccordion>
     </ComponentEntry>
     <ComponentEntry num={n()} name="Summary list" classes=".summary-list">
       <Fragment slot="about">A few results, each a small label beside its value, as after a task has run. The label sits over the value on a phone.</Fragment>
