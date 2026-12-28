@@ -16,7 +16,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'Pages that turn in place',
     body: 'Press Older under the list of posts and the next page takes its place without a reload, gliding back up to the top of the list. The Back button returns to where you were. Try it on the Blog page.',
     details: [
@@ -25,7 +25,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'Blog URL slugs match their titles',
     body: 'The URL slug of a blog post is now its full title: “Why one typeface is enough” is at `/blog/why-one-typeface-is-enough/`. The old, shorter URLs still work and lead to the new ones.',
     details: [
@@ -33,7 +33,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'Info tips',
     body: 'A new component puts a circled “i” beside a word or a label. Tap it on a phone, rest the mouse on it or tab to it, and it shows a short message. Try it under Feedback on the Components page.',
     details: [
@@ -41,7 +41,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'A banner for announcements',
     body: 'A new component shows one short message, with an optional link, right under the top bar. Close it and it stays closed, until the message changes. The Components page has one at the top.',
     details: [
@@ -49,7 +49,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'Lines of a big title no longer touch',
     body: 'A hero or page title on two or more lines has a little more room between them. Before, the tail of a “y” could touch a tall letter on the line below.',
     details: [
