@@ -8,6 +8,15 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
 export const features: Feature[] = [
   {
     date: '2026-12-26',
+    title: 'Pages that turn in place',
+    body: 'The pages of a long list, such as a blog’s, can now turn without a reload, gliding back up to the top of the list. The Back button returns to where you were.',
+    details: [
+      'Wrap a list and its `Pager` in `<div data-paged>`. In Astro that is all; in plain HTML, also load `kit/pager.js`.',
+      'Each page keeps its own URL, and the links still work without JavaScript, in a new tab and for search engines.',
+    ],
+  },
+  {
+    date: '2026-12-26',
     title: 'Blog URL slugs match their titles',
     body: 'The URL slug of a blog post is now its full title: “Yellow on black, never on white” is at `/blog/yellow-on-black-never-on-white/`. The old, shorter URLs still work and lead to the new ones.',
     details: [

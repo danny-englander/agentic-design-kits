@@ -1177,6 +1177,7 @@ a.post-header-label:hover { color: var(--accent-text); text-decoration: underlin
 }
 .pager-pages a:hover, .pager-pages a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .pager-gap { color: var(--muted); }
+[data-paged]:focus { outline: none; }     /* only ever focused by pager.js, after it turns the page */
 
 /* ---------- Bottom bar: an optional bar fixed along the bottom of the screen ---------- */
 /* For something that stays in view while the page scrolls: what is playing or being read

@@ -1199,6 +1199,16 @@ In Astro, `<Pager current={2} total={4} url={(n) => (n === 1 ? '/blog/' : `/blog
 - The steps are small labels (14px, 500, uppercase) with the font's arrows, hidden from screen readers, and turn `accent-text` on hover. One word each: Previous and Next by default; Newer and Older on a list that runs newest first.
 - From 640px, one row: the back step, the numbers in the middle, the next step on the right. On phones the steps share the first line and the numbers wrap under them.
 - Each number is named "Page 2 of 4", and the `nav` names what is paged ("Blog pages").
+- **To turn the pages in place,** wrap the list and its pager in `<div data-paged>` and load `kit/pager.js` (in Astro, `Pager` loads it):
+
+  ```html
+  <div data-paged>
+    <ol class="post-list">…</ol>
+    <nav class="pager" aria-label="Blog pages">…</nav>
+  </div>
+  ```
+
+  A click then swaps in the next page's list instead of loading the whole page. The page glides up to the top of the list (jumps, with Reduce Motion), keyboard focus moves there and a screen reader hears "Page 2 of 4". The address, the title, the `h1` and the Back button follow. The links stay real links to real pages, so each page still has its own URL and works without JavaScript. Only what is in the wrapper changes: put what opens the list before it, and anything counted by page inside it. One wrapper on a page. A script of your own that sets something up inside the list does it again on `pager:change`, an event on `document`.
 - **Keep what opens the list on every page.** A `PostFeature` or a `PageTitle` stays at the top of page 2 and on; only the rows change. Say which page it is in the page's title ("Blog · Page 2").
 
 **Don't.** Use it for fewer than two pages, renumber the rows from 1 on each page, or swap it for "Load more" or endless scrolling.

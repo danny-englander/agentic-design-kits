@@ -3,6 +3,7 @@
 // the step on, under a 2px rule. Pass the page you are on, how many there are, and how to link to
 // a page. With many pages it shows the first, the last and the two beside the current one, with
 // an ellipsis for each gap. Nothing is drawn when there is only one page.
+// To turn the pages in place, wrap the list and this in <div data-paged> (kit/pager.js).
 interface Props {
   /** The page you are on, from 1. */
   current: number;
@@ -64,3 +65,7 @@ const items: (number | 'gap')[] = shown.flatMap((n, i) => (i > 0 && n - shown[i 
     </nav>
   )
 }
+
+<script>
+  import '../pager.js';
+</script>
