@@ -186,3 +186,20 @@ test('a long page title is set at a blog post title\'s size', async ({ page }) =
   await page.goto('/blog/setting-a-grid-before-the-words');
   expect(await size('.post-header-title')).toBe(long);
 });
+
+test('each section’s range matches the numbers of the components in it', async ({ page }) => {
+  await page.goto('/components');
+  const sections = await page.locator('main section[aria-labelledby]').evaluateAll((all) =>
+    all
+      .map((section) => ({
+        title: section.querySelector('h2')?.textContent,
+        range: section.querySelector('p.num')?.textContent,
+        nums: [...section.querySelectorAll(':scope > ul > li')].map((li) => li.querySelector('.num-circle')?.textContent?.trim().padStart(2, '0')),
+      }))
+      .filter((s) => s.nums.length > 0),
+  );
+  expect(sections.length).toBeGreaterThan(8);
+  for (const { title, range, nums } of sections) {
+    expect(range, title ?? '').toBe(nums.length > 1 ? `${nums[0]}–${nums.at(-1)}` : nums[0]);
+  }
+});

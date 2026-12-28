@@ -297,7 +297,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="lists" title="Lists" range="18–24">
+  <Section id="lists" title="Lists" range="18–25">
     <ComponentEntry num={n()} name="Closing note" classes=".closing-note">
       <Fragment slot="about">A bold rule that ends a list, over one quiet line about it.</Fragment>
       <p class="closing-note max-w-md">Kept on this device only.</p>
@@ -381,7 +381,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="number-circle" title="Number circle" range="25">
+  <Section id="number-circle" title="Number circle" range="26">
     <ComponentEntry num={n()} name="Number circle" classes=".num-circle, .num-circle--solid, .num-circle--accent, text-sm to text-4xl">
       <Fragment slot="about">A number in a circle, outlined or solid, for steps or for list rows. The accent version sets numbers apart, as on the entries of this page. It takes the color and size of the text around it, so a text utility sizes it, never below <code>text-sm</code>.</Fragment>
       <ul class="flex flex-wrap items-end gap-x-6 gap-y-4">
@@ -410,7 +410,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="frame" title="Page frame" range="26–33">
+  <Section id="frame" title="Page frame" range="27–34">
     <ComponentEntry num={n()} name="Banner" classes=".banner, .banner-close">
       <Fragment slot="about">The dark message under this page’s top bar, until you close it. Your browser remembers that, and a new message shows again.</Fragment>
       <button type="button" class="btn-outline" data-banner-again={banner.key}>Show it again</button>
@@ -446,7 +446,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="text" title="Text and images" range="34–37">
+  <Section id="text" title="Text and images" range="35–38">
     <ComponentEntry num={n()} name="Code block" classes="pre, .pre--bar">
       <Fragment slot="about">Code in Source Code Pro. Terminal output and logs go on the dark block, the same in both themes.</Fragment>
       <Code class="mb-4" code={'@import "@agentic-design-kits/swiss-minimal/tailwind.css";'} lang="css" theme="css-variables" />
@@ -497,7 +497,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="titles" title="Titles, menus and footers" range="38–40">
+  <Section id="titles" title="Titles, menus and footers" range="39–41">
     <ComponentEntry num={n()} name="Footer" classes=".site-footer, .site-footer--bar">
       <Fragment slot="about">The traditional footer, as at the end of every page here: the name and a note on the left, the site's links on the right. It stacks on a phone. Plain, or on a dark block.</Fragment>
       <!-- Samples inside the entry are not the page's footer, so each names its links apart. -->
