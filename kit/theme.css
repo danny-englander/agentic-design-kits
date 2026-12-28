@@ -613,7 +613,7 @@ html[data-banner-dismissed] .banner { display: none; }
 
 /* An accordion on the page itself (not in the panel): small accent heading, a muted line under it
    saying what is chosen, and the same plus/minus. Use it to fold a row of filter buttons. */
-.page-acc { max-width: 36rem; }
+.page-acc { max-width: 36rem; scroll-margin-top: 7rem; }   /* a link to it stops clear of the top bar */
 .page-acc > summary {
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
   list-style: none;
@@ -623,6 +623,14 @@ html[data-banner-dismissed] .banner { display: none; }
 .page-acc-status { display: block; font-size: var(--size-100); color: var(--muted); }  /* e.g. "All items" */
 .page-acc[open] > summary .acc-icon i:nth-child(2) { display: none; }
 .page-acc-body { margin-top: 1rem; }
+.page-acc-copy {                 /* "Copy link", last in the body (kit/page-acc.js) */
+  display: block; min-height: 2.75rem; padding: 0; border: 0;
+  background: transparent; color: var(--muted);
+  font: inherit; font-size: var(--size-100); font-weight: var(--weight-medium);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.page-acc-copy:hover { color: var(--accent-text); }
+@media (scripting: none) { .page-acc-copy { display: none; } }
 
 /* One line that scrolls when it is too long to fit (see "Scrolling titles" in DESIGN.md).
    At rest it ends in an ellipsis; while moving, the ends fade instead. */

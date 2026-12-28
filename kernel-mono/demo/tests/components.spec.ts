@@ -5,7 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('a chip presses alone, and the accordion says what it shows', async ({ page }) => {
   await page.goto('/components');
-  const acc = page.locator('details.page-acc');
+  const acc = page.locator('#filter-by-category');
   await acc.locator('summary').click();
   const group = acc.getByRole('group', { name: 'Category' });
   await group.getByRole('button', { name: /Type/ }).click();
@@ -169,4 +169,21 @@ test('a long page title is set at a blog post title\'s size', async ({ page }) =
   expect(parseFloat(long)).toBeLessThan(parseFloat(short));
   await page.goto('/blog/why-the-cursor-stops-blinking');
   expect(await size('.post-header-title')).toBe(long);
+});
+
+test('each section’s range matches the numbers of the components in it', async ({ page }) => {
+  await page.goto('/components');
+  const sections = await page.locator('main section[aria-labelledby]').evaluateAll((all) =>
+    all
+      .map((section) => ({
+        title: section.querySelector('h2')?.textContent,
+        range: section.querySelector('p.num')?.textContent,
+        nums: [...section.querySelectorAll(':scope > ul > li')].map((li) => li.querySelector('.num-circle')?.textContent?.trim().padStart(2, '0')),
+      }))
+      .filter((s) => s.nums.length > 0),
+  );
+  expect(sections.length).toBeGreaterThan(8);
+  for (const { title, range, nums } of sections) {
+    expect(range, title ?? '').toBe(nums.length > 1 ? `${nums[0]}–${nums.at(-1)}` : nums[0]);
+  }
 });

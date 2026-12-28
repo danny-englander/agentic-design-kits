@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Hero from '@agentic-design-kits/swiss-minimal/astro/Hero.astro';
 import NumCircle from '@agentic-design-kits/swiss-minimal/astro/NumCircle.astro';
+import PageAccordion from '@agentic-design-kits/swiss-minimal/astro/PageAccordion.astro';
 import Asks from '../components/Asks.astro';
 import { repo, doc, newSitePrompt, requests, skillCommand } from '../data/prompts';
 import Command from '../components/Command.astro';
@@ -72,39 +73,21 @@ Start with the survey, and show me the map of our pages to kit components before
           <div class="min-w-0 sm:pl-[var(--step-inset)] [&>p]:mb-5">
             <p>Name the pages and the accent. The agent sets up Astro with Tailwind, installs the kit from npm and builds each page from the components.</p>
             <pre class="pre--wrap mb-6"><code><Prompt text={newSitePrompt} /></code></pre>
-            <details class="page-acc scroll-mt-28" id="restyle">
-              <summary>
-                <span>
-                  <span class="page-acc-title">Restyling a site you already have?</span>
-                  <span class="page-acc-status">It looks first, then changes one kind of page at a time</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><i></i><i></i></span>
-              </summary>
-              <div class="page-acc-body [&>p]:mb-5">
-                <p>The kit only works as the site's only visual system, so restyling is mostly removing. The agent maps each piece of your pages to a kit component, and shows you the map before it changes anything:</p>
-                <pre class="pre--wrap mb-5"><code>{restylePrompt}</code></pre>
-                <p>It commits after each kind of page, keeps your copy, URLs and features, and asks where content and a rule disagree. The site doesn't have to use Astro or Tailwind.</p>
-              </div>
-            </details>
+            <PageAccordion title="Restyling a site you already have?" status="It looks first, then changes one kind of page at a time" id="restyle" class="[&_.page-acc-body>p]:mb-5">
+              <p>The kit only works as the site's only visual system, so restyling is mostly removing. The agent maps each piece of your pages to a kit component, and shows you the map before it changes anything:</p>
+              <pre class="pre--wrap mb-5"><code>{restylePrompt}</code></pre>
+              <p>It commits after each kind of page, keeps your copy, URLs and features, and asks where content and a rule disagree. The site doesn't have to use Astro or Tailwind.</p>
+            </PageAccordion>
           </div>
         </li>
         <li class="min-w-0">
           <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={3} class="text-xl" />Give the site its own notes</h3>
           <div class="min-w-0 sm:pl-[var(--step-inset)] [&>p]:mb-5">
             <p>An <code>AGENTS.md</code> at the top of the project tells the next agent the rules without being told. The prompt above asks for one; for a restyled site, start from this.</p>
-            <details class="page-acc">
-              <summary>
-                <span>
-                  <span class="page-acc-title">A starting AGENTS.md</span>
-                  <span class="page-acc-status">Points at the kit's docs, and grows with your notes</span>
-                </span>
-                <span class="acc-icon" aria-hidden="true"><i></i><i></i></span>
-              </summary>
-              <div class="page-acc-body [&>p]:mb-5">
-                <pre class="pre--wrap mb-5"><code set:html={highlightMd(siteAgents)} /></pre>
-                <p>For Claude Code, add a <code>CLAUDE.md</code> beside it that only says <code>@AGENTS.md</code>.</p>
-              </div>
-            </details>
+            <PageAccordion title="A starting AGENTS.md" status="Points at the kit's docs, and grows with your notes" class="[&_.page-acc-body>p]:mb-5">
+              <pre class="pre--wrap mb-5"><code set:html={highlightMd(siteAgents)} /></pre>
+              <p>For Claude Code, add a <code>CLAUDE.md</code> beside it that only says <code>@AGENTS.md</code>.</p>
+            </PageAccordion>
           </div>
         </li>
         <li class="min-w-0">
@@ -120,31 +103,13 @@ Start with the survey, and show me the map of our pages to kit components before
     <section class="rule-thick mb-16 pt-8" aria-labelledby="agents-how">
       <h2 class="h2 mb-6" id="agents-how">How the agent finds the rules</h2>
       <div class="grid gap-6">
-        <details class="page-acc">
-          <summary>
-            <span>
-              <span class="page-acc-title">In your project</span>
-              <span class="page-acc-status">USING.md, in the npm package</span>
-            </span>
-            <span class="acc-icon" aria-hidden="true"><i></i><i></i></span>
-          </summary>
-          <div class="page-acc-body [&>p]:mb-5">
-            <p>Coding agents such as Claude Code, Codex and Cursor read an <code>AGENTS.md</code> (or <code>CLAUDE.md</code>) before they start. The kit's own is for changing the kit. Building or restyling a site is in <code>USING.md</code>, which comes with the package in <code>node_modules/@agentic-design-kits/swiss-minimal/</code>.</p>
-            <p>It lists the steps for each job and the files to read first: <a class="link" href={doc('DESIGN.md')}>DESIGN.md</a> for the rules, <a class="link" href={doc('COMPONENTS.md')}>COMPONENTS.md</a> for each component's markup and <a class="link" href={doc('tokens.json')}>tokens.json</a> for every color and size. Read it yourself: <a class="link" href={doc('USING.md')}>USING.md on GitHub</a>.</p>
-          </div>
-        </details>
-        <details class="page-acc">
-          <summary>
-            <span>
-              <span class="page-acc-title">On the web</span>
-              <span class="page-acc-status">/llms.txt, a plain-text index of the docs</span>
-            </span>
-            <span class="acc-icon" aria-hidden="true"><i></i><i></i></span>
-          </summary>
-          <div class="page-acc-body [&>p]:mb-5">
-            <p>An agent that reads this site instead of the repository can start at <a class="link" href="/llms.txt">/llms.txt</a>. In the <a class="link" href="https://llmstxt.org/">llms.txt</a> format, it says what the kit is and links to the same docs as plain Markdown, plus the pages of this demo.</p>
-          </div>
-        </details>
+        <PageAccordion title="In your project" status="USING.md, in the npm package" class="[&_.page-acc-body>p]:mb-5">
+          <p>Coding agents such as Claude Code, Codex and Cursor read an <code>AGENTS.md</code> (or <code>CLAUDE.md</code>) before they start. The kit's own is for changing the kit. Building or restyling a site is in <code>USING.md</code>, which comes with the package in <code>node_modules/@agentic-design-kits/swiss-minimal/</code>.</p>
+          <p>It lists the steps for each job and the files to read first: <a class="link" href={doc('DESIGN.md')}>DESIGN.md</a> for the rules, <a class="link" href={doc('COMPONENTS.md')}>COMPONENTS.md</a> for each component's markup and <a class="link" href={doc('tokens.json')}>tokens.json</a> for every color and size. Read it yourself: <a class="link" href={doc('USING.md')}>USING.md on GitHub</a>.</p>
+        </PageAccordion>
+        <PageAccordion title="On the web" status="/llms.txt, a plain-text index of the docs" class="[&_.page-acc-body>p]:mb-5">
+          <p>An agent that reads this site instead of the repository can start at <a class="link" href="/llms.txt">/llms.txt</a>. In the <a class="link" href="https://llmstxt.org/">llms.txt</a> format, it says what the kit is and links to the same docs as plain Markdown, plus the pages of this demo.</p>
+        </PageAccordion>
       </div>
     </section>
 

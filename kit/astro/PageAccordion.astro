@@ -1,0 +1,44 @@
+---
+// An accordion on the page itself (PageAccordion in COMPONENTS.md): a heading, a line under it,
+// and what it folds away in the default slot. A link to its id opens it, and "Copy link" inside
+// copies that link (kit/page-acc.js):
+//   <PageAccordion title="Delivery times" status="By country">…</PageAccordion>   → #delivery-times
+interface Props {
+  title: string;
+  /**
+   * The line under the title. For one that a script updates, use the slot:
+   * <span slot="status" data-filter-status>All items</span>
+   */
+  status?: string;
+  /**
+   * What a link to it ends in. Made from `title`, so pass one when the title may change later
+   * (links people have shared keep working), or when two on a page have the same title.
+   */
+  id?: string;
+  /** Start open. */
+  open?: boolean;
+  /** `false` leaves out the "Copy link" button, e.g. for a row of filters. Links still open it. */
+  copyLink?: boolean;
+  class?: string;
+}
+const { title, status, open, copyLink = true, class: className } = Astro.props;
+const { id = title.toLowerCase().replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') } = Astro.props;
+---
+
+<details class:list={['page-acc', className]} id={id} open={open}>
+  <summary>
+    <span>
+      <span class="page-acc-title">{title}</span>
+      {(status || Astro.slots.has('status')) && <span class="page-acc-status"><slot name="status">{status}</slot></span>}
+    </span>
+    <span class="acc-icon" aria-hidden="true"><i></i><i></i></span>
+  </summary>
+  <div class="page-acc-body">
+    <slot />
+    {copyLink && <button type="button" class="page-acc-copy" data-copy-accordion aria-label={`Copy link: ${title}`}>Copy link</button>}
+  </div>
+</details>
+
+<script>
+  import '../page-acc.js';
+</script>

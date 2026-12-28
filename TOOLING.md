@@ -201,6 +201,7 @@ What the automated tests can't see. Run through it in a real browser at about 37
 - [ ] Favorites: the star never opens its row; the Favorites filter shows only starred items.
 - [ ] Jump: scroll the current item away (or filter it out) and the triangle in the bottom bar brings it back and focuses it.
 - [ ] Accordions: only one open per level; nested level works; plus becomes minus.
+- [ ] Page accordions: a link that ends in its `#id` arrives with it open and its heading clear of the top bar; Copy link copies that link and says so.
 - [ ] Current page is underlined in the accent in the menu.
 - [ ] Swiss Minimal only: with `data-accent="azure"`, every accent mark turns azure in light and dark, and nothing else changes. (Verdigris has one palette.)
 - [ ] Theme toggle switches and remembers; reloading in dark shows no flash of light.

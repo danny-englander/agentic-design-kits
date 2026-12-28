@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Row from '@agentic-design-kits/swiss-minimal/astro/Row.astro';
 import Section from '@agentic-design-kits/swiss-minimal/astro/Section.astro';
+import PageAccordion from '@agentic-design-kits/swiss-minimal/astro/PageAccordion.astro';
 import PageTitle from '@agentic-design-kits/swiss-minimal/astro/PageTitle.astro';
 import { categories, work } from '../../data/work';
 
@@ -18,15 +19,9 @@ const count = (id: string) => work.filter((w) => w.category === id).length;
 <SiteLayout title="Work" description="A sample list of work built with Swiss Minimal: filter chips, favorites and numbered rows." bottomBar>
   <PageTitle title="All work" tone="bar" />
 
-  <details class="page-acc mb-10">
-    <summary>
-      <span>
-        <span class="page-acc-title">Filter by category</span>
-        <span class="page-acc-status" data-filter-status>All items</span>
-      </span>
-      <span class="acc-icon" aria-hidden="true"><i></i><i></i></span>
-    </summary>
-    <div class="page-acc-body chip-group" role="group" aria-label="Category">
+  <PageAccordion title="Filter by category" copyLink={false} class="mb-10">
+    <span slot="status" data-filter-status>All items</span>
+    <div class="chip-group" role="group" aria-label="Category">
       <button type="button" class="chip" data-filter="all" aria-pressed="true">
         All <span class="chip-count">{work.length}</span>
       </button>
@@ -42,7 +37,7 @@ const count = (id: string) => work.filter((w) => w.category === id).length;
         ))
       }
     </div>
-  </details>
+  </PageAccordion>
   <p class="-mt-4 mb-10 max-w-md" data-favorites-empty hidden>
     No favorites yet. Choose All, then tap the star next to an item to add it here.
   </p>

@@ -412,8 +412,26 @@ A star in a list row that saves the item as a favorite on this device: an outlin
 
 An accordion on the page itself (not in the panel), built on native `<details>`: a semibold `accent-text` heading, a `muted` status line saying what is chosen, and a plus that becomes a minus.
 
-**Markup.** `<details class="page-acc"><summary><span><span class="page-acc-title">…</span><span class="page-acc-status">…</span></span><span class="acc-icon" aria-hidden="true"><i></i><i></i></span></summary><div class="page-acc-body">…</div></details>`. Max width 36rem.
+**Markup.**
 
+```html
+<details class="page-acc" id="delivery-times">
+  <summary>
+    <span><span class="page-acc-title">Delivery times</span><span class="page-acc-status">By country</span></span>
+    <span class="acc-icon" aria-hidden="true"><i></i><i></i></span>
+  </summary>
+  <div class="page-acc-body">
+    …
+    <button type="button" class="page-acc-copy" data-copy-accordion aria-label="Copy link: Delivery times">Copy link</button>
+  </div>
+</details>
+```
+
+Load `kit/page-acc.js`. In Astro, `<PageAccordion title="Delivery times" status="By country">…</PageAccordion>` writes all of this and loads the script. For a status line that a script updates, use the slot: `<span slot="status" data-filter-status>All items</span>`. Max width 36rem.
+
+- **A link to its `id` opens it:** `/help/#delivery-times`, from another page, the same page or the address bar. So does a link to anything inside it. Without the script, the link still scrolls there, but the accordion stays closed.
+- **Give every one an `id`.** `PageAccordion` makes it from the title. Pass your own `id` when the title may change, so links people have shared keep working, or when two on a page have the same title.
+- **"Copy link" is the last thing in the body,** so visitors and editors can get the link without looking in the page's code. It answers in place ("Link copied"), with no toast. Leave it out of a row of filters (`copyLink={false}`): nobody shares a closed set of chips.
 - Folded by default, so a filter row doesn't take a third of a phone screen.
 - Keep the status line current, so a folded, filtered list never looks broken.
 - No rule above it: the section below already starts with a 2px rule.
