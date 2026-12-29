@@ -9,7 +9,7 @@ export const features: Feature[] = [
   {
     date: '2026-12-29',
     title: 'A top bar that fits small phones',
-    body: 'On the narrowest phones, or with larger text in the browser, the top bar’s buttons no longer push the page sideways. Its mark stays square, and the open menu’s tabs stay clear of the bar.',
+    body: 'Pages no longer slide sideways on a phone when the menu has something new to show, on the narrowest screens, or with larger text in the browser. Its mark stays square, and the open menu’s tabs stay clear of the bar.',
   },
   {
     date: '2026-12-28',
