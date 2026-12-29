@@ -145,7 +145,7 @@ export const features: Feature[] = [
   {
     date: '2026-12-01',
     title: 'Kernel Mono',
-    body: 'A new theme on the Swiss Minimal kit: everything in Martian Mono, headings at its widest, black and white with one yellow, a slab of color for the hero and the open menu, and a set of line icons. Nothing is set in all caps.',
+    body: 'A new theme on the Swiss Minimal kit: everything in Martian Mono, headings at its widest, black and white pages with yellow buttons and headings, a slab of color for the hero and the open menu, and a set of line icons. Nothing is set in all caps.',
     details: [
       'In the dark theme yellow is the voice: text, icons, the focus ring and whole slabs. In the light theme it only ever sits on black.',
       'Icon tiles on the home page, and square icon buttons in the top bar, the theme toggle among them.',

@@ -5,7 +5,7 @@ summary: Kernel Mono sets everything in Martian Mono, headings and code included
 tags: [Type]
 ---
 
-Most kits pair a text face with a monospace for code. Kernel Mono has one family: [Martian Mono](https://github.com/evilmartians/mono), under the SIL Open Font License. Headings, body text, labels and code all sit in the same grid of equal cells.
+Most kits pair a text face with a monospace font for code. Kernel Mono has one family: [Martian Mono](https://github.com/evilmartians/mono), under the SIL Open Font License. Headings, body text, labels and code all sit in the same grid of equal cells.
 
 With one family, three things tell the levels apart:
 

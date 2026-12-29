@@ -36,7 +36,7 @@ const active = 2;
 // The same three steps as "Get started" on the Agentic Driven Development page.
 const steps = [
   { title: 'Install the skill', meta: 'Once, in any agent that takes skills' },
-  { title: 'Describe your site', meta: 'In plain words, the way you would to a designer' },
+  { title: 'Describe your application', meta: 'In plain words, the way you would to a designer' },
   { title: 'Check the result', meta: 'With the kit’s check, then on a phone and a desktop, in light and dark modes' },
 ];
 
@@ -59,7 +59,7 @@ const cards = [featured, ...rest].filter((post) => post !== undefined).slice(0, 
     label="Design kit 03"
     title="Kernel"
     mark="Mono"
-    lead="A design kit your AI agent can implement: one monospace, black and white, one yellow, and icons that carry the way."
+    lead="A design kit your AI agent can implement. A monospace font gives it a geeky look. Pages are black and white, and yellow draws your eye to the buttons and headings."
   >
     <HeroArt slot="art" />
   </SlabHero>
@@ -88,7 +88,7 @@ const cards = [featured, ...rest].filter((post) => post !== undefined).slice(0, 
     <h2 class="h2 pb-6" id="prompt">Use it with your agent</h2>
     <p class="mb-5 max-w-2xl">Install the skill once, in Claude Code, Cursor or any agent that takes skills:</p>
     <pre class="pre--bar pre--wrap mb-8"><code><Command cmd={skillCommand} /></code></pre>
-    <p class="mb-5 max-w-2xl">Then describe your site to the agent. Start from this prompt, and change the pages to suit:</p>
+    <p class="mb-5 max-w-2xl">Then describe your application to the agent. Start from this prompt, and change the pages to suit:</p>
     <pre class="pre--wrap mb-5"><code data-prompt><Prompt text={newSitePrompt} /></code></pre>
     <button type="button" class="btn" data-copy-prompt>Copy prompt</button>
     <h3 class="h3 mt-12 mb-3">Keep prompting in plain words</h3>

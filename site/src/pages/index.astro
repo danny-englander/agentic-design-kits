@@ -252,7 +252,7 @@ const share = {
         </div>
       </li>
       <li class="min-w-0">
-        <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={2} class="text-xl" />Describe your site</h3>
+        <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={2} class="text-xl" />Describe your application</h3>
         <div class="min-w-0 sm:pl-[var(--step-inset)]">
           <p class="mb-5 max-w-2xl">
             Copy the prompt into Claude Code, Cursor or another coding agent, and change the pages to
@@ -345,7 +345,7 @@ const share = {
     timer = window.setTimeout(() => delete toast.dataset.show, 4000);
   };
 
-  // Copy prompt, under "Describe your site": puts that kit's prompt on the clipboard, and says so.
+  // Copy prompt, under "Describe your application": puts that kit's prompt on the clipboard, and says so.
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-prompt]')) {
     button.addEventListener('click', async () => {
       const prompt = document.querySelector(`[data-prompt="${button.dataset.copyPrompt}"]`)?.textContent ?? '';

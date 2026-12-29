@@ -143,9 +143,9 @@ export const features: Feature[] = [
   {
     date: '2026-12-01',
     title: 'The home page shows how to prompt your agent',
-    body: 'The home page now follows the same three steps as Agentic Driven Development: install the skill, describe your site, check the result. “Use it with your agent” starts with the command that installs the skill, then the prompt to copy, then “Keep prompting in plain words”: four example prompts, beside the components the agent builds for each.',
+    body: 'The home page now follows the same three steps as Agentic Driven Development: install the skill, describe your application, check the result. “Use it with your agent” starts with the command that installs the skill, then the prompt to copy, then “Keep prompting in plain words”: four example prompts, beside the components the agent builds for each.',
     details: [
-      'On Agentic Driven Development, the second step is now “Describe your site”, and the table of example prompts is headed “Prompt your agent in plain words”, with “You prompt” over its first column.',
+      'On Agentic Driven Development, the second step is now “Describe your application”, and the table of example prompts is headed “Prompt your agent in plain words”, with “You prompt” over its first column.',
       'The home page links straight to “Restyling a site you already have?” on Agentic Driven Development, at /agentic-driven-development/#restyle.',
     ],
   },
