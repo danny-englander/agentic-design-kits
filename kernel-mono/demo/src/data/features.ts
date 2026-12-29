@@ -16,7 +16,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'Pages that turn in place',
     body: 'The pages of a long list, such as a blog’s, can now turn without a reload, gliding back up to the top of the list. The Back button returns to where you were.',
     details: [
@@ -25,7 +25,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'Blog URL slugs match their titles',
     body: 'The URL slug of a blog post is now its full title: “Yellow on black, never on white” is at `/blog/yellow-on-black-never-on-white/`. The old, shorter URLs still work and lead to the new ones.',
     details: [
@@ -33,7 +33,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'Info tips',
     body: 'A new component puts a circled “i” beside a word or a label. Tap it on a phone, rest the mouse on it or tab to it, and it shows a short message. Try it under Feedback on the Components page.',
     details: [
@@ -41,7 +41,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'A banner for announcements',
     body: 'A new component shows one short message, with an optional link, right under the top bar. Close it and it stays closed, until the message changes. The Components page has one at the top.',
     details: [
@@ -49,7 +49,7 @@ export const features: Feature[] = [
     ],
   },
   {
-    date: '2026-12-26',
+    date: '2026-12-28',
     title: 'Big titles no longer run into themselves',
     body: 'A title on two or more lines has more room between them. Before, the tail of a “y” could touch the dot of an “i” on the line below.',
     details: [
