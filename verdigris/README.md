@@ -47,7 +47,7 @@ npm run dev
 
 ## Test the demo
 
-Builds the demo and scans every page, the menu tabs and the drawer for WCAG 2.1 AA problems in light and dark. See [`TOOLING.md`](../TOOLING.md).
+Builds the demo and scans every page, the menu tabs and the drawer for WCAG 2.1 AA problems in light and dark modes. See [`TOOLING.md`](../TOOLING.md).
 
 ```bash
 cd demo

@@ -9,7 +9,7 @@ This file is the index of what the npm package holds (`node_modules/@agentic-des
 - [USING.md](USING.md): Start here. The steps for starting a new site with the kit, and for restyling an existing site.
 - [DESIGN.md](DESIGN.md): The rules: color, type, layout, iconography, images, motion, accessibility, the Tailwind setup and the "Do not" list.
 - [COMPONENTS.md](COMPONENTS.md): Markup, behavior and do's and don'ts for each component. Read the parts you will use.
-- [tokens.json](tokens.json): Every token value, light and dark, with a note on what each is for. If the stylesheets disagree, tokens.json wins.
+- [tokens.json](tokens.json): Every token value, for light and dark modes, with a note on what each is for. If the stylesheets disagree, tokens.json wins.
 - [TOOLING.md](../swiss-minimal/TOOLING.md): In Swiss Minimal's package, and serves every kit: accessibility tests with Playwright and axe to copy into a site, and a manual checklist.
 
 ## Kit

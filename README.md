@@ -41,7 +41,7 @@ Each kit has the same parts, written so that an agent can read them and a person
 - **`skills/`:** each kit as an agent skill (`skills/swiss-minimal/`, `skills/verdigris/`, `skills/kernel-mono/`), installed with `npx skills add danny-englander/agentic-design-kits --skill <name>`. A skill only points an agent at the docs in the installed package.
 - **`llms.txt`:** the index of the npm package's files for AI agents. Packing fails if it names a file the package lacks. (Each demo site serves its own `llms.txt`, from `demo/public/`.)
 - **`AGENTS.md`** (also `CLAUDE.md`): notes for AI agents on working on the kit itself.
-- **`tokens.json`:** every token value, light and dark, with a note on what each is for. `npm run tokens` writes `kit/theme.css`'s token block from it.
+- **`tokens.json`:** every token value, for light and dark modes, with a note on what each is for. `npm run tokens` writes `kit/theme.css`'s token block from it.
 - **`kit/`:** the CSS (plain, with a Tailwind v4 entry point), a few small plain scripts and the Astro components.
 - **`fonts/`:** the kit's typeface.
 - **`demo/`:** a small Astro site that uses every component, and the tests that scan it.
@@ -135,7 +135,7 @@ For Verdigris and Kernel Mono, the same in `verdigris/demo` and `kernel-mono/dem
 
 ## Test a demo
 
-Builds the demo and scans every page, the menu tabs and the drawer for WCAG 2.1 AA problems in light and dark, plus behavior tests. See [`TOOLING.md`](TOOLING.md).
+Builds the demo and scans every page, the menu tabs and the drawer for WCAG 2.1 AA problems in light and dark modes, plus behavior tests. See [`TOOLING.md`](TOOLING.md).
 
 ```bash
 cd demo
