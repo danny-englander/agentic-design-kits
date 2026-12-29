@@ -451,6 +451,7 @@ html[data-drawer-open] .topbar { --tb-bg: var(--bar); --tb-fg: var(--bar-ink); }
   display: inline-flex; align-items: center; height: 2rem; padding: 0 0.75rem;
   font-size: var(--size-100); font-weight: var(--weight-medium); letter-spacing: var(--label-tracking-wide); text-transform: var(--label-case);
 }
+@media (max-width: 21.9rem) { .topbar-btn--text { padding: 0 0.5rem; } }  /* at 320px, room for the site's name and every button */
 /* Every label shares one cell, so a button that swaps "Dark" and "Light" is always as wide as the longer one. */
 .label-stack { display: inline-grid; }
 .label-stack > * { grid-area: 1 / 1; text-align: center; }
