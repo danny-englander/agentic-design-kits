@@ -109,8 +109,8 @@ const share = {
   <Hero lead={lead}>
     <Fragment slot="title">Agentic<br />Design<br />Kits</Fragment>
     <p class="hero-lead mt-4">
-      Agentic Driven Develop&shy;ment: a set of rules an agent follows combined with your prompts to
-      create beautiful bespoke UIs and websites.
+      Agentic Driven Develop&shy;ment: you say what you want, and your agent builds it by the kit’s
+      rules. The result is a beautiful, bespoke UI or website.
     </p>
     <div class="btn-group mt-8">
       <a class="btn no-underline" href="#kits">See the kits</a>
@@ -121,7 +121,8 @@ const share = {
   <section class="rule-thick mb-16 pt-8" aria-labelledby="kits">
     <h2 class="h2 mb-3" id="kits">The kits</h2>
     <p class="mb-10 max-w-2xl">
-      Each one comes with light and dark modes, following the visitor’s system setting or a toggle.
+      Every kit comes in light and dark. It follows your visitor’s system setting, and they can switch
+      with a toggle.
     </p>
     {/* The kit's CardGrid markup, by hand: a card opens with its kit's mark in place of a number,
         so it is one column, and its colors sit above the button. As in CardGrid, the button is the
@@ -230,8 +231,8 @@ const share = {
         <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={1} class="text-xl" />Install a kit</h3>
         <div class="min-w-0 sm:pl-[var(--step-inset)]">
           <p class="mb-5 max-w-2xl">
-            The package brings the kit and its docs. The skill points your agent at them, so it reads
-            the rules by itself when a task calls for the kit. Requires Node 24 or later.
+            The package gives you the kit and its docs. The skill tells your agent where they are, so
+            it reads the rules on its own when a task calls for the kit. You’ll need Node 24 or later.
           </p>
           {
             kits.map((kit) => (
@@ -285,12 +286,12 @@ const share = {
         <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={3} class="text-xl" />Check the result</h3>
         <div class="min-w-0 sm:pl-[var(--step-inset)]">
           <p class="max-w-2xl">
-            Building isn't passing. Have your agent run the kit's check first:
+            A finished build isn’t a finished site. Have your agent run the kit's check first:
             <code>npx swiss-minimal-check</code> (or <code>verdigris-check</code>,
-            <code>kernel-mono-check</code>) reads the site against the rules and lists each break to
-            fix. Then look at each page on a phone and a desktop, in light and dark, against the "Do
-            not" list in the kit's DESIGN.md. The kit's accessibility tests find low contrast and
-            missing labels.
+            <code>kernel-mono-check</code>) reads the site against the rules and lists anything to
+            fix. Then look at each page yourself, on a phone and a desktop, in light and dark, with
+            the "Do not" list in the kit's DESIGN.md beside you. The kit's accessibility tests catch
+            low contrast and missing labels.
           </p>
         </div>
       </li>
