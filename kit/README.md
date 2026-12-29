@@ -4,7 +4,7 @@
 
 # Swiss Minimal Design Kit
 
-A design kit your AI agent can implement, in plain CSS for any web stack. Swiss / Bauhaus: type-led, flat color, thick rules, one typeface.
+A design kit your AI agent can implement, in plain CSS for any web stack. It's Swiss and Bauhaus design at its plainest: bold type, flat color, thick lines and one typeface, Overused Grotesk.
 
 The kit is a stylesheet and a few small vanilla scripts, for any site that serves HTML. Astro components and a Tailwind v4 entry point come with it, as optional extras.
 

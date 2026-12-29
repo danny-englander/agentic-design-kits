@@ -1,6 +1,6 @@
 # Kernel Mono components
 
-Markup and rules for each component. Kernel Mono uses Swiss Minimal's components as they are: their classes live in Swiss Minimal's `theme.css`, and `kit/kernel-mono.css` sets the type, colors and sizes through tokens (14px floor; 400, 600 and 800; every big heading at width 112.5%; no capitals anywhere). Where a note below gives a size, read it as that token's role; the values are in `tokens.json`. Kernel Mono's own parts are in the sections at the end: Slab, SlabHero, Tiles, Mark, SiteMark and Terminal. A Tailwind site loads everything through `@agentic-design-kits/kernel-mono/tailwind.css`. Where these notes name a shared file as `kit/panel.js` or `kit/astro/Hero.astro`, it is Swiss Minimal's, and a site imports it as `@agentic-design-kits/kernel-mono/panel.js` or `@agentic-design-kits/kernel-mono/astro/Hero.astro`. Add Tailwind utilities beside a kit class for layout and spacing (`class="field mb-7"`); the utility wins.
+Markup and rules for each component. Kernel Mono uses Swiss Minimal's components as they are: their classes live in Swiss Minimal's `theme.css`, and `kit/kernel-mono.css` sets the type, colors and sizes through tokens (14px floor; 400, 600 and 800; every big heading at width 112.5%; no all-caps text). Where a note below gives a size, read it as that token's role; the values are in `tokens.json`. Kernel Mono's own parts are in the sections at the end: Slab, SlabHero, Tiles, Mark, SiteMark and Terminal. A Tailwind site loads everything through `@agentic-design-kits/kernel-mono/tailwind.css`. Where these notes name a shared file as `kit/panel.js` or `kit/astro/Hero.astro`, it is Swiss Minimal's, and a site imports it as `@agentic-design-kits/kernel-mono/panel.js` or `@agentic-design-kits/kernel-mono/astro/Hero.astro`. Add Tailwind utilities beside a kit class for layout and spacing (`class="field mb-7"`); the utility wins.
 
 ## TopBar
 
@@ -215,7 +215,7 @@ Numbered tabs across the top of the slide-down panel ("01 Menu  02 Contact  03 C
 
 `kit/panel.js` finds the tabs and runs them. In Astro, pass `panelTabs={[{ id: 'menu', label: 'Menu' }, …]}` to `BaseLayout` (or `tabs` to `MenuPanel`) and put each tab's content in the slot named after its id (`<form slot="contact">`). The menu `items` sit at the top of the first tab. A layout of your own that passes its slots on to one of these can give a tab its content as `html` instead (`{ id, label, html: await Astro.slots.render(id) }`); a filled slot wins over it.
 
-- **Labels are title case,** as you write them: the tabs set no capitals, at 1rem, weight 500.
+- **Labels are title case,** as you write them: the tabs don't turn them into all caps. They are 1rem, weight 500.
 - **Every tab is a Tab stop**, and Enter or Space opens it (they are real buttons). The arrow keys, Home and End also move between them. With three to five tabs, a keyboard user never has to discover the arrows.
 - **Each tab deep-links.** `#contact` in the URL opens the panel on Contact, the URL shows the open tab, and Back closes the panel. A plain `<a href="#contact">` anywhere on the page opens it. So no element on the page may use a tab's id.
 - On open, focus goes to the open tab, retried for a moment because Reduce Motion can refuse the first `focus()`. A link to another tab inside the open panel moves focus to that tab too, since the link hides with the tab it was in.
@@ -870,7 +870,7 @@ A block of code, commands or program output in Martian Mono, the text's own fami
 
 ## Ellipse
 
-An oval badge: a short lowercase word inside a thin oval rule. Kernel Mono has no capitals, so it never holds a country code.
+An oval badge: a short lowercase word inside a thin oval rule. Kernel Mono sets nothing in all caps, so it never holds a country code.
 
 **Markup.** `<span class="ellipse" title="New this week"><span aria-hidden="true">new</span><span class="sr-only">New this week</span></span>`. In Astro, `<Ellipse code="new" label="New this week" />`; add `solid` for the filled version, and `accent` to draw either one in the accent (`.ellipse--accent`).
 

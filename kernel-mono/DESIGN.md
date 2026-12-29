@@ -41,7 +41,7 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
 - **One color, on black.** Yellow (`#f7d117`) is the only color. In dark it is the voice: text, icons, the focus ring; whole slabs take a deeper gold (`#cfac00`). In light it only ever sits on black. See Color.
 - **The slab.** A block of solid color carries the home page's title, a page title on a block and the open menu. Black in light, gold in dark, with one word on a block of its colors reversed.
 - **Icons beside words.** Line icons carry the look: tiles, the top bar, metadata. They never carry the meaning alone. See Iconography.
-- **No capitals.** No all-caps text and no small caps, anywhere. See Content and voice.
+- **No all caps.** No all-caps text and no small caps, anywhere. See Content and voice.
 - **Flat.** No shadows, gradients or glass. The kit's eight round marks stay.
 
 ## Content and voice
@@ -167,7 +167,7 @@ Photos, artwork, screenshots and product shots are welcome. The test is whether 
 - When a control is about to disappear with focus on it (a removed row, an arrow that hides once used), move focus to the next sensible place first.
 - Remember things in localStorage only as a convenience: wrap every read and write, and make the page work the same without it.
 - Text at 14px or more, contrast 4.5:1 or better in both themes.
-- No capitals, as a rule of the kit. The stylesheet never uppercases (`--label-case` is `none`, and Tailwind's `uppercase` utility is not generated), so a site only breaks the rule in its own CSS or by typing capitals. `USING.md` has a test to copy that fails on uppercase or small caps in a site's built CSS.
+- No all caps, as a rule of the kit. The stylesheet never uppercases (`--label-case` is `none`, and Tailwind's `uppercase` utility is not generated), so a site only breaks the rule in its own CSS or by typing in all caps. `USING.md` has a test to copy that fails on uppercase or small caps in a site's built CSS.
 
 ## Components
 

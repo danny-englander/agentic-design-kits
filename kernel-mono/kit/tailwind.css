@@ -9,7 +9,7 @@
 @import "@agentic-design-kits/swiss-minimal/tailwind.css";
 @import "./fonts.css" layer(components);
 @import "./kernel-mono.css" layer(components);
-@source not inline("uppercase");   /* no capitals in Kernel Mono: the utility is never generated */
+@source not inline("uppercase");   /* no all caps in Kernel Mono: the utility is never generated */
 
 /* Kernel Mono's own components. Tailwind does not look inside node_modules by itself. */
 @source "./astro";

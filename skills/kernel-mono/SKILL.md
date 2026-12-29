@@ -30,7 +30,7 @@ Paths are inside `node_modules/@agentic-design-kits/kernel-mono/` unless they sa
 
 - In Astro, import everything from `@agentic-design-kits/kernel-mono` (`/tailwind.css`, `/astro/Hero.astro`, `/types`). A site on any other stack links the kit's stylesheets and scripts and copies each component's markup from `COMPONENTS.md`, as `USING.md` says. Never edit files in `node_modules`.
 - Use the kit's classes and token utilities. Never add a color, a typeface, a shadow or a radius the kit does not have.
-- No capitals anywhere on a page, and no text under 14px. One family, Martian Mono, for text and code alike.
+- No all-caps text on a page, and no text under 14px. One family, Martian Mono, for text and code alike.
 - Yellow never sits on white: in the light theme it appears only on black (the slab, the primary button). See Color in `DESIGN.md`.
 - Icons go beside words, never in their place. Use `Mark.astro`'s line icons; an icon-only control needs a verb-first `aria-label`. See Iconography in `DESIGN.md`.
 - When the kit has no component for something, build it from the rules in `DESIGN.md`. When a rule and the request conflict, say so before going on.

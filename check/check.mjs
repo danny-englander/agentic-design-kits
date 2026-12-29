@@ -202,7 +202,7 @@ function rulesFor(kit) {
     },
     kit.caps === 'none' && {
       id: 'capitals', level: 'FAIL', files: ALL,
-      says: 'No capitals: no uppercase, no small caps.',
+      says: 'No all caps: no uppercase, no small caps.',
       test: (l) =>
         first(l, /text-transform\s*:\s*uppercase|font-variant(?:-caps)?\s*:\s*(?:all-)?small-caps|["'](?:smcp|c2sc)["']/) ??
         first(classText(l), /(?<![\w-])(?:[a-z0-9-]+:)*uppercase(?![\w-])/),
@@ -239,7 +239,7 @@ function rulesFor(kit) {
     // --- Content and voice
     {
       id: 'long-caps', level: 'WARN', files: PROSE,
-      says: kit.caps === 'none' ? 'No capitals typed into text. Real acronyms in running text, like "AI", are fine.' : 'All caps only for one or two words. Anything longer is sentence case.',
+      says: kit.caps === 'none' ? 'No all caps typed into text. Real acronyms in running text, like "AI", are fine.' : 'All caps only for one or two words. Anything longer is sentence case.',
       test: (l, ctx) =>
         ctx.inCode ? null : first(textOf(l), kit.caps === 'none' ? /\b[A-Z]{3,}(?:\s+[A-Z]{3,})+\b/ : /\b[A-Z][A-Z'’]+(?:\s+[A-Z][A-Z'’]+){2,}\b/),
     },

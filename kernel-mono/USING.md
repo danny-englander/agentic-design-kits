@@ -105,7 +105,7 @@ Everything these steps need is in the package or written out below; nothing has 
     - Build pages on BaseLayout, and open each with a Hero or a PageTitle.
     - Page layout is Tailwind utilities; components are kit classes.
     - Colors only through the token utilities, never Tailwind's palette.
-    - No capitals anywhere, and no text under 14px. Yellow never on white.
+    - No all-caps text, and no text under 14px. Yellow never on white.
     - Don't edit the kit in node_modules/. A fix belongs in the kit's repository.
     - Before calling a change done: npx kernel-mono-check, npx astro check, npm run build
       and npm test.

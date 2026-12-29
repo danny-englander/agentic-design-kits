@@ -6,7 +6,7 @@
 
 # Kernel Mono Design Kit
 
-A design kit your AI agent can implement, in plain CSS for any web stack: Swiss Minimal's strict grid, set in one monospace, Martian Mono, in black, white and one yellow, with slabs of color and line icons. No capitals anywhere, for accessibility.
+A design kit your AI agent can implement, in plain CSS for any web stack. It takes the Swiss modular grid and sets it in Martian Mono, an open-source (OFL) monospace font, for a geeky look. Black, white and yellow lead the way, with slabs of color and line icons. Nothing is set in all caps, so it's easier to read.
 
 The kit is stylesheets and a few small vanilla scripts, for any site that serves HTML. Astro components and a Tailwind v4 entry point come with it, as optional extras.
 

@@ -6,7 +6,7 @@
 
 # Verdigris Design Kit
 
-A design kit your AI agent can implement, in plain CSS for any web stack: Swiss Minimal's strict grid, set in Cormorant, in verdigris and copper, with ornament that earns its place. No capitals anywhere, for accessibility.
+A design kit your AI agent can implement, in plain CSS for any web stack. It's the Swiss modular grid with an old-world feel. Cormorant, an elegant open-source serif, is paired with copper green, warm copper and just enough ornament. Nothing is set in all caps, so it's easier to read.
 
 The kit is stylesheets and a few small vanilla scripts, for any site that serves HTML. Astro components and a Tailwind v4 entry point come with it, as optional extras.
 

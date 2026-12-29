@@ -41,7 +41,7 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
 - **Scotch rule, thin rule.** A scotch rule (thick and thin, read as one) starts each section. Rows are separated by a 1px `rule`, with none after the last one.
 - **One grid.** Section headings, list rows and descriptions share the same columns.
 - **Two metals.** `accent` (verdigris) marks the one thing that matters on a screen. Copper is for headings, labels and ornament, and never marks an action.
-- **No capitals.** No all-caps text and no small caps, anywhere. See Content and voice.
+- **No all caps.** No all-caps text and no small caps, anywhere. See Content and voice.
 - **Flat.** No shadows, gradients or glass in the interface. The kit's eight round marks stay, and the rosette is line art, not a surface.
 
 ## Content and voice
@@ -145,7 +145,7 @@ Cormorant has many optional glyphs. Verdigris already sets these: `kern`, `liga`
 
 - **Ligatures stay in display text.** A ligature can confuse a screen reader, and copy and paste, when it stands for more than one letter.
 - **The italic has fewer.** It has no `ss15`, `cv06` or `cv07`, and adds `cv03`, `cv04`, `ss07` and `ss08` of its own.
-- **Never used:** `smcp`, `c2sc` and `ss05` (small caps, all small caps, unicase), as Verdigris has no capitals. `ss06` and `ss12` change only small caps. `ss09`, `ss10` and `ss14` change Cyrillic only.
+- **Never used:** `smcp`, `c2sc` and `ss05` (small caps, all small caps, unicase), as Verdigris sets nothing in all caps. `ss06` and `ss12` change only small caps. `ss09`, `ss10` and `ss14` change Cyrillic only.
 
 ## Layout
 
@@ -222,7 +222,7 @@ Photos, artwork, screenshots and product shots are welcome. The test is whether 
 - When a control is about to disappear with focus on it (a removed row, an arrow that hides once used), move focus to the next sensible place first.
 - Remember things in localStorage only as a convenience: wrap every read and write, and make the page work the same without it.
 - Text at 18px or more, contrast 4.5:1 or better in both themes.
-- No capitals, as a rule of the kit. The stylesheet never uppercases (`--label-case` is `none`, and Tailwind's `uppercase` utility is not generated), so a site only breaks the rule in its own CSS or by typing capitals. `USING.md` has a test to copy that fails on uppercase or small caps in a site's built CSS.
+- No all caps, as a rule of the kit. The stylesheet never uppercases (`--label-case` is `none`, and Tailwind's `uppercase` utility is not generated), so a site only breaks the rule in its own CSS or by typing in all caps. `USING.md` has a test to copy that fails on uppercase or small caps in a site's built CSS.
 
 ## Components
 
