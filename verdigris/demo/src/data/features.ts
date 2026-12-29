@@ -125,7 +125,7 @@ export const features: Feature[] = [
     title: 'A check for your site against the kit’s rules',
     body: '`npx verdigris-check` comes with the kit. It reads your site’s source and lists each place that breaks a rule, with its file and line: a shadow, a weight the kit doesn’t use, text under its smallest size, a color from outside the kit, a hidden focus ring. Your agent fixes what it finds and runs it again until nothing fails. It needs only Node, and it doesn’t replace looking at the pages or the accessibility tests.',
     details: [
-      'Each kit has its own rules: Verdigris is Cormorant at 300, 500 and 600, nothing under 18px, no capitals.',
+      'Each kit has its own rules: Verdigris is Cormorant at 300, 500 and 600, nothing under 18px, no all-caps text.',
       'A line that breaks a rule on purpose says so in a comment, `kit-allow`, with the rule and the reason, and the check lets it pass.',
       'Step 4 of Agentic Driven Development, “Check the result”, now starts with it.',
       'In this demo, the questions under “Agent builds” and the labels in the Contact panel are now semibold, Verdigris’s label weight. They were bold, a weight the kit doesn’t use; the check found them.',
@@ -394,7 +394,7 @@ export const features: Feature[] = [
   {
     date: '2026-11-06',
     title: 'Verdigris',
-    body: 'A new theme on the Swiss Minimal kit: Cormorant type, verdigris and copper, the scotch rule, ornament from the font, and a set of drawn marks. No capitals anywhere.',
+    body: 'A new theme on the Swiss Minimal kit: Cormorant type, verdigris and copper, the scotch rule, ornament from the font, and a set of drawn marks. Nothing is set in all caps.',
   },
 ];
 

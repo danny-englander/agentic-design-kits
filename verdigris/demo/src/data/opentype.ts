@@ -283,7 +283,7 @@ export const features = groups.flatMap((g) => g.features);
 export const leftOut: { tags: string; why: string }[] = [
   {
     tags: 'smcp, c2sc and ss05',
-    why: 'Small caps, all small caps and unicase. Verdigris has no capitals and no small caps, for readers who find them hard.',
+    why: 'Small caps, all small caps and unicase. Verdigris uses no all caps and no small caps, for readers who find them hard.',
   },
   { tags: 'ss06 and ss12', why: 'These change only small-cap letters, so with small caps off they change nothing.' },
   { tags: 'ss09, ss10 and ss14', why: 'These change Cyrillic letters only.' },

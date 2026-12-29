@@ -101,7 +101,7 @@ export const features: Feature[] = [
     title: 'A check for your site against the kit’s rules',
     body: '`npx kernel-mono-check` comes with the kit. It reads your site’s source and lists each place that breaks a rule, with its file and line: a shadow, a weight the kit doesn’t use, text under its smallest size, a color from outside the kit, a hidden focus ring. Your agent fixes what it finds and runs it again until nothing fails. It needs only Node, and it doesn’t replace looking at the pages or the accessibility tests.',
     details: [
-      'Each kit has its own rules: Kernel Mono is Martian Mono at 300, 400, 600 and 800, nothing under 14px, no capitals.',
+      'Each kit has its own rules: Kernel Mono is Martian Mono at 300, 400, 600 and 800, nothing under 14px, no all-caps text.',
       'A line that breaks a rule on purpose says so in a comment, `kit-allow`, with the rule and the reason, and the check lets it pass.',
       'Step 4 of Agentic Driven Development, “Check the result”, now starts with it.',
       'In this demo, the questions under “Agent builds” and the labels in the Contact panel are now semibold, Kernel Mono’s label weight. They were bold, a weight the kit doesn’t use; the check found them.',
@@ -145,7 +145,7 @@ export const features: Feature[] = [
   {
     date: '2026-12-01',
     title: 'Kernel Mono',
-    body: 'A new theme on the Swiss Minimal kit: everything in Martian Mono, headings at its widest, black and white with one yellow, a slab of color for the hero and the open menu, and a set of line icons. No capitals anywhere.',
+    body: 'A new theme on the Swiss Minimal kit: everything in Martian Mono, headings at its widest, black and white with one yellow, a slab of color for the hero and the open menu, and a set of line icons. Nothing is set in all caps.',
     details: [
       'In the dark theme yellow is the voice: text, icons, the focus ring and whole slabs. In the light theme it only ever sits on black.',
       'Icon tiles on the home page, and square icon buttons in the top bar, the theme toggle among them.',

@@ -1,7 +1,7 @@
 ---
 title: Why there are no capitals
 date: '2026-07-22'
-summary: Verdigris has no all-caps text and no small caps. Labels are short and semibold, in sentence case, for readers who find capitals hard.
+summary: Verdigris has no all-caps text and no small caps. Labels are short and semibold, in sentence case, for readers who find all caps hard.
 tags: [Type, Writing]
 ---
 

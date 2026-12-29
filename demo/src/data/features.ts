@@ -421,7 +421,7 @@ export const features: Feature[] = [
     title: 'Tabs in title case',
     body: 'The tabs in the menu now read Menu, Contact and Features rather than all capitals, a little larger, so they are easier to read. The Components page shows them too.',
     details: [
-      '`.panel-tab` sets no capitals now, at 1rem, so a label shows as you write it.',
+      '`.panel-tab` no longer uses all caps. It is set at 1rem, and a label shows as you write it.',
       'Sites on the kit: copy the new `theme.css` in, and check your tab labels are in title case.',
     ],
   },
