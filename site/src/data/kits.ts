@@ -90,7 +90,7 @@ export const parts: Card[] = [
   {
     title: 'The values',
     href: `${repo}/blob/main/tokens.json`,
-    summary: 'tokens.json: every design value in one file, in light and dark, with what it’s for and its contrast.',
+    summary: 'tokens.json: every design value in one file, in light and dark modes, with what it’s for and its contrast.',
     action: 'Read it',
     external: true,
   },
@@ -118,7 +118,7 @@ export const highlights: { title: string; path: string; see: string; summary: st
     path: '/beautiful-code/',
     see: 'See it',
     summary:
-      'Code that’s a pleasure to read, in the kit’s own colors, with samples in several languages. Every color has strong contrast (4.5:1 or more), in light and dark.',
+      'Code that’s a pleasure to read, in the kit’s own colors, with samples in several languages. Every color has strong contrast (4.5:1 or more), in light and dark modes.',
   },
   {
     title: 'Bespoke typography',

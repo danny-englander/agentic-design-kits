@@ -12,7 +12,7 @@ The kit is written for agents to follow: a set of rules, not a library of compon
 - [AGENTS.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/verdigris/AGENTS.md): Notes for AI agents: working on the kit itself.
 - [DESIGN.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/verdigris/DESIGN.md): The rules: color, type, layout, iconography, images, motion, accessibility, the Tailwind setup and the "Do not" list.
 - [COMPONENTS.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/verdigris/COMPONENTS.md): Markup, behavior and do's and don'ts for each component.
-- [tokens.json](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/verdigris/tokens.json): Every token value, light and dark, with a note on what each is for.
+- [tokens.json](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/verdigris/tokens.json): Every token value, for light and dark modes, with a note on what each is for.
 - [TOOLING.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/TOOLING.md): Accessibility tests with Playwright and axe, a manual checklist, and date-tagged releases.
 
 ## Kit

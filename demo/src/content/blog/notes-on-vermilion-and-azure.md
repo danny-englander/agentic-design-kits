@@ -25,4 +25,4 @@ A second accent would need its own rules for when to use which, and every page w
 
 > Color is rare. That is what lets it mean something when it appears.
 
-Both accents pass the same contrast checks, in light and dark. Try the gear on the right edge of this page to see the other one.
+Both accents pass the same contrast checks, in light and dark modes. Try the gear on the right edge of this page to see the other one.

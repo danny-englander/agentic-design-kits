@@ -241,8 +241,8 @@ export const features: Feature[] = [
   },
   {
     date: '2026-11-16',
-    title: 'Your light or dark choice follows you here',
-    body: 'Pick light or dark on agenticdesignkits.com, then open a demo from it, and the demo opens the same way, and remembers it.',
+    title: 'Your choice of light or dark mode follows you here',
+    body: 'Pick light or dark mode on agenticdesignkits.com, then open a demo from it, and the demo opens the same way, and remembers it.',
     details: [
       'A link can carry the choice as `?theme=light` or `?theme=dark`. `BaseLayout` applies it before the page draws, saves it as the site’s choice and takes it out of the address bar.',
       'With no choice made, nothing is passed and every site follows the system setting.',
