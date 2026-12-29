@@ -1,6 +1,6 @@
 ---
 name: kernel-mono
-description: Build or restyle a website with the Kernel Mono design kit (@agentic-design-kits/kernel-mono), a monospace kit in Martian Mono, black, white and one yellow, with slabs of color and line icons, built on Swiss Minimal: plain CSS and small vanilla scripts for any web stack, with optional Astro components and a Tailwind v4 entry point. Use when a project has the kit installed or the user asks for Kernel Mono, and the task is to start a site, add or change a page or component, restyle an existing site, or check a page against the kit's rules.
+description: Build or restyle a website with the Kernel Mono design kit (@agentic-design-kits/kernel-mono), a kit set in the monospace font Martian Mono, black and white with yellow as the only color, with slabs of color and line icons, built on Swiss Minimal: plain CSS and small vanilla scripts for any web stack, with optional Astro components and a Tailwind v4 entry point. Use when a project has the kit installed or the user asks for Kernel Mono, and the task is to start a site, add or change a page or component, restyle an existing site, or check a page against the kit's rules.
 ---
 
 # Kernel Mono

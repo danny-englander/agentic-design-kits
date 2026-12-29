@@ -1074,7 +1074,7 @@ A few linked things side by side, each with a number, a title, a short teaser, u
   <li class="card">
     <span class="label num muted">01</span>
     <h3 class="card-title">Why one typeface is enough</h3>
-    <p class="card-summary">A site set in a single monospace, at three weights, has fewer decisions to get wrong and a clearer voice. Here is what the constraint buys.</p>
+    <p class="card-summary">A site set in a single monospace font, at three weights, has fewer decisions to get wrong and a clearer voice. Here is what the constraint buys.</p>
     <ul class="card-tags">
       <li class="label muted">Type</li>
     </ul>
@@ -1105,7 +1105,7 @@ A blog's index, newest first: each post's date beside its linked title, with a s
     <time datetime="2026-10-20">Oct 20, 2026</time>
     <div>
       <h2 class="post-list-title"><a href="/blog/why-one-typeface-is-enough/">Why one typeface is enough<span aria-hidden="true">&nbsp;→</span></a></h2>
-      <p class="post-list-summary">A site set in a single monospace…</p>
+      <p class="post-list-summary">A site set in a single monospace font…</p>
       <p class="post-list-meta">Type · 2 min read</p>
     </div>
   </li>
@@ -1174,7 +1174,7 @@ One post at the top of a blog's index, in one of two layouts. **Split**, like a 
   <div>
     <p class="post-feature-label">Featured</p>
     <h2 class="post-feature-title">Why one typeface is enough</h2>
-    <p class="lead post-feature-summary">A site set in a single monospace…</p>
+    <p class="lead post-feature-summary">A site set in a single monospace font…</p>
     <p class="post-feature-meta"><time datetime="2026-10-20">Oct 20, 2026</time> · Type · 2 min read</p>
     <a class="btn" href="/blog/why-one-typeface-is-enough/" aria-label="Read post: Why one typeface is enough">Read post</a>
   </div>
@@ -1243,7 +1243,7 @@ The top of a blog post, in place of a `Hero` or `PageTitle`: a small label back 
 <header class="post-header">
   <a class="post-header-label" href="/blog/">Blog</a>
   <h1 class="post-header-title">Why one typeface is enough</h1>
-  <p class="lead post-header-lead">A site set in a single monospace…</p>
+  <p class="lead post-header-lead">A site set in a single monospace font…</p>
   <dl class="post-meta">
     <div><dt>Published</dt><dd><time datetime="2026-10-20">October 20, 2026</time></dd></div>
     <div><dt>By</dt><dd>Danny Englander</dd></div>
@@ -1392,7 +1392,7 @@ A small terminal window in the slab mark's colors (yellow with black text in lig
 import Terminal from '@agentic-design-kits/kernel-mono/astro/Terminal.astro';
 ---
 <Terminal title="one-cell.md" command="head one-cell.md">
-  <p>Most kits pair a text face with a monospace for code.</p>
+  <p>Most kits pair a text face with a monospace font for code.</p>
 </Terminal>
 ```
 

@@ -1,6 +1,6 @@
 # Kernel Mono
 
-A terminal-tinged look built on Swiss Minimal's grid: one family (Martian Mono, a monospace), black and white, one yellow, slabs of color and line icons. The structure stays Swiss; the type is set in equal cells. It works for a developer tool, a studio, a portfolio or a journal; nothing in it assumes a subject.
+A terminal-tinged look built on Swiss Minimal's grid: one font family (Martian Mono, a monospace font), black and white pages with yellow as the only color, slabs of color and line icons. The structure stays Swiss; the type is set in equal cells. It works for a developer tool, a studio, a portfolio or a journal; nothing in it assumes a subject.
 
 ## What to load
 
@@ -101,7 +101,7 @@ One family, `--font-sans` and `--font-mono` alike: Martian Mono, falling back to
 - **Width is a level.** `font-stretch: var(--wide)` (112.5%) for every big heading; 100% for everything else. On a phone the top bar's site name narrows to 75% so it keeps to two lines beside its buttons. No other widths.
 - **A paragraph is never `muted`.** Every `p` is `ink`, whether body text or `small`: never put `muted` or `text-muted` on one. `muted` belongs to meta, dates, numbers and labels, and to the kit classes that set it themselves.
 - **Big headings share one line height,** `--leading-title` (1.2). Martian Mono's descenders are deep, so under about 1.11 the tail of a "y" touches the dot of an "i" on the next line. Never set a title tighter.
-- Ligatures are off: in a monospace every character keeps its cell. Figures are tabular already.
+- Ligatures are off: in a monospace font every character keeps its cell. Figures are tabular already.
 - Every size, weight, line height (`--leading-body`, `--leading-lead`, `--leading-small`, `--leading-tight`, `--leading-title`) and label style is a token at the top of `theme.css`, set for Kernel Mono in `kernel-mono.css`. A new rule uses these tokens, never a raw value.
 - Code is plain HTML, no class, as in Swiss Minimal; see CodeBlock in `COMPONENTS.md`.
 

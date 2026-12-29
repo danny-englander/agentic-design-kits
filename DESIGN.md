@@ -263,7 +263,7 @@ This is the default setup, and the one the demos use.
 - Add shadows, gradients, rounded corners or boxes around inputs.
 - Use images as filler or background, round or frame them, or set text straight on them.
 - Use a third weight, or text under 14px.
-- Use a monospace (or any second family) for anything but code, or tint the background behind code.
+- Use a monospace font (or any second family) for anything but code, or tint the background behind code.
 - Use the code colors outside `pre` and `code`, or let a highlighter bring its own theme's colors or background.
 - Use plain `accent` for small text.
 - Use all caps for more than a couple of words.
