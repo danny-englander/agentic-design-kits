@@ -15,7 +15,7 @@
 
 ## Agentic Driven Development
 
-Design kits your AI agent can implement for any web stack. You say what you want, and your agent builds it by the kit's rules. The result is a beautiful, bespoke UI or website.
+Design kits your AI agent can implement for any web stack. You have an idea, and an agent to build it. A kit gives that agent an eye for design, with clear rules for type, color and layout, so your site comes out beautiful and bespoke.
 
 Each kit is a stylesheet and a few small vanilla scripts, so it works in any site that serves HTML. Astro components and a Tailwind v4 entry point come with it as optional extras for sites built that way.
 
