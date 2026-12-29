@@ -7,9 +7,9 @@ test('lists every kit, each linking to its demo', async ({ page }) => {
   await page.goto('/');
   const kits = page.locator('section[aria-labelledby="kits"] li');
   await expect(kits).toHaveCount(3);
-  await expect(kits.getByRole('link', { name: 'Swiss Minimal' })).toHaveAttribute('href', 'https://www.swissminimal.ch');
-  await expect(kits.getByRole('link', { name: 'Verdigris' })).toHaveAttribute('href', 'https://www.verdigris.ch');
-  await expect(kits.getByRole('link', { name: 'Kernel Mono' })).toHaveAttribute('href', 'https://kernelmono.agenticdesignkits.com');
+  await expect(kits.getByRole('link', { name: 'See the demo: Swiss Minimal' })).toHaveAttribute('href', 'https://www.swissminimal.ch');
+  await expect(kits.getByRole('link', { name: 'See the demo: Verdigris' })).toHaveAttribute('href', 'https://www.verdigris.ch');
+  await expect(kits.getByRole('link', { name: 'See the demo: Kernel Mono' })).toHaveAttribute('href', 'https://kernelmono.agenticdesignkits.com');
 });
 
 test('gives the npm and skills commands for each kit', async ({ page }) => {
@@ -30,25 +30,18 @@ test('the theme toggle switches to dark and remembers it', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('a kit row links its name and its arrow, and leaves its description as selectable text', async ({ page }) => {
+test('a kit card shows its mark, and its button is its one link', async ({ page }) => {
   await page.goto('/');
-  const rows = page.locator('section[aria-labelledby="kits"] li');
-  for (const [i, href] of ['https://www.swissminimal.ch/', 'https://www.verdigris.ch/', 'https://kernelmono.agenticdesignkits.com/'].entries()) {
-    const row = rows.nth(i);
-    await row.scrollIntoViewIfNeeded();
-    /** The link, if any, under the middle of a part of the row. */
-    const linkAt = async (selector: string) => {
-      const box = (await row.locator(selector).first().boundingBox())!;
-      return page.evaluate(
-        ([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.href ?? null,
-        [box.x + box.width / 2, box.y + box.height / 2],
-      );
-    };
-    expect(await linkAt('.title')).toBe(href);
-    expect(await linkAt('svg')).toBe(href);
-    expect(await linkAt('.muted.block')).toBeNull();
-    // One stop for the keyboard and one name for screen readers: the kit's.
-    await expect(row.getByRole('link')).toHaveCount(1);
+  const cards = page.locator('section[aria-labelledby="kits"] .card');
+  for (const [i, name] of ['Swiss Minimal', 'Verdigris', 'Kernel Mono'].entries()) {
+    const card = cards.nth(i);
+    await expect(card.getByRole('heading', { level: 3 })).toHaveText(name);
+    // The mark is drawn (a kit added to kits.ts without one would get an empty tile), and hidden
+    // from screen readers, which have the name.
+    await expect(card.locator('.kit-mark path')).toHaveCount(1);
+    await expect(card.locator('.kit-mark')).toHaveAttribute('aria-hidden', 'true');
+    // One stop for the keyboard, and the text stays selectable.
+    await expect(card.getByRole('link')).toHaveCount(1);
   }
 });
 

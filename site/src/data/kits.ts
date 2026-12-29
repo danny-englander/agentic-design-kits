@@ -16,7 +16,7 @@ Follow "Starting a new site with the kit" in ${repo}/blob/main/USING.md
 Pages: Home, Work, About and Contact. Accent: azure.
 Add an AGENTS.md for the site that points at the kit's docs.`,
     description:
-      "Swiss / Bauhaus. Type-led, flat color, thick rules, one typeface: Overused Grotesk. One accent for each site, vermilion or azure. Light and dark modes are built in, following the visitor's system setting or a toggle.",
+      "Swiss / Bauhaus. Type-led, flat color, thick rules, one typeface: Overused Grotesk. One accent for each site, vermilion or azure.",
     // paper, ink, vermilion, azure
     swatches: ['#f3f0e9', '#0e0e0e', '#e5301b', '#0f8f8c'],
   },
@@ -32,7 +32,7 @@ Follow "Starting a new site with the kit" in ${repo}/blob/main/verdigris/USING.m
 Pages: Home, Work, About and Contact.
 Add an AGENTS.md for the site that points at the kit's docs.`,
     description:
-      "Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. Light and dark modes are built in, following the visitor's system setting or a toggle.",
+      "Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere.",
     // paper, ink, verdigris, copper
     swatches: ['#f6edd7', '#10201f', '#328f6c', '#b0612f'],
   },
@@ -48,7 +48,7 @@ Follow "Starting a new site with the kit" in ${repo}/blob/main/kernel-mono/USING
 Pages: Home, Notes, About and Contact.
 Add an AGENTS.md for the site that points at the kit's docs.`,
     description:
-      "Swiss Minimal's strict grid, set in one monospace, Martian Mono, in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. Light and dark modes are built in, following the visitor's system setting or a toggle.",
+      "Swiss Minimal's strict grid, set in one monospace, Martian Mono, in black, white and one yellow, with slabs of color and line icons. No capitals anywhere.",
     // paper, ink, yellow, the dark slab's gold
     swatches: ['#ffffff', '#0b0b0b', '#f7d117', '#cfac00'],
   },

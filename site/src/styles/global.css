@@ -39,7 +39,7 @@ html { scroll-padding-top: 6.75rem; }
   .hero:has(.hero-art) .hero-figure { order: 1; margin-top: 2.5rem; }
 }
 
-/* A kit's colors, shown as small squares beside its name. They are content (each kit's own
+/* A kit's colors, shown as small squares on its card. They are content (each kit's own
    palette), so they are set as values, not as this site's tokens. */
 .swatch { width: 1.5rem; height: 1.5rem; border: 1px solid var(--rule); }
 
@@ -65,21 +65,30 @@ html { scroll-padding-top: 6.75rem; }
 :root {
   --kit-sm-bg: #cc2812; --kit-sm-fg: #ffffff;
   --kit-vg-bg: #256a50; --kit-vg-fg: #ffffff;
-  --kit-km-bg: #0b0b0b; --kit-km-fg: #ffffff;
+  --kit-km-bg: #0b0b0b; --kit-km-fg: #ffffff; --kit-km-prompt: #f7d117;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --kit-sm-bg: #ff4b2b; --kit-sm-fg: #0c0c0c;
     --kit-vg-bg: #51c297; --kit-vg-fg: #0b1716;
-    --kit-km-bg: #cfac00; --kit-km-fg: #0b0b0b;
+    --kit-km-bg: #cfac00; --kit-km-fg: #0b0b0b; --kit-km-prompt: #0b0b0b;
   }
 }
 :root[data-theme="dark"] {
   --kit-sm-bg: #ff4b2b; --kit-sm-fg: #0c0c0c;
   --kit-vg-bg: #51c297; --kit-vg-fg: #0b1716;
-  --kit-km-bg: #cfac00; --kit-km-fg: #0b0b0b;
+  --kit-km-bg: #cfac00; --kit-km-fg: #0b0b0b; --kit-km-prompt: #0b0b0b;
 }
-/* In the list of kits and the key under Kit features: the kit's Ellipse badge. */
+/* On each kit's card: its mark on a square tile (KitMark.astro), in the same colors as its badge.
+   Kernel Mono's prompt is its yellow on the black tile, as in its favicon. */
+.kit-mark { display: block; width: 4rem; height: 4rem; }
+.kit-mark rect { fill: var(--b-bg); }
+.kit-mark-fill { fill: var(--b-fg); }
+.kit-mark-line { fill: none; stroke: var(--b-fg); }
+.kit-mark--swiss-minimal { --b-bg: var(--kit-sm-bg); --b-fg: var(--kit-sm-fg); }
+.kit-mark--verdigris { --b-bg: var(--kit-vg-bg); --b-fg: var(--kit-vg-fg); }
+.kit-mark--kernel-mono { --b-bg: var(--kit-km-bg); --b-fg: var(--kit-km-prompt); }
+/* In the key under Kit features: the kit's Ellipse badge. */
 .ellipse.kit-badge { --el-bg: var(--b-bg); --el-fg: var(--b-fg); border-color: var(--b-bg); }
 .kit-badge--swiss-minimal { --b-bg: var(--kit-sm-bg); --b-fg: var(--kit-sm-fg); }
 .kit-badge--verdigris { --b-bg: var(--kit-vg-bg); --b-fg: var(--kit-vg-fg); }

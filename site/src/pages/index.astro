@@ -10,6 +10,7 @@ import Footer from '@agentic-design-kits/swiss-minimal/astro/Footer.astro';
 import type { MenuItem, PanelTab } from '@agentic-design-kits/swiss-minimal/types';
 import GoatCounter from '../components/GoatCounter.astro';
 import HeroArt from '../components/HeroArt.astro';
+import KitMark from '../components/KitMark.astro';
 import Prompt from '../components/Prompt.astro';
 import SiteMark from '../components/SiteMark.astro';
 import { highlights, kits, parts, repo, requests } from '../data/kits';
@@ -118,36 +119,24 @@ const share = {
   </Hero>
 
   <section class="rule-thick mb-16 pt-8" aria-labelledby="kits">
-    <div class="grid gap-1 pb-6 md:grid-cols-[max(var(--row-num),5.5rem)_1fr_2.75rem] md:items-baseline md:gap-x-2">
-      <p class="num small whitespace-nowrap font-medium md:pl-2">01–{String(kits.length).padStart(2, '0')}</p>
-      <h2 class="h2" id="kits">The kits</h2>
-    </div>
-    <ul>
+    <h2 class="h2 mb-3" id="kits">The kits</h2>
+    <p class="mb-10 max-w-2xl">
+      Each one comes with light and dark modes, following the visitor’s system setting or a toggle.
+    </p>
+    {/* The kit's CardGrid markup, by hand: a card opens with its kit's mark in place of a number,
+        so it is one column, and its colors sit above the button. As in CardGrid, the button is the
+        card's one link. The colors and button keep to the bottom, so they line up across a row. */}
+    <ul class="card-grid">
       {
         kits.map((kit) => (
-          <li class="row grid grid-cols-[1fr_auto] gap-y-1 p-4 md:grid-cols-[max(var(--row-num),5.5rem)_1fr_2.75rem] md:items-start md:gap-x-2 md:px-0 md:py-5">
-            {/* The kit's mark: its initials in the oval badge, filled in that kit's own primary
-                button colors. The name beside it says the same, so the badge is hidden from
-                screen readers. */}
-            <span class="col-start-1 row-start-1 md:pl-4" aria-hidden="true">
-              <Ellipse code={kit.code} solid class={`kit-badge kit-badge--${kit.pkg}`} />
-            </span>
-            <span class="col-span-2 row-start-2 md:col-span-1 md:col-start-2 md:row-start-1">
-              <a class="title block" href={kit.href}>{kit.name}</a>
-              <span class="row-meta muted mt-1 block max-w-2xl">{kit.description}</span>
-              <span class="mt-3 flex gap-1.5" aria-hidden="true">
-                {kit.swatches.map((color) => <span class="swatch" style={`background: ${color}`} />)}
-              </span>
-            </span>
-            {/* The arrow in the end slot is the kit's RowArrow: a second, 44px target for the same
-                demo, for the pointer only: out of the tab order and hidden from screen readers,
-                which reach the demo through the name. The rest of the row stays plain text, so it
-                can be selected, and the row fills only while a link is hovered. */}
-            <span class="col-start-2 row-start-1 -my-2.5 flex items-center justify-center self-center md:col-start-3">
-              <a class="row-arrow" href={kit.href} tabindex="-1" aria-hidden="true">
-                <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
-              </a>
-            </span>
+          <li class="card flex flex-col items-start gap-0 pt-6">
+            <KitMark pkg={kit.pkg} class="mb-6" />
+            <h3 class="card-title">{kit.name}</h3>
+            <p class="card-summary mt-2 mb-6">{kit.description}</p>
+            <div class="mt-auto flex gap-1.5" aria-hidden="true">
+              {kit.swatches.map((color) => <span class="swatch" style={`background: ${color}`} />)}
+            </div>
+            <a class="btn-outline btn-outline--tertiary mt-6 no-underline" href={kit.href} aria-label={`See the demo: ${kit.name}`}>See the demo<span class="ext-arrow" aria-hidden="true">↗</span></a>
           </li>
         ))
       }
@@ -187,9 +176,9 @@ const share = {
       Each demo shows all of it working, in light and dark, so you can see what your agent will
       build before it builds it.
     </p>
-    {/* The key to the initials on the buttons below, in the same oval badges as the list of kits,
-        since a phone has no hover to show a button's label. Hidden from screen readers: each
-        button's accessible name already says its kit in full. */}
+    {/* The key to the initials on the buttons below, in oval badges filled with each kit's own
+        colors, since a phone has no hover to show a button's label. Hidden from screen readers:
+        each button's accessible name already says its kit in full. */}
     <ul class="mb-8 flex flex-wrap gap-x-6 gap-y-3" aria-hidden="true">
       {
         kits.map((kit) => (
@@ -203,7 +192,7 @@ const share = {
     {/* The kit's CardGrid markup, by hand: each card has a page in the demos, so it ends with a
         tertiary button for each kit that has the page, in place of one, and its title is plain
         text. The buttons sit side by side. Each shows only the kit's initials, as on its oval
-        badge in the list of kits, outlined in a color of its own (.kit-btn--*); its hover label
+        badge in the key above, outlined in a color of its own (.kit-btn--*); its hover label
         names the kit, and its accessible name starts with the initials, as shown, then says the rest
         ("SM: See it in Swiss Minimal, Beautiful code"). */}
     <ul class="card-grid card-grid--2">

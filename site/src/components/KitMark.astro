@@ -1,0 +1,20 @@
+---
+// A kit's mark on a square tile, at the top of its card under "The kits": the drawing from that
+// kit's own favicon (each demo's public/favicon.svg), scaled to sit in the tile with the same
+// space around each. Its colors are the kit's own (.kit-mark in global.css). Hidden from screen
+// readers: the kit's name is the heading under it.
+interface Props {
+  /** The kit's `pkg` in src/data/kits.ts. */
+  pkg: string;
+  /** Utilities for spacing, e.g. "mb-6". */
+  class?: string;
+}
+const { pkg, class: className } = Astro.props;
+---
+
+<svg class:list={['kit-mark', `kit-mark--${pkg}`, className]} viewBox="0 0 24 24" aria-hidden="true">
+  <rect width="24" height="24" />
+  {pkg === 'swiss-minimal' && <path class="kit-mark-fill" transform="translate(3.36 3.36) scale(0.72)" d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" />}
+  {pkg === 'verdigris' && <path class="kit-mark-line" transform="translate(2.4 2.4) scale(0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20C4 11 9.5 4.5 20 4c.3 10.5-6 16-16 16ZM4 20 14 10" />}
+  {pkg === 'kernel-mono' && <path class="kit-mark-line" transform="scale(0.75)" stroke-width="3.25" stroke-linecap="square" d="M8 9.5l6.5 6.5L8 22.5M16.5 22.5h7.5" />}
+</svg>
