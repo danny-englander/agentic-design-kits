@@ -1381,7 +1381,7 @@ import Mark from '@agentic-design-kits/kernel-mono/astro/Mark.astro';
 
 ## SiteMark
 
-The small mark before the site's name in the top bar: a `>_` prompt (`Mark name="prompt"`) on a square of the slab's colors, `.site-mark`. While the menu is open it reverses, so it shows on the slab. It goes in `BaseLayout`'s `mark` slot and is `aria-hidden`: the link's name is the site's name.
+The small mark before the site's name in the top bar: a `>_` prompt (`Mark name="prompt"`) on a square of the slab's colors, `.site-mark`. While the menu is open it reverses, so it shows on the slab. It goes in `BaseLayout`'s `mark` slot and is `aria-hidden`: the link's name is the site's name. Below 375px it is hidden, so the name and the buttons fit on one row.
 
 ## Terminal
 
