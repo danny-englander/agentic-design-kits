@@ -7,6 +7,11 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-29',
+    title: 'A top bar that fits small phones',
+    body: 'Pages no longer slide sideways on a phone when the menu has something new to show, on the narrowest screens, or with larger text in the browser. Its mark stays square, and the open menu’s tabs stay clear of the bar.',
+  },
+  {
     date: '2026-12-28',
     title: 'Link straight to an accordion',
     body: 'A link to an accordion now brings you to it already open. To get the link, open the accordion and press Copy link. Try it on “A starting AGENTS.md” on Agentic Driven Development.',

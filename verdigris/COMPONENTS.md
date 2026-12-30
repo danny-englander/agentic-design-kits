@@ -91,7 +91,7 @@ A small label under a button saying what it does ("Menu", "Switch to dark theme"
 
 - Shows after a 350ms pause on devices with a real hover (`@media (hover: hover)`), so it never sticks after a tap on a phone, and at once on `:focus-visible`.
 - Colors are the bar's, reversed (`--tb-fg` fill, `--tb-bg` text), so it reads on the paper bar and on the dark one while a panel is open. Primary and secondary buttons set those two themselves: `ink` and `paper` on the page, `bar-ink` and `bar` on a dark surface. 18px, weight 600, sentence case.
-- In the top bar it is centered under its button, and the last button in the group (`:last-of-type`) is right-aligned so its label never runs off the screen. On a primary or secondary button it lines up with the button's left edge.
+- In the top bar it is centered under its button, and the menu button (`.burger`) and the last button in the group (`:last-of-type`) are right-aligned so their labels never run off the screen. A hidden label still takes up room, so one past the right edge would let the page scroll sideways. On a primary or secondary button it lines up with the button's left edge.
 - Keep it in step with the button: `MenuButton`, `DrawerButton` and `ThemeToggle` update `data-tip` with their `aria-label` ("Menu" / "Close menu").
 
 **Do.** Use the same words as the `aria-label`, or its short form. **Don't.** Put one on a link in running text, or write more than a few words.

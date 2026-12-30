@@ -205,13 +205,25 @@ pre code { font-weight: inherit; }
 /* On a phone the name shares the row with three square buttons: Martian Mono's narrow width
    keeps it to one or two lines. */
 @media (max-width: 639px) { .topbar-home { font-stretch: 75%; } }
+/* Below 375px the mark makes way for the name, and the name and a text button tighten, so the bar
+   keeps to one row of two lines. The widths are in rem, so larger text in the browser counts too. */
+@media (max-width: 23.4rem) {
+  .topbar .site-mark { display: none; }
+  .topbar-home { font-size: var(--size-200); }
+  .topbar .topbar-btn--text:not([data-theme-toggle]) { padding: 0 0.5rem; }
+}
+/* With text so large that the row can't hold the buttons, they drop below the name: the page never
+   scrolls sideways. At 320px or with larger text the bar is taller, so the open menu starts lower. */
+.topbar .page > div { flex-wrap: wrap; }
+.topbar .page > div > p { flex: 1 1 min-content; }
+@media (max-width: 20.9rem) { .panel-inner { padding-top: 8.5rem; } }
 
 /* ---------- Icons ---------- */
 /* Mark.astro: one line icon, 24px grid, 1.75 stroke, in the text's color. */
 .mark { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .mark--sm { width: 1.125rem; height: 1.125rem; }
 /* The site mark in the top bar: a prompt on a small slab. */
-.site-mark { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; background: var(--slab); color: var(--slab-mark); }
+.site-mark { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; background: var(--slab); color: var(--slab-mark); }
 html[data-menu="open"] .site-mark { background: var(--slab-mark); color: var(--slab); }
 .site-mark .mark { width: 1rem; height: 1rem; stroke-width: 2.5; }
 

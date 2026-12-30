@@ -126,7 +126,7 @@ One family, `--font-sans` and `--font-mono` alike: Martian Mono, falling back to
 - **Beside a word, never instead of one.** An icon next to its label is decorative and `aria-hidden="true"`; the word says it. An icon alone in a control needs a verb-first `aria-label` and a `title` tooltip.
 - **Icons carry the way in, not the meaning:** the home page's `Tiles`, the top bar's square buttons, a date or a reading time with its icon. The value is always written out as text.
 - **One color, always:** `currentColor`. In tiles the icon takes `accent-text` (black in light, yellow in dark) and the slab's ink on hover. Never a brand's own colors.
-- **The top bar's buttons are square and 44px:** the menu, the theme toggle (a moon in light, a sun in dark: the theme it switches to, drawn in CSS) and any button a site adds. A text button ("Recent") keeps its words.
+- **The top bar's buttons are square and 44px:** the menu, the theme toggle (a moon in light, a sun in dark: the theme it switches to, drawn in CSS) and any button a site adds. A text button ("Recent") keeps its words. Below 375px the site's mark makes way for the name, and with very large text the buttons drop below it, so the bar never makes the page scroll sideways.
 - Third-party brand marks (YouTube, Spotify) use Simple Icons, and a few actions Material Symbols, through `astro-icon`.
 - No icon font, no icon CDN: only the icons a page uses are in its HTML.
 
