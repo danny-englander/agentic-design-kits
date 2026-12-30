@@ -15,7 +15,7 @@
 
 ## Agentic Driven Development
 
-Design kits your AI agent can implement for any web stack. A set of rules an agent follows combined with your prompts to create beautiful bespoke UIs and websites.
+Design kits your AI agent can implement for any web stack. You have an idea, and an agent to build it. A kit gives that agent an eye for design, with clear rules for type, color and layout, so your site comes out beautiful and bespoke.
 
 Each kit is a stylesheet and a few small vanilla scripts, so it works in any site that serves HTML. Astro components and a Tailwind v4 entry point come with it as optional extras for sites built that way.
 
@@ -23,9 +23,9 @@ Each kit is a stylesheet and a few small vanilla scripts, so it works in any sit
 
 | Kit | Demo | The look | Source |
 | --- | --- | --- | --- |
-| **Swiss Minimal** | [swissminimal.ch](https://www.swissminimal.ch) | Swiss / Bauhaus: type-led, flat color, thick rules, one typeface (Overused Grotesk). One accent for each site, vermilion or azure. | the repository's root |
-| **Verdigris** | [verdigris.ch](https://www.verdigris.ch) | Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. | [`verdigris/`](verdigris) |
-| **Kernel Mono** | [kernelmono.agenticdesignkits.com](https://kernelmono.agenticdesignkits.com) | Swiss Minimal's strict grid, set in one monospace (Martian Mono), in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. | [`kernel-mono/`](kernel-mono) |
+| **Swiss Minimal** | [swissminimal.ch](https://www.swissminimal.ch) | Swiss and Bauhaus design at its plainest: bold type, flat color, thick lines and one typeface, Overused Grotesk. Pick one accent for your site, vermilion or azure. | the repository's root |
+| **Verdigris** | [verdigris.ch](https://www.verdigris.ch) | The Swiss modular grid with an old-world feel. Cormorant, an elegant open-source serif, is paired with copper green, warm copper and line work that looks engraved. | [`verdigris/`](verdigris) |
+| **Kernel Mono** | [kernelmono.agenticdesignkits.com](https://kernelmono.agenticdesignkits.com) | Built on the Swiss modular grid and set in Martian Mono, an open-source (OFL) monospace font, for a geeky look. Black, white and yellow lead the way, with slabs of color and line icons. | [`kernel-mono/`](kernel-mono) |
 
 Swiss Minimal is the base. Verdigris and Kernel Mono are built on it: each uses Swiss Minimal's stylesheet, scripts and components as they are, and adds its own tokens, typeface and ornament on top. A fix to a shared component is made once, in Swiss Minimal, and every kit has it.
 
@@ -41,7 +41,7 @@ Each kit has the same parts, written so that an agent can read them and a person
 - **`skills/`:** each kit as an agent skill (`skills/swiss-minimal/`, `skills/verdigris/`, `skills/kernel-mono/`), installed with `npx skills add danny-englander/agentic-design-kits --skill <name>`. A skill only points an agent at the docs in the installed package.
 - **`llms.txt`:** the index of the npm package's files for AI agents. Packing fails if it names a file the package lacks. (Each demo site serves its own `llms.txt`, from `demo/public/`.)
 - **`AGENTS.md`** (also `CLAUDE.md`): notes for AI agents on working on the kit itself.
-- **`tokens.json`:** every token value, light and dark, with a note on what each is for. `npm run tokens` writes `kit/theme.css`'s token block from it.
+- **`tokens.json`:** every token value, for light and dark modes, with a note on what each is for. `npm run tokens` writes `kit/theme.css`'s token block from it.
 - **`kit/`:** the CSS (plain, with a Tailwind v4 entry point), a few small plain scripts and the Astro components.
 - **`fonts/`:** the kit's typeface.
 - **`demo/`:** a small Astro site that uses every component, and the tests that scan it.
@@ -135,7 +135,7 @@ For Verdigris and Kernel Mono, the same in `verdigris/demo` and `kernel-mono/dem
 
 ## Test a demo
 
-Builds the demo and scans every page, the menu tabs and the drawer for WCAG 2.1 AA problems in light and dark, plus behavior tests. See [`TOOLING.md`](TOOLING.md).
+Builds the demo and scans every page, the menu tabs and the drawer for WCAG 2.1 AA problems in light and dark modes, plus behavior tests. See [`TOOLING.md`](TOOLING.md).
 
 ```bash
 cd demo

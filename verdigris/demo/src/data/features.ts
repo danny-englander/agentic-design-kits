@@ -125,7 +125,7 @@ export const features: Feature[] = [
     title: 'A check for your site against the kit’s rules',
     body: '`npx verdigris-check` comes with the kit. It reads your site’s source and lists each place that breaks a rule, with its file and line: a shadow, a weight the kit doesn’t use, text under its smallest size, a color from outside the kit, a hidden focus ring. Your agent fixes what it finds and runs it again until nothing fails. It needs only Node, and it doesn’t replace looking at the pages or the accessibility tests.',
     details: [
-      'Each kit has its own rules: Verdigris is Cormorant at 300, 500 and 600, nothing under 18px, no capitals.',
+      'Each kit has its own rules: Verdigris is Cormorant at 300, 500 and 600, nothing under 18px, no all-caps text.',
       'A line that breaks a rule on purpose says so in a comment, `kit-allow`, with the rule and the reason, and the check lets it pass.',
       'Step 4 of Agentic Driven Development, “Check the result”, now starts with it.',
       'In this demo, the questions under “Agent builds” and the labels in the Contact panel are now semibold, Verdigris’s label weight. They were bold, a weight the kit doesn’t use; the check found them.',
@@ -143,9 +143,9 @@ export const features: Feature[] = [
   {
     date: '2026-12-01',
     title: 'The home page shows how to prompt your agent',
-    body: 'The home page now follows the same three steps as Agentic Driven Development: install the skill, describe your site, check the result. “Use it with your agent” starts with the command that installs the skill, then the prompt to copy, then “Keep prompting in plain words”: four example prompts, beside the components the agent builds for each.',
+    body: 'The home page now follows the same three steps as Agentic Driven Development: install the skill, describe your application, check the result. “Use it with your agent” starts with the command that installs the skill, then the prompt to copy, then “Keep prompting in plain words”: four example prompts, beside the components the agent builds for each.',
     details: [
-      'On Agentic Driven Development, the second step is now “Describe your site”, and the table of example prompts is headed “Prompt your agent in plain words”, with “You prompt” over its first column.',
+      'On Agentic Driven Development, the second step is now “Describe your application”, and the table of example prompts is headed “Prompt your agent in plain words”, with “You prompt” over its first column.',
       'The home page links straight to “Restyling a site you already have?” on Agentic Driven Development, at /agentic-driven-development/#restyle.',
     ],
   },
@@ -241,8 +241,8 @@ export const features: Feature[] = [
   },
   {
     date: '2026-11-16',
-    title: 'Your light or dark choice follows you here',
-    body: 'Pick light or dark on agenticdesignkits.com, then open a demo from it, and the demo opens the same way, and remembers it.',
+    title: 'Your choice of light or dark mode follows you here',
+    body: 'Pick light or dark mode on agenticdesignkits.com, then open a demo from it, and the demo opens the same way, and remembers it.',
     details: [
       'A link can carry the choice as `?theme=light` or `?theme=dark`. `BaseLayout` applies it before the page draws, saves it as the site’s choice and takes it out of the address bar.',
       'With no choice made, nothing is passed and every site follows the system setting.',
@@ -394,7 +394,7 @@ export const features: Feature[] = [
   {
     date: '2026-11-06',
     title: 'Verdigris',
-    body: 'A new theme on the Swiss Minimal kit: Cormorant type, verdigris and copper, the scotch rule, ornament from the font, and a set of drawn marks. No capitals anywhere.',
+    body: 'A new theme on the Swiss Minimal kit: Cormorant type, verdigris and copper, the scotch rule, ornament from the font, and a set of drawn marks. Nothing is set in all caps.',
   },
 ];
 

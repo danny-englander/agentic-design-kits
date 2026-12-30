@@ -1,13 +1,13 @@
 # Kernel Mono
 
-A terminal-tinged look built on Swiss Minimal's grid: one family (Martian Mono, a monospace), black and white, one yellow, slabs of color and line icons. The structure stays Swiss; the type is set in equal cells. It works for a developer tool, a studio, a portfolio or a journal; nothing in it assumes a subject.
+A terminal-tinged look built on Swiss Minimal's grid: one font family (Martian Mono, a monospace font), black and white pages with yellow as the only color, slabs of color and line icons. The structure stays Swiss; the type is set in equal cells. It works for a developer tool, a studio, a portfolio or a journal; nothing in it assumes a subject.
 
 ## What to load
 
 Kernel Mono is a package for **any web stack**: plain CSS and a few small vanilla scripts, with Astro components and a Tailwind v4 entry point as optional extras. On Astro with Tailwind v4, install it (`npm install @agentic-design-kits/kernel-mono`) and import from `@agentic-design-kits/kernel-mono`: `@agentic-design-kits/kernel-mono/tailwind.css`, `@agentic-design-kits/kernel-mono/astro/Hero.astro`, `@agentic-design-kits/kernel-mono/output.js`, `@agentic-design-kits/kernel-mono/types`. On any other stack, link Swiss Minimal's `theme.css`, then `kit/fonts.css` and `kit/kernel-mono.css`, and load Swiss Minimal's scripts, as `USING.md` describes ("A new site on any stack"); the Astro components are Astro-only. It is built on Swiss Minimal, which is installed with it. The paths below say where each file lives: `kit/` and `fonts/` are this package, and the ones marked Swiss Minimal are in `node_modules/@agentic-design-kits/swiss-minimal/kit/`.
 
 - `kit/tailwind.css`: the entry point for a Tailwind site. Imports Swiss Minimal's `tailwind.css` (Tailwind itself, `theme.css` in the `components` layer, and the token utilities), then `fonts.css` and `kernel-mono.css` in the same layer. See "With Tailwind v4".
-- `theme.css` (Swiss Minimal): every token (light and dark), the base styles and every component class, in plain CSS. It brings Swiss Minimal's own typefaces; `kit/fonts.css` here sets `--font-sans` and `--font-mono` to Martian Mono after it, and `kit/astro/font.ts` names the font Kernel Mono's `BaseLayout` preloads.
+- `theme.css` (Swiss Minimal): every token (light and dark modes), the base styles and every component class, in plain CSS. It brings Swiss Minimal's own typefaces; `kit/fonts.css` here sets `--font-sans` and `--font-mono` to Martian Mono after it, and `kit/astro/font.ts` names the font Kernel Mono's `BaseLayout` preloads.
 - `kit/kernel-mono.css`: everything that makes this Kernel Mono: token overrides, the slab, the square icon buttons, the tiles and the type. `tailwind.css` loads it after `theme.css`; a plain page links it after `theme.css`. It also works on its own, without Tailwind. Dark mode follows the system unless `<html data-theme="light|dark">` is set.
 - `panel.js` (Swiss Minimal, imported as `@agentic-design-kits/kernel-mono/panel.js`): the slide-down panel's behavior, tabs included. Plain JavaScript, no dependencies, like the other scripts: `new-dot.js` (the "new" dot), `drawer.js` (the second, non-modal panel), `banner.js` (a message that can be closed), `info-tip.js` (a message behind a circled "i"), `jump.js` (jump to the current item), `marquee.js` (a scrolling title), `pager.js` (pages of a list that turn in place), `page-acc.js` (links that open an accordion), `file-pick.js` (the file picker), `date-picker.js` (a date or time field's popup), `output.js` (live output), `dialog.js` (fills in for the native dialog where a browser is behind), `favorites.js` (favorite stars) and `icon-controls.js` (icon buttons for rows built in the browser).
 - The Astro components, imported as `@agentic-design-kits/kernel-mono/astro/Name.astro`. `BaseLayout`, `Mark`, `SlabHero` and `Tiles` are written here (`kit/astro/`); the rest are Swiss Minimal's, passed on by `kit/shared/`: Hero, PageTitle, PageAccordion, Section, Row, PostList, PostFeature, Pager, PostHeader, PostNav, Footer, BottomBar, DateField, TimeField, FilePicker, SummaryList, OutputPanel, Dialog, Ellipse, NumCircle, MenuButton, MenuPanel, MenuItems, ThemeToggle, Banner, InfoTip, Drawer, DrawerButton, FavoriteButton, FeaturesList, Gallery, IconTemplates (needs `astro-icon`) and the types (`MenuItem`, `PanelTab`, `NewDot`, `Feature`, `Post`, `PostLink`, `GalleryItem`, `RelatedSite`). They use Tailwind utilities for layout and the kit classes for components.
@@ -41,7 +41,7 @@ A link from another site can carry the visitor's choice as `?theme=light` or `?t
 - **One color, on black.** Yellow (`#f7d117`) is the only color. In dark it is the voice: text, icons, the focus ring; whole slabs take a deeper gold (`#cfac00`). In light it only ever sits on black. See Color.
 - **The slab.** A block of solid color carries the home page's title, a page title on a block and the open menu. Black in light, gold in dark, with one word on a block of its colors reversed.
 - **Icons beside words.** Line icons carry the look: tiles, the top bar, metadata. They never carry the meaning alone. See Iconography.
-- **No capitals.** No all-caps text and no small caps, anywhere. See Content and voice.
+- **No all caps.** No all-caps text and no small caps, anywhere. See Content and voice.
 - **Flat.** No shadows, gradients or glass. The kit's eight round marks stay.
 
 ## Content and voice
@@ -101,7 +101,7 @@ One family, `--font-sans` and `--font-mono` alike: Martian Mono, falling back to
 - **Width is a level.** `font-stretch: var(--wide)` (112.5%) for every big heading; 100% for everything else. On a phone the top bar's site name narrows to 75% so it keeps to two lines beside its buttons. No other widths.
 - **A paragraph is never `muted`.** Every `p` is `ink`, whether body text or `small`: never put `muted` or `text-muted` on one. `muted` belongs to meta, dates, numbers and labels, and to the kit classes that set it themselves.
 - **Big headings share one line height,** `--leading-title` (1.2). Martian Mono's descenders are deep, so under about 1.11 the tail of a "y" touches the dot of an "i" on the next line. Never set a title tighter.
-- Ligatures are off: in a monospace every character keeps its cell. Figures are tabular already.
+- Ligatures are off: in a monospace font every character keeps its cell. Figures are tabular already.
 - Every size, weight, line height (`--leading-body`, `--leading-lead`, `--leading-small`, `--leading-tight`, `--leading-title`) and label style is a token at the top of `theme.css`, set for Kernel Mono in `kernel-mono.css`. A new rule uses these tokens, never a raw value.
 - Code is plain HTML, no class, as in Swiss Minimal; see CodeBlock in `COMPONENTS.md`.
 
@@ -167,7 +167,7 @@ Photos, artwork, screenshots and product shots are welcome. The test is whether 
 - When a control is about to disappear with focus on it (a removed row, an arrow that hides once used), move focus to the next sensible place first.
 - Remember things in localStorage only as a convenience: wrap every read and write, and make the page work the same without it.
 - Text at 14px or more, contrast 4.5:1 or better in both themes.
-- No capitals, as a rule of the kit. The stylesheet never uppercases (`--label-case` is `none`, and Tailwind's `uppercase` utility is not generated), so a site only breaks the rule in its own CSS or by typing capitals. `USING.md` has a test to copy that fails on uppercase or small caps in a site's built CSS.
+- No all caps, as a rule of the kit. The stylesheet never uppercases (`--label-case` is `none`, and Tailwind's `uppercase` utility is not generated), so a site only breaks the rule in its own CSS or by typing in all caps. `USING.md` has a test to copy that fails on uppercase or small caps in a site's built CSS.
 
 ## Components
 
@@ -194,7 +194,7 @@ This is the default setup, and the default.
 
 **Layers.** `theme.css` sits in Tailwind's `components` layer, so a utility always beats a kit class it is paired with (`class="field mb-7"` sets the margin). Your own unlayered CSS beats both.
 
-**Token utilities.** Use these instead of raw colors, so light and dark both work: `bg-paper`, `text-ink`, `text-muted`, `border-rule`, `bg-bar`, `text-bar-ink`, `bg-accent` (large shapes only), `text-accent-text` (small accent text on the page), `text-accent-bright` (small accent text on `bar`), `bg-slab`, `text-slab-ink`, `bg-slab-mark` and `text-slab-mark-ink` (the slab and the word on it), `text-yellow` and `bg-yellow` (dark theme text, or on black only), `bg-row-hover`, `bg-row-active`, `text-row-fg`, and `var(--bar-h)` as `h-(--bar-h)` / `pb-(--bar-h)`. Never `text-red-600`, `bg-black` or Tailwind's grey scale.
+**Token utilities.** Use these instead of raw colors, so light and dark modes both work: `bg-paper`, `text-ink`, `text-muted`, `border-rule`, `bg-bar`, `text-bar-ink`, `bg-accent` (large shapes only), `text-accent-text` (small accent text on the page), `text-accent-bright` (small accent text on `bar`), `bg-slab`, `text-slab-ink`, `bg-slab-mark` and `text-slab-mark-ink` (the slab and the word on it), `text-yellow` and `bg-yellow` (dark theme text, or on black only), `bg-row-hover`, `bg-row-active`, `text-row-fg`, and `var(--bar-h)` as `h-(--bar-h)` / `pb-(--bar-h)`. Never `text-red-600`, `bg-black` or Tailwind's grey scale.
 
 **Defaults that line up.** Tailwind's `sm` (640px) and `md` (768px) breakpoints are the kit's. Preflight clears margins on `p`, `h1`–`h6` and lists, so set spacing with utilities (`mb-5`, `[&>p]:mb-5` on a block of prose). Tailwind v4 drops the hand cursor on buttons; `theme.css` puts it back.
 

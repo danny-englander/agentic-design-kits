@@ -6,7 +6,7 @@ The kits below all come from npm under the `@agentic-design-kits` scope, and eac
 
 ## Swiss Minimal
 
-Swiss / Bauhaus. Type-led, flat color, thick rules, one typeface: Overused Grotesk. One accent for each site, vermilion or azure. Light and dark modes are built in. Install with `npm install @agentic-design-kits/swiss-minimal`.
+Swiss and Bauhaus design at its plainest: bold type, flat color, thick lines and one typeface, Overused Grotesk. Pick one accent for your site, vermilion or azure. Light and dark modes are built in. Install with `npm install @agentic-design-kits/swiss-minimal`.
 
 - [llms.txt](https://www.swissminimal.ch/llms.txt): Every doc and kit file for Swiss Minimal, with what each is for.
 - [USING.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/USING.md): Starting a new site with the kit, or restyling an existing one. Start here.
@@ -15,7 +15,7 @@ Swiss / Bauhaus. Type-led, flat color, thick rules, one typeface: Overused Grote
 
 ## Verdigris
 
-Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. Light and dark modes are built in. Install with `npm install @agentic-design-kits/verdigris`; Swiss Minimal, which it is built on, is installed with it.
+The Swiss modular grid with an old-world feel. Cormorant, an elegant open-source serif, is paired with copper green, warm copper and line work that looks engraved. Light and dark modes are built in. Install with `npm install @agentic-design-kits/verdigris`; Swiss Minimal, which it is built on, is installed with it.
 
 - [llms.txt](https://www.verdigris.ch/llms.txt): Every doc and kit file for Verdigris, with what each is for.
 - [USING.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/verdigris/USING.md): Starting a new site with the kit, or restyling an existing one. Start here.
@@ -24,7 +24,7 @@ Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with 
 
 ## Kernel Mono
 
-Swiss Minimal's strict grid, set in one monospace, Martian Mono, in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. Light and dark modes are built in. Install with `npm install @agentic-design-kits/kernel-mono`; Swiss Minimal, which it is built on, is installed with it.
+Built on the Swiss modular grid and set in Martian Mono, an open-source (OFL) monospace font, for a geeky look. Black, white and yellow lead the way, with slabs of color and line icons. Light and dark modes are built in. Install with `npm install @agentic-design-kits/kernel-mono`; Swiss Minimal, which it is built on, is installed with it.
 
 - [llms.txt](https://kernelmono.agenticdesignkits.com/llms.txt): Every doc and kit file for Kernel Mono, with what each is for.
 - [USING.md](https://raw.githubusercontent.com/danny-englander/agentic-design-kits/main/kernel-mono/USING.md): Starting a new site with the kit, or restyling an existing one. Start here.

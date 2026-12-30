@@ -1,6 +1,6 @@
 # Kernel Mono components
 
-Markup and rules for each component. Kernel Mono uses Swiss Minimal's components as they are: their classes live in Swiss Minimal's `theme.css`, and `kit/kernel-mono.css` sets the type, colors and sizes through tokens (14px floor; 400, 600 and 800; every big heading at width 112.5%; no capitals anywhere). Where a note below gives a size, read it as that token's role; the values are in `tokens.json`. Kernel Mono's own parts are in the sections at the end: Slab, SlabHero, Tiles, Mark, SiteMark and Terminal. A Tailwind site loads everything through `@agentic-design-kits/kernel-mono/tailwind.css`. Where these notes name a shared file as `kit/panel.js` or `kit/astro/Hero.astro`, it is Swiss Minimal's, and a site imports it as `@agentic-design-kits/kernel-mono/panel.js` or `@agentic-design-kits/kernel-mono/astro/Hero.astro`. Add Tailwind utilities beside a kit class for layout and spacing (`class="field mb-7"`); the utility wins.
+Markup and rules for each component. Kernel Mono uses Swiss Minimal's components as they are: their classes live in Swiss Minimal's `theme.css`, and `kit/kernel-mono.css` sets the type, colors and sizes through tokens (14px floor; 400, 600 and 800; every big heading at width 112.5%; no all-caps text). Where a note below gives a size, read it as that token's role; the values are in `tokens.json`. Kernel Mono's own parts are in the sections at the end: Slab, SlabHero, Tiles, Mark, SiteMark and Terminal. A Tailwind site loads everything through `@agentic-design-kits/kernel-mono/tailwind.css`. Where these notes name a shared file as `kit/panel.js` or `kit/astro/Hero.astro`, it is Swiss Minimal's, and a site imports it as `@agentic-design-kits/kernel-mono/panel.js` or `@agentic-design-kits/kernel-mono/astro/Hero.astro`. Add Tailwind utilities beside a kit class for layout and spacing (`class="field mb-7"`); the utility wins.
 
 ## TopBar
 
@@ -215,7 +215,7 @@ Numbered tabs across the top of the slide-down panel ("01 Menu  02 Contact  03 C
 
 `kit/panel.js` finds the tabs and runs them. In Astro, pass `panelTabs={[{ id: 'menu', label: 'Menu' }, …]}` to `BaseLayout` (or `tabs` to `MenuPanel`) and put each tab's content in the slot named after its id (`<form slot="contact">`). The menu `items` sit at the top of the first tab. A layout of your own that passes its slots on to one of these can give a tab its content as `html` instead (`{ id, label, html: await Astro.slots.render(id) }`); a filled slot wins over it.
 
-- **Labels are title case,** as you write them: the tabs set no capitals, at 1rem, weight 500.
+- **Labels are title case,** as you write them: the tabs don't turn them into all caps. They are 1rem, weight 500.
 - **Every tab is a Tab stop**, and Enter or Space opens it (they are real buttons). The arrow keys, Home and End also move between them. With three to five tabs, a keyboard user never has to discover the arrows.
 - **Each tab deep-links.** `#contact` in the URL opens the panel on Contact, the URL shows the open tab, and Back closes the panel. A plain `<a href="#contact">` anywhere on the page opens it. So no element on the page may use a tab's id.
 - On open, focus goes to the open tab, retried for a moment because Reduce Motion can refuse the first `focus()`. A link to another tab inside the open panel moves focus to that tab too, since the link hides with the tab it was in.
@@ -288,7 +288,7 @@ A `Field` for a date, a time or both: the browser's own `<input type="date">`, `
 - **The picker icon** is the kit's in Chrome and Edge: a calendar, or a clock on a `time` field, drawn in CSS in the text's color, with a 36px hit area. It turns the accent on hover. `--picker-stroke` on `:root` sets its line (1.5px here).
 - **The part being typed** (month, day, hour…) fills like a chip, in the text's color, in Chrome, Edge and Safari. Windows high contrast uses the system's colors for it and for the icon.
 - **An empty field in Safari** on the Mac shows today's date as a placeholder. The kit sets it in a softened text color (`--part-empty`), so it doesn't read as a date already chosen.
-- **The open calendar is the browser's** and CSS can't reach it, apart from light or dark: it follows `color-scheme`, which the kit sets to dark on a dark surface. Phones show the system's picker. A browser without these styling hooks keeps its own icon and highlight.
+- **The open calendar is the browser's** and CSS can't reach it, apart from light or dark mode: it follows `color-scheme`, which the kit sets to dark on a dark surface. Phones show the system's picker. A browser without these styling hooks keeps its own icon and highlight.
 - **Digits are tabular**, so dates in a column line up.
 - **Formats** follow the visitor's settings (10/21/2026 or 21.10.2026); the value sent is always ISO (`2026-10-21`, `09:00`). Set `min` and `max` to bound it.
 - **Presets** that fill a range ("This month", "1st–15th") are `SecondaryButton`s in a `btn-group` under the fields.
@@ -870,13 +870,13 @@ A block of code, commands or program output in Martian Mono, the text's own fami
 
 ## Ellipse
 
-An oval badge: a short lowercase word inside a thin oval rule. Kernel Mono has no capitals, so it never holds a country code.
+An oval badge: a short lowercase word inside a thin oval rule. Kernel Mono sets nothing in all caps, so it never holds a country code.
 
 **Markup.** `<span class="ellipse" title="New this week"><span aria-hidden="true">new</span><span class="sr-only">New this week</span></span>`. In Astro, `<Ellipse code="new" label="New this week" />`; add `solid` for the filled version, and `accent` to draw either one in the accent (`.ellipse--accent`).
 
 - **Shape.** 2em tall, at least 3em wide, `border-radius: 50%`, so it stays a true ellipse when a third letter widens it. The border is 2px, or 0.07em on a big one, so it keeps its weight as it scales.
 - **Type.** 800, lowercase, no tracking, in the font size of the text around it. Size it with a text utility: `text-base` beside body text, `text-4xl` or more as a mark on its own. Never under 0.875rem.
-- **Light and dark.** The default is `paper` with `ink` letters and rule, the plain sticker; `.ellipse--solid` is `ink` with `paper` letters. Both follow the theme with no extra classes: the default is a cream oval with black letters in light and a black oval with cream letters in dark, and on a `bar` surface (panel, drawer, `page-title--bar`) they take `bar` and `bar-ink`.
+- **Light and dark modes.** The default is `paper` with `ink` letters and rule, the plain sticker; `.ellipse--solid` is `ink` with `paper` letters. Both follow the theme with no extra classes: the default is a cream oval with black letters in light and a black oval with cream letters in dark, and on a `bar` surface (panel, drawer, `page-title--bar`) they take `bar` and `bar-ink`.
 - **Accent.** `.ellipse--accent` is for the one badge that matters on a screen, as the accent is everywhere else. Outlined, it is `accent-text` letters and rule on the `paper`; solid, an `accent-text` fill with `accent-ink` letters, like the `PrimaryButton`. On a `bar` surface it takes `accent-bright`, with `bar` letters when solid. Black or yellow, with the theme.
 - **Saying it.** Pass `label` with what the code stands for. Screen readers then hear "Switzerland", not "C H", and the label shows as a tooltip. Leave it off only when the code is already spelled out beside the badge.
 - 1 to 3 letters or digits. Country codes, a language (DE, FR), a short grade or version.
@@ -1074,7 +1074,7 @@ A few linked things side by side, each with a number, a title, a short teaser, u
   <li class="card">
     <span class="label num muted">01</span>
     <h3 class="card-title">Why one typeface is enough</h3>
-    <p class="card-summary">A site set in a single monospace, at three weights, has fewer decisions to get wrong and a clearer voice. Here is what the constraint buys.</p>
+    <p class="card-summary">A site set in a single monospace font, at three weights, has fewer decisions to get wrong and a clearer voice. Here is what the constraint buys.</p>
     <ul class="card-tags">
       <li class="label muted">Type</li>
     </ul>
@@ -1105,7 +1105,7 @@ A blog's index, newest first: each post's date beside its linked title, with a s
     <time datetime="2026-10-20">Oct 20, 2026</time>
     <div>
       <h2 class="post-list-title"><a href="/blog/why-one-typeface-is-enough/">Why one typeface is enough<span aria-hidden="true">&nbsp;→</span></a></h2>
-      <p class="post-list-summary">A site set in a single monospace…</p>
+      <p class="post-list-summary">A site set in a single monospace font…</p>
       <p class="post-list-meta">Type · 2 min read</p>
     </div>
   </li>
@@ -1174,7 +1174,7 @@ One post at the top of a blog's index, in one of two layouts. **Split**, like a 
   <div>
     <p class="post-feature-label">Featured</p>
     <h2 class="post-feature-title">Why one typeface is enough</h2>
-    <p class="lead post-feature-summary">A site set in a single monospace…</p>
+    <p class="lead post-feature-summary">A site set in a single monospace font…</p>
     <p class="post-feature-meta"><time datetime="2026-10-20">Oct 20, 2026</time> · Type · 2 min read</p>
     <a class="btn" href="/blog/why-one-typeface-is-enough/" aria-label="Read post: Why one typeface is enough">Read post</a>
   </div>
@@ -1243,7 +1243,7 @@ The top of a blog post, in place of a `Hero` or `PageTitle`: a small label back 
 <header class="post-header">
   <a class="post-header-label" href="/blog/">Blog</a>
   <h1 class="post-header-title">Why one typeface is enough</h1>
-  <p class="lead post-header-lead">A site set in a single monospace…</p>
+  <p class="lead post-header-lead">A site set in a single monospace font…</p>
   <dl class="post-meta">
     <div><dt>Published</dt><dd><time datetime="2026-10-20">October 20, 2026</time></dd></div>
     <div><dt>By</dt><dd>Danny Englander</dd></div>
@@ -1392,7 +1392,7 @@ A small terminal window in the slab mark's colors (yellow with black text in lig
 import Terminal from '@agentic-design-kits/kernel-mono/astro/Terminal.astro';
 ---
 <Terminal title="one-cell.md" command="head one-cell.md">
-  <p>Most kits pair a text face with a monospace for code.</p>
+  <p>Most kits pair a text face with a monospace font for code.</p>
 </Terminal>
 ```
 

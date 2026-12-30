@@ -70,7 +70,7 @@
   --leading-heading: 1;            /* Section titles (h2) and the footer's name */
   --heading-color: currentColor;   /* h3 and h4 headings */
   --heading-color-bar: currentColor; /* The same on a dark surface */
-  --label-case: uppercase;         /* Every small label; set to none for a theme with no capitals */
+  --label-case: uppercase;         /* Every small label; set to none for a theme with no all caps */
   --label-tracking: 0.08em;        /* Labels */
   --label-tracking-wide: 0.1em;    /* Field labels, top-bar buttons */
   --badge-tracking: 0.04em;        /* The ellipse badge */

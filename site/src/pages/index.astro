@@ -10,6 +10,7 @@ import Footer from '@agentic-design-kits/swiss-minimal/astro/Footer.astro';
 import type { MenuItem, PanelTab } from '@agentic-design-kits/swiss-minimal/types';
 import GoatCounter from '../components/GoatCounter.astro';
 import HeroArt from '../components/HeroArt.astro';
+import KitMark from '../components/KitMark.astro';
 import Prompt from '../components/Prompt.astro';
 import SiteMark from '../components/SiteMark.astro';
 import { highlights, kits, parts, repo, requests } from '../data/kits';
@@ -108,8 +109,9 @@ const share = {
   <Hero lead={lead}>
     <Fragment slot="title">Agentic<br />Design<br />Kits</Fragment>
     <p class="hero-lead mt-4">
-      Agentic Driven Develop&shy;ment: a set of rules an agent follows combined with your prompts to
-      create beautiful bespoke UIs and websites.
+      Agentic Driven Develop&shy;ment: you have an idea, and an agent to build it. A kit gives that
+      agent an eye for design, with clear rules for type, color and layout, so your site comes out
+      beautiful and bespoke.
     </p>
     <div class="btn-group mt-8">
       <a class="btn no-underline" href="#kits">See the kits</a>
@@ -118,36 +120,25 @@ const share = {
   </Hero>
 
   <section class="rule-thick mb-16 pt-8" aria-labelledby="kits">
-    <div class="grid gap-1 pb-6 md:grid-cols-[max(var(--row-num),5.5rem)_1fr_2.75rem] md:items-baseline md:gap-x-2">
-      <p class="num small whitespace-nowrap font-medium md:pl-2">01–{String(kits.length).padStart(2, '0')}</p>
-      <h2 class="h2" id="kits">The kits</h2>
-    </div>
-    <ul>
+    <h2 class="h2 mb-3" id="kits">The kits</h2>
+    <p class="mb-10 max-w-2xl">
+      Every kit comes with light and dark modes. Your site follows each visitor’s system setting, and
+      they can switch with a toggle.
+    </p>
+    {/* The kit's CardGrid markup, by hand: a card opens with its kit's mark in place of a number,
+        so it is one column, and its colors sit above the button. As in CardGrid, the button is the
+        card's one link. The colors and button keep to the bottom, so they line up across a row. */}
+    <ul class="card-grid">
       {
         kits.map((kit) => (
-          <li class="row grid grid-cols-[1fr_auto] gap-y-1 p-4 md:grid-cols-[max(var(--row-num),5.5rem)_1fr_2.75rem] md:items-start md:gap-x-2 md:px-0 md:py-5">
-            {/* The kit's mark: its initials in the oval badge, filled in that kit's own primary
-                button colors. The name beside it says the same, so the badge is hidden from
-                screen readers. */}
-            <span class="col-start-1 row-start-1 md:pl-4" aria-hidden="true">
-              <Ellipse code={kit.code} solid class={`kit-badge kit-badge--${kit.pkg}`} />
-            </span>
-            <span class="col-span-2 row-start-2 md:col-span-1 md:col-start-2 md:row-start-1">
-              <a class="title block" href={kit.href}>{kit.name}</a>
-              <span class="row-meta muted mt-1 block max-w-2xl">{kit.description}</span>
-              <span class="mt-3 flex gap-1.5" aria-hidden="true">
-                {kit.swatches.map((color) => <span class="swatch" style={`background: ${color}`} />)}
-              </span>
-            </span>
-            {/* The arrow in the end slot is the kit's RowArrow: a second, 44px target for the same
-                demo, for the pointer only: out of the tab order and hidden from screen readers,
-                which reach the demo through the name. The rest of the row stays plain text, so it
-                can be selected, and the row fills only while a link is hovered. */}
-            <span class="col-start-2 row-start-1 -my-2.5 flex items-center justify-center self-center md:col-start-3">
-              <a class="row-arrow" href={kit.href} tabindex="-1" aria-hidden="true">
-                <svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
-              </a>
-            </span>
+          <li class="card flex flex-col items-start gap-0 pt-6">
+            <KitMark pkg={kit.pkg} class="mb-6" />
+            <h3 class="card-title">{kit.name}</h3>
+            <p class="card-summary mt-2 mb-6">{kit.description}</p>
+            <div class="mt-auto flex gap-1.5" aria-hidden="true">
+              {kit.swatches.map((color) => <span class="swatch" style={`background: ${color}`} />)}
+            </div>
+            <a class="btn-outline btn-outline--tertiary mt-6 no-underline" href={kit.href} aria-label={`See the demo: ${kit.name}`}>See the demo<span class="ext-arrow" aria-hidden="true">↗</span></a>
           </li>
         ))
       }
@@ -157,8 +148,8 @@ const share = {
   <section class="rule-thick mb-16 pt-8" aria-labelledby="plain-words">
     <h2 class="h2 mb-3" id="plain-words">Prompt your agent in plain words</h2>
     <p class="mb-5 max-w-2xl">
-      Say what you want the way you would to a designer. The agent knows which component fits each
-      request:
+      Pretend you’re working with a designer, and describe what you need. The agent knows which
+      component fits each request:
     </p>
     {/* The same list as on each demo's Agentic Driven Development page: a term over its
         description on a phone, two columns from 640px. The column labels are for sighted readers;
@@ -184,12 +175,12 @@ const share = {
   <section class="rule-thick mb-16 pt-8" aria-labelledby="kit-features">
     <h2 class="h2 mb-3" id="kit-features">Kit features</h2>
     <p class="mb-5 max-w-2xl">
-      Each demo shows all of it working, in light and dark, so you can see what your agent will
+      Each demo shows all of it working, in light and dark modes, so you can see what your agent will
       build before it builds it.
     </p>
-    {/* The key to the initials on the buttons below, in the same oval badges as the list of kits,
-        since a phone has no hover to show a button's label. Hidden from screen readers: each
-        button's accessible name already says its kit in full. */}
+    {/* The key to the initials on the buttons below, in oval badges filled with each kit's own
+        colors, since a phone has no hover to show a button's label. Hidden from screen readers:
+        each button's accessible name already says its kit in full. */}
     <ul class="mb-8 flex flex-wrap gap-x-6 gap-y-3" aria-hidden="true">
       {
         kits.map((kit) => (
@@ -203,7 +194,7 @@ const share = {
     {/* The kit's CardGrid markup, by hand: each card has a page in the demos, so it ends with a
         tertiary button for each kit that has the page, in place of one, and its title is plain
         text. The buttons sit side by side. Each shows only the kit's initials, as on its oval
-        badge in the list of kits, outlined in a color of its own (.kit-btn--*); its hover label
+        badge in the key above, outlined in a color of its own (.kit-btn--*); its hover label
         names the kit, and its accessible name starts with the initials, as shown, then says the rest
         ("SM: See it in Swiss Minimal, Beautiful code"). */}
     <ul class="card-grid card-grid--2">
@@ -241,8 +232,8 @@ const share = {
         <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={1} class="text-xl" />Install a kit</h3>
         <div class="min-w-0 sm:pl-[var(--step-inset)]">
           <p class="mb-5 max-w-2xl">
-            The package brings the kit and its docs. The skill points your agent at them, so it reads
-            the rules by itself when a task calls for the kit. Requires Node 24 or later.
+            The package gives you the kit and its docs. The skill tells your agent where they are, so
+            it reads the rules on its own when a task calls for the kit. You’ll need Node 24 or later.
           </p>
           {
             kits.map((kit) => (
@@ -261,7 +252,7 @@ const share = {
         </div>
       </li>
       <li class="min-w-0">
-        <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={2} class="text-xl" />Describe your site</h3>
+        <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={2} class="text-xl" />Describe your application</h3>
         <div class="min-w-0 sm:pl-[var(--step-inset)]">
           <p class="mb-5 max-w-2xl">
             Copy the prompt into Claude Code, Cursor or another coding agent, and change the pages to
@@ -296,12 +287,12 @@ const share = {
         <h3 class="h3 mb-4 flex items-center gap-4"><NumCircle value={3} class="text-xl" />Check the result</h3>
         <div class="min-w-0 sm:pl-[var(--step-inset)]">
           <p class="max-w-2xl">
-            Building isn't passing. Have your agent run the kit's check first:
+            A finished build isn’t a finished site. Have your agent run the kit's check first:
             <code>npx swiss-minimal-check</code> (or <code>verdigris-check</code>,
-            <code>kernel-mono-check</code>) reads the site against the rules and lists each break to
-            fix. Then look at each page on a phone and a desktop, in light and dark, against the "Do
-            not" list in the kit's DESIGN.md. The kit's accessibility tests find low contrast and
-            missing labels.
+            <code>kernel-mono-check</code>) reads the site against the rules and lists anything to
+            fix. Then look at each page yourself, on a phone and a desktop, in light and dark modes, with
+            the "Do not" list in the kit's DESIGN.md beside you. The kit's accessibility tests catch
+            low contrast and missing labels.
           </p>
         </div>
       </li>
@@ -354,7 +345,7 @@ const share = {
     timer = window.setTimeout(() => delete toast.dataset.show, 4000);
   };
 
-  // Copy prompt, under "Describe your site": puts that kit's prompt on the clipboard, and says so.
+  // Copy prompt, under "Describe your application": puts that kit's prompt on the clipboard, and says so.
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-prompt]')) {
     button.addEventListener('click', async () => {
       const prompt = document.querySelector(`[data-prompt="${button.dataset.copyPrompt}"]`)?.textContent ?? '';

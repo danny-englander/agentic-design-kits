@@ -110,9 +110,9 @@ export const features: Feature[] = [
   {
     date: '2026-12-01',
     title: 'The home page shows how to prompt your agent',
-    body: 'The home page now follows the same three steps as Agentic Driven Development: install the skill, describe your site, check the result. “Use it with your agent” starts with the command that installs the skill, then the prompt to copy, then “Keep prompting in plain words”: four example prompts, beside the components the agent builds for each.',
+    body: 'The home page now follows the same three steps as Agentic Driven Development: install the skill, describe your application, check the result. “Use it with your agent” starts with the command that installs the skill, then the prompt to copy, then “Keep prompting in plain words”: four example prompts, beside the components the agent builds for each.',
     details: [
-      'On Agentic Driven Development, the second step is now “Describe your site”, and the table of example prompts is headed “Prompt your agent in plain words”, with “You prompt” over its first column.',
+      'On Agentic Driven Development, the second step is now “Describe your application”, and the table of example prompts is headed “Prompt your agent in plain words”, with “You prompt” over its first column.',
       'The home page links straight to “Restyling a site you already have?” on Agentic Driven Development, at /agentic-driven-development/#restyle.',
     ],
   },
@@ -210,8 +210,8 @@ export const features: Feature[] = [
   },
   {
     date: '2026-11-16',
-    title: 'Your light or dark choice follows you here',
-    body: 'Pick light or dark on agenticdesignkits.com, then open a demo from it, and the demo opens the same way, and remembers it.',
+    title: 'Your choice of light or dark mode follows you here',
+    body: 'Pick light or dark mode on agenticdesignkits.com, then open a demo from it, and the demo opens the same way, and remembers it.',
     details: [
       'A link can carry the choice as `?theme=light` or `?theme=dark`. `BaseLayout` applies it before the page draws, saves it as the site’s choice and takes it out of the address bar.',
       'With no choice made, nothing is passed and every site follows the system setting.',
@@ -421,7 +421,7 @@ export const features: Feature[] = [
     title: 'Tabs in title case',
     body: 'The tabs in the menu now read Menu, Contact and Features rather than all capitals, a little larger, so they are easier to read. The Components page shows them too.',
     details: [
-      '`.panel-tab` sets no capitals now, at 1rem, so a label shows as you write it.',
+      '`.panel-tab` no longer uses all caps. It is set at 1rem, and a label shows as you write it.',
       'Sites on the kit: copy the new `theme.css` in, and check your tab labels are in title case.',
     ],
   },
@@ -634,7 +634,7 @@ export const features: Feature[] = [
   {
     date: '2026-10-20',
     title: 'Oval badges',
-    body: 'Short codes like CH sit in an oval, like the sticker on a Swiss car, plain or solid, in light and dark. See the About page.',
+    body: 'Short codes like CH sit in an oval, like the sticker on a Swiss car, plain or solid, in light and dark modes. See the About page.',
   },
   {
     date: '2026-10-20',

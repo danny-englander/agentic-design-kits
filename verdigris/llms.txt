@@ -1,6 +1,6 @@
 # Verdigris
 
-> An agentic design kit for any web stack (plain CSS and a few small vanilla scripts, with Astro components and a Tailwind v4 entry point as optional extras), built on Swiss Minimal and written as rules for an AI coding agent to read and build from. A strict grid, one family (Cormorant), copper green and copper, and ornament that earns its place. No capitals anywhere.
+> An agentic design kit for any web stack (plain CSS and a few small vanilla scripts, with Astro components and a Tailwind v4 entry point as optional extras), built on Swiss Minimal and written as rules for an AI coding agent to read and build from. A strict grid, one family (Cormorant), copper green and copper, and ornament that earns its place. No all-caps text.
 
 This file is the index of what the npm package holds (`node_modules/@agentic-design-kits/verdigris/`). Every path below is in the package, at the version that is installed. Start with USING.md. Swiss Minimal is installed with this package, beside it (`node_modules/@agentic-design-kits/swiss-minimal/`); in Astro, import everything from `@agentic-design-kits/verdigris`, never from Swiss Minimal. A site on any other stack loads Swiss Minimal's `kit/theme.css` and scripts, then this kit's stylesheets: USING.md says how. Don't edit these files in `node_modules`; a fix belongs in the kit's repository.
 
@@ -9,7 +9,7 @@ This file is the index of what the npm package holds (`node_modules/@agentic-des
 - [USING.md](USING.md): Start here. The steps for starting a new site with the kit, and for restyling an existing site.
 - [DESIGN.md](DESIGN.md): The rules: color, type, layout, ornament, iconography, images, motion, accessibility, the Tailwind setup and the "Do not" list.
 - [COMPONENTS.md](COMPONENTS.md): Markup, behavior and do's and don'ts for each component. Read the parts you will use.
-- [tokens.json](tokens.json): Every token value, light and dark, with a note on what each is for. If the stylesheets disagree, tokens.json wins.
+- [tokens.json](tokens.json): Every token value, for light and dark modes, with a note on what each is for. If the stylesheets disagree, tokens.json wins.
 - [TOOLING.md](../swiss-minimal/TOOLING.md): In Swiss Minimal's package, and serves both kits: accessibility tests with Playwright and axe to copy into a site, and a manual checklist.
 
 ## Kit

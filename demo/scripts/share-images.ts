@@ -37,7 +37,7 @@ const card = ({ paper, ink }: { paper: string; ink: string }) => `<!doctype html
   <h1>Swiss<br>Minimal</h1>
   <span class="ellipse">CH</span>
   <div class="foot">
-    <p class="lead">A design kit your AI agent can implement.<br>Type-led, flat color, thick rules.</p>
+    <p class="lead">A design kit your AI agent can implement.<br>Bold type, flat color, thick lines.</p>
     <p class="url">swissminimal.ch</p>
   </div>
 </div>

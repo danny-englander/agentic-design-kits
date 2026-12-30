@@ -1,6 +1,6 @@
 ---
 name: kernel-mono
-description: Build or restyle a website with the Kernel Mono design kit (@agentic-design-kits/kernel-mono), a monospace kit in Martian Mono, black, white and one yellow, with slabs of color and line icons, built on Swiss Minimal: plain CSS and small vanilla scripts for any web stack, with optional Astro components and a Tailwind v4 entry point. Use when a project has the kit installed or the user asks for Kernel Mono, and the task is to start a site, add or change a page or component, restyle an existing site, or check a page against the kit's rules.
+description: Build or restyle a website with the Kernel Mono design kit (@agentic-design-kits/kernel-mono), a kit set in the monospace font Martian Mono, black and white with yellow as the only color, with slabs of color and line icons, built on Swiss Minimal: plain CSS and small vanilla scripts for any web stack, with optional Astro components and a Tailwind v4 entry point. Use when a project has the kit installed or the user asks for Kernel Mono, and the task is to start a site, add or change a page or component, restyle an existing site, or check a page against the kit's rules.
 ---
 
 # Kernel Mono
@@ -30,7 +30,7 @@ Paths are inside `node_modules/@agentic-design-kits/kernel-mono/` unless they sa
 
 - In Astro, import everything from `@agentic-design-kits/kernel-mono` (`/tailwind.css`, `/astro/Hero.astro`, `/types`). A site on any other stack links the kit's stylesheets and scripts and copies each component's markup from `COMPONENTS.md`, as `USING.md` says. Never edit files in `node_modules`.
 - Use the kit's classes and token utilities. Never add a color, a typeface, a shadow or a radius the kit does not have.
-- No capitals anywhere on a page, and no text under 14px. One family, Martian Mono, for text and code alike.
+- No all-caps text on a page, and no text under 14px. One family, Martian Mono, for text and code alike.
 - Yellow never sits on white: in the light theme it appears only on black (the slab, the primary button). See Color in `DESIGN.md`.
 - Icons go beside words, never in their place. Use `Mark.astro`'s line icons; an icon-only control needs a verb-first `aria-label`. See Iconography in `DESIGN.md`.
 - When the kit has no component for something, build it from the rules in `DESIGN.md`. When a rule and the request conflict, say so before going on.
@@ -39,4 +39,4 @@ Paths are inside `node_modules/@agentic-design-kits/kernel-mono/` unless they sa
 
 Run `npx kernel-mono-check` in the site. It reads the source against the kit's rules and lists each break with its file and line. Fix every FAIL and run it again until there are none; fix each WARN or leave it on purpose with a `kit-allow` note (`USING.md` says how, in "Check before calling it done").
 
-Then check each page against the "Do not" list in `DESIGN.md`, at about 375px and 1280px wide, in light and dark. Run the site's type check and tests, and the axe tests from `TOOLING.md` if the site has them.
+Then check each page against the "Do not" list in `DESIGN.md`, at about 375px and 1280px wide, in light and dark modes. Run the site's type check and tests, and the axe tests from `TOOLING.md` if the site has them.

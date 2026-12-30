@@ -61,7 +61,7 @@ export default defineConfig({
 
 ### What to scan
 
-A one-page site has few URLs but many states. Scan each one that changes what is on screen, in **both themes** (contrast differs). Skip the lines for parts the site doesn't have: a new site of plain pages scans every page in light and dark, and that is all.
+A one-page site has few URLs but many states. Scan each one that changes what is on screen, in **both themes** (contrast differs). Skip the lines for parts the site doesn't have: a new site of plain pages scans every page in light and dark modes, and that is all.
 
 - every page (for pages built from one template, such as blog posts, one of each is enough);
 - each tab of the panel (open it with its deep link, `/#contact`, or a click);
@@ -181,13 +181,13 @@ It reads patterns in the source; it doesn't render the page. So it catches the r
 - contrast, an accessible name or focus order: the axe scan is for those;
 - whether the layout keeps to the grid, whether an image is content or filler, or whether text sits on a picture;
 - whether the accent marks the one thing that matters on a screen;
-- how a page looks on a phone and a desktop, in light and dark.
+- how a page looks on a phone and a desktop, in light and dark modes.
 
 The manual checks below cover the last three. So a site is checked in this order: the design check, until nothing fails; then the tests (`npx astro check`, `npm run build`, `npm test` with the axe scan); then the manual checks, by eye.
 
 ## Manual checks
 
-What the automated tests can't see. Run through it in a real browser at about 375px and 1280px wide, in light and dark, before a release or after restyling a site. Skip the lines for components the site doesn't use.
+What the automated tests can't see. Run through it in a real browser at about 375px and 1280px wide, in light and dark modes, before a release or after restyling a site. Skip the lines for components the site doesn't use.
 
 - [ ] The first Tab on a page shows Skip to main content at the top left; Enter moves past the top bar, and the next Tab lands in the page.
 - [ ] Menu button opens the panel; the top bar turns dark with it; the page behind doesn't scroll.
@@ -203,7 +203,7 @@ What the automated tests can't see. Run through it in a real browser at about 37
 - [ ] Accordions: only one open per level; nested level works; plus becomes minus.
 - [ ] Page accordions: a link that ends in its `#id` arrives with it open and its heading clear of the top bar; Copy link copies that link and says so.
 - [ ] Current page is underlined in the accent in the menu.
-- [ ] Swiss Minimal only: with `data-accent="azure"`, every accent mark turns azure in light and dark, and nothing else changes. (Verdigris has one palette.)
+- [ ] Swiss Minimal only: with `data-accent="azure"`, every accent mark turns azure in light and dark modes, and nothing else changes. (Verdigris has one palette.)
 - [ ] Theme toggle switches and remembers; reloading in dark shows no flash of light.
 - [ ] Filters: hide/show, keep numbers, status line updates, URL updates and is read on load, live region announces.
 - [ ] Forms: switches and radios work from the keyboard and show the accent when on; required fields show ⁕; a form that submits confirms with a toast above any bottom bar.
@@ -211,7 +211,7 @@ What the automated tests can't see. Run through it in a real browser at about 37
 - [ ] Blog index: the featured post sits beside its square image from 768px and stacks text first on a phone; it isn't repeated in the list below; it stays on top of every page.
 - [ ] Pager: the current page is filled; Newer and Older lead to the right pages and are missing on the first and last; the numbers wrap under them on a phone; page 2 and on have the page number in their title. In a `data-paged` wrapper, a page turns without a reload and glides up to the top of the list, and Back returns to where you were.
 - [ ] Blog post: one `h1`; the byline wraps on a phone; headings, lists, quotes and tables in the body need no classes; Previous and Next link to the older and newer posts.
-- [ ] Code colors: magenta keywords, teal strings, orange numbers and names, grey comments, readable in light and dark; no background or color comes from the highlighter itself.
+- [ ] Code colors: magenta keywords, teal strings, orange numbers and names, grey comments, readable in light and dark modes; no background or color comes from the highlighter itself.
 - [ ] A long title in a bottom bar scrolls three rounds, then rests with an ellipsis.
 - [ ] With Reduce Motion on (macOS: System Settings > Accessibility > Display), nothing slides or loops.
 - [ ] `npm run build` passes with no errors or warnings.
@@ -246,7 +246,7 @@ It reads each site's `dist/`, so build first, or pass `--build`. The script is `
 
 The list of hardest sentences shows each sentence as written, code included.
 
-**Reading the report.** Each site gets a table: the page's grade, its words and sentences, how many sentences are above the target, and how many short pieces were left out. A page's grade comes from all its sentences together, so one long sentence counts for little on a long page. The hardest sentences are where to start rewriting. The grade is a rough guide, not a judgment. A list of names in one long sentence scores high, and splitting it into a bulleted list reads better and scores lower. A short sentence with one long word ("No capitals anywhere, for accessibility.") also scores high and is fine as it is.
+**Reading the report.** Each site gets a table: the page's grade, its words and sentences, how many sentences are above the target, and how many short pieces were left out. A page's grade comes from all its sentences together, so one long sentence counts for little on a long page. The hardest sentences are where to start rewriting. The grade is a rough guide, not a judgment. A list of names in one long sentence scores high, and splitting it into a bulleted list reads better and scores lower. A short sentence with one long word ("Nothing is capitalized, for accessibility.") also scores high and is fine as it is.
 
 **Why this formula and these packages.** Flesch-Kincaid gives a school grade, which is how the target is set. The script uses [`flesch-kincaid`](https://github.com/words/flesch-kincaid) and [`syllable`](https://github.com/words/syllable), both small, typed and from the same maintainer as remark. The script splits the sentences itself, so it can score each one and list the hardest. Packages that take a whole text and return a score, such as `text-readability`, count sentences with their own rules and can't say which sentence is hard. Vale's readability rules give the same grade but score a whole file, and Vale is a separate program to install.
 

@@ -4,7 +4,7 @@
 
 # Kernel Mono Design Kit
 
-A design kit your AI agent can implement, in plain CSS for any web stack: Swiss Minimal's strict grid, set in one monospace, Martian Mono, in black, white and one yellow, with slabs of color and line icons. No capitals anywhere, for accessibility.
+A design kit your AI agent can implement, in plain CSS for any web stack. It takes the Swiss modular grid and sets it in Martian Mono, an open-source (OFL) monospace font, for a geeky look. Black, white and yellow lead the way, with slabs of color and line icons. Nothing is set in all caps, so it's easier to read.
 
 The kit is stylesheets and a few small vanilla scripts, for any site that serves HTML. Astro components and a Tailwind v4 entry point come with it, as optional extras.
 
@@ -53,7 +53,7 @@ To update, run `npm update`. Versions follow the release date: `2026.1113.0` is 
 - `llms.txt`: an index of the files below for AI agents, with one line on what each is for.
 - `DESIGN.md`: the rules (color, type, layout, images, motion, accessibility, the Tailwind setup) and a "Do not" list. Read it first.
 - `COMPONENTS.md`: the markup, behavior and do's and don'ts for each component.
-- `tokens.json`: every token value, light and dark.
+- `tokens.json`: every token value, for light and dark modes.
 - `kit/`: what makes this Kernel Mono: `tailwind.css`, `kernel-mono.css`, `fonts.css` and the components written here (`BaseLayout`, `Mark`, `SlabHero`, `Terminal`, `Tiles`). `kit/shared/` passes on Swiss Minimal's components and scripts.
 - `check/`: the design check, `npx kernel-mono-check`. It reads a site's source against this kit's rules and lists each break with its file and line, so an agent can fix them and run it again.
 - `fonts/`: Martian Mono, one variable file for text and code alike.

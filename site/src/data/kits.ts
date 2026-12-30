@@ -16,7 +16,7 @@ Follow "Starting a new site with the kit" in ${repo}/blob/main/USING.md
 Pages: Home, Work, About and Contact. Accent: azure.
 Add an AGENTS.md for the site that points at the kit's docs.`,
     description:
-      "Swiss / Bauhaus. Type-led, flat color, thick rules, one typeface: Overused Grotesk. One accent for each site, vermilion or azure. Light and dark modes are built in, following the visitor's system setting or a toggle.",
+      'Swiss and Bauhaus design at its plainest: bold type, flat color, thick lines and one typeface, Overused Grotesk. Pick one accent for your site, vermilion or azure.',
     // paper, ink, vermilion, azure
     swatches: ['#f3f0e9', '#0e0e0e', '#e5301b', '#0f8f8c'],
   },
@@ -32,7 +32,7 @@ Follow "Starting a new site with the kit" in ${repo}/blob/main/verdigris/USING.m
 Pages: Home, Work, About and Contact.
 Add an AGENTS.md for the site that points at the kit's docs.`,
     description:
-      "Swiss Minimal's strict grid, set in Cormorant, in copper green and copper, with engraved line work. No capitals anywhere. Light and dark modes are built in, following the visitor's system setting or a toggle.",
+      'The Swiss modular grid with an old-world feel. Cormorant, an elegant open-source serif, is paired with copper green, warm copper and line work that looks engraved.',
     // paper, ink, verdigris, copper
     swatches: ['#f6edd7', '#10201f', '#328f6c', '#b0612f'],
   },
@@ -48,7 +48,7 @@ Follow "Starting a new site with the kit" in ${repo}/blob/main/kernel-mono/USING
 Pages: Home, Notes, About and Contact.
 Add an AGENTS.md for the site that points at the kit's docs.`,
     description:
-      "Swiss Minimal's strict grid, set in one monospace, Martian Mono, in black, white and one yellow, with slabs of color and line icons. No capitals anywhere. Light and dark modes are built in, following the visitor's system setting or a toggle.",
+      'Built on the Swiss modular grid and set in Martian Mono, an open-source (OFL) monospace font, for a geeky look. Black, white and yellow lead the way, with slabs of color and line icons.',
     // paper, ink, yellow, the dark slab's gold
     swatches: ['#ffffff', '#0b0b0b', '#f7d117', '#cfac00'],
   },
@@ -69,28 +69,28 @@ export const parts: Card[] = [
   {
     title: 'The rules',
     href: `${repo}/blob/main/DESIGN.md`,
-    summary: 'DESIGN.md: rules for color, type, layout, images, motion and accessibility. It also lists what not to do.',
+    summary: 'DESIGN.md: how everything should look and behave, from color and type to motion. It also lists what not to do.',
     action: 'Read it',
     external: true,
   },
   {
     title: 'The parts',
     href: `${repo}/blob/main/COMPONENTS.md`,
-    summary: 'COMPONENTS.md: the markup and behavior of each component, and what to do and not do with it.',
+    summary: 'COMPONENTS.md: how to build each component, how it behaves, and what to avoid.',
     action: 'Read it',
     external: true,
   },
   {
     title: 'The steps',
     href: `${repo}/blob/main/USING.md`,
-    summary: 'USING.md: how an agent starts a new site with the kit, or restyles one you already have.',
+    summary: 'USING.md: how your agent starts a new site with the kit, or restyles the one you have.',
     action: 'Read it',
     external: true,
   },
   {
     title: 'The values',
     href: `${repo}/blob/main/tokens.json`,
-    summary: 'tokens.json: every token as data, with its value in light and dark, what it is for, and its contrast.',
+    summary: 'tokens.json: every design value in one file, in light and dark modes, with what it’s for and its contrast.',
     action: 'Read it',
     external: true,
   },
@@ -118,40 +118,40 @@ export const highlights: { title: string; path: string; see: string; summary: st
     path: '/beautiful-code/',
     see: 'See it',
     summary:
-      'Code blocks in the kit’s own colors, with samples in several languages. Each color has a contrast of 4.5:1 or more, in light and dark.',
+      'Code that’s a pleasure to read, in the kit’s own colors, with samples in several languages. Every color has strong contrast (4.5:1 or more), in light and dark modes.',
   },
   {
     title: 'Bespoke typography',
     path: '/type-and-color/',
     see: 'See it',
     summary:
-      'One family per kit, a fixed scale and a few weights. Every type style and color token on one page, with its contrast ratio.',
+      'One type family per kit, a fixed scale and just a few weights. See every type style and color on one page, with its contrast ratio.',
   },
   {
     title: 'Elegant galleries',
     path: '/gallery/',
     see: 'See them',
     summary:
-      'Artwork shown whole, in columns or in rows of one height. Each image has alt text and a caption.',
+      'Your artwork, shown whole, in columns or in even rows. Every image gets a caption, and alt text for people who can’t see it.',
   },
   {
     title: 'Accessible forms, beautifully styled',
     path: '/forms/',
     see: 'See them',
-    summary: 'Text fields, select lists, radios, switches, dates, a file picker, and more.',
+    summary: 'Everything a form needs, from text fields and switches to date and file pickers.',
   },
   {
     title: 'Full-featured MDX blog',
     path: '/blog/',
     see: 'See it',
     summary:
-      'Everything you need to publish. A featured post sits on top of a list that runs over several pages. A post can hold galleries, videos and wide blocks, and links to the next and previous ones.',
+      'Everything you need to publish. Feature one post at the top, and list the rest below it, page by page. Posts can hold galleries, videos and wide blocks, and they link to the ones before and after.',
   },
   {
     title: `${Math.floor(componentCount.swissMinimal / 10) * 10}+ components`,
     path: '/components/',
     see: 'See them',
-    summary: 'Buttons, cards, lists, dialogs, and panels that slide down from the top.',
+    summary: 'The pieces of a whole site: buttons, cards, lists, dialogs, and panels that slide down from the top.',
   },
 ];
 
