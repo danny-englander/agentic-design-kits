@@ -8,6 +8,11 @@ import type { Feature } from '@agentic-design-kits/kernel-mono/types';
 export const features: Feature[] = [
   {
     date: '2026-12-31',
+    title: 'The “new” dot comes before the label',
+    body: 'In the menu, the dot that marks something new now sits to the left of “Changelog”, level with the text. Before, it was raised after the word.',
+  },
+  {
+    date: '2026-12-31',
     title: 'A top bar that fits small phones',
     body: 'Pages no longer slide sideways on a phone when the menu has something new to show, on the narrowest screens, or with larger text in the browser. Its mark stays square, and the open menu’s tabs stay clear of the bar.',
   },

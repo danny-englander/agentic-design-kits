@@ -8,6 +8,11 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
 export const features: Feature[] = [
   {
     date: '2026-12-31',
+    title: 'The “new” dot comes before the label',
+    body: 'In the menu, the dot that marks something new now sits to the left of “Changelog”, level with the text. Before, it was raised after the word.',
+  },
+  {
+    date: '2026-12-31',
     title: 'Slightly darker secondary text in light',
     body: 'In light, muted text (dates, counts, sublines, captions) is a deeper green-gray, `#445250` in place of `#566460`. Its contrast on the page goes from 5.3:1 to 7.0:1. Dark is unchanged.',
   },

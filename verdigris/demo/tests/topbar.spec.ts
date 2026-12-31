@@ -27,3 +27,23 @@ test('with the new dot showing, the page does not scroll sideways', async ({ bro
     await context.close();
   }
 });
+
+// The dot on the Changelog tab hangs to the left of the label. On a narrow phone that tab wraps to
+// the start of a line, where the dot has only the page's side padding to sit in.
+test('the new dot comes before the Changelog label, on screen', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('verdigris-demo:features-seen', '2000-01-01'));
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/#menu');
+    const dot = page.locator('.new-dot--tab');
+    await expect(dot).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const dotBox = (await dot.boundingBox())!;
+    const label = (await page.locator('#tab-changelog .panel-tab-num').boundingBox())!;
+    const before = (await page.locator('#tab-contact').boundingBox())!;
+    expect(dotBox.x, `${width}px: on screen`).toBeGreaterThanOrEqual(0);
+    expect(dotBox.x + dotBox.width, `${width}px: left of the label`).toBeLessThan(label.x);
+    expect(Math.abs(dotBox.y + dotBox.height / 2 - (label.y + label.height / 2)), `${width}px: level with it`).toBeLessThan(2);
+    if (Math.abs(before.y - label.y) < 10) expect(dotBox.x, `${width}px: clear of the tab before`).toBeGreaterThan(before.x + before.width);
+  }
+});
