@@ -9,7 +9,7 @@
 :root, :root[data-accent] {
   --paper: #f6edd7;        /* page background */
   --ink: #10201f;          /* text and rules, a green-black (14.4:1) */
-  --muted: #566460;        /* secondary text (5.3:1) */
+  --muted: #34413f;        /* secondary text (9.1:1) */
   --rule: #c9c5b4;         /* thin row dividers, decorative */
   --accent: #328f6c;       /* verdigris: large shapes and the focus ring only (3.4:1) */
   --accent-ink: #ffffff;   /* text on a verdigris fill (6.3:1) */
