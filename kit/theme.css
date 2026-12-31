@@ -530,8 +530,8 @@ html[data-drawer-open] .topbar { --tb-bg: var(--bar); --tb-fg: var(--bar-ink); }
 @starting-style { .info-tip-text:popover-open { opacity: 0; } }
 
 /* "New" dot: a small accent dot on a button's top-right corner, ringed in the bar's color so it
-   stands clear of the border, and a matching one after a tab's label. Both sit out of the text
-   flow, so they never wrap onto a line of their own on a phone. Round, like the spinner. */
+   stands clear of the border, and a matching one before a tab's label, level with its text. Both
+   sit out of the text flow, so nothing moves when the dot goes. Round, like the spinner. */
 .new-dot {
   display: inline-block; width: 0.5rem; height: 0.5rem;
   border-radius: 9999px; background: var(--accent);
@@ -542,7 +542,7 @@ html[data-drawer-open] .topbar { --tb-bg: var(--bar); --tb-fg: var(--bar-ink); }
   width: 0.75rem; height: 0.75rem;
   border: 2px solid var(--tb-bg);
 }
-.new-dot--tab { position: absolute; top: 0; right: -0.7rem; }
+.new-dot--tab { position: absolute; top: calc(50% - 0.5rem); left: -0.8rem; }   /* 50%, less half the dot and half the tab's bottom padding */
 
 /* Banner: one message under the top bar, on the toast's dark block and accent edge. It is in the
    page's flow, so it scrolls away with the page. The X is two bars, like the dialog's,
