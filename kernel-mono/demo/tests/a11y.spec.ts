@@ -50,7 +50,7 @@ for (const accent of ACCENTS) {
       for (const tab of TABS) {
         test(`menu "${tab}" tab has no violations`, async ({ page }) => {
           // A returning visitor, so the "new" dot shows too.
-          await page.addInitScript(() => localStorage.setItem('swiss-demo:features-seen', '2000-01-01'));
+          await page.addInitScript(() => localStorage.setItem('kernel-mono-demo:features-seen', '2000-01-01'));
           await open(page, `/#${tab}`);
           await expect(page.locator(`#panel-${tab}`)).toBeVisible();
           await settle(page);

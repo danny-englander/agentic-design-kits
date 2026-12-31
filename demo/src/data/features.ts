@@ -7,6 +7,11 @@ import type { Feature } from '@agentic-design-kits/swiss-minimal/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-31',
+    title: 'The “new” dot comes before the label',
+    body: 'In the menu, the dot that marks something new now sits to the left of “Changelog”, level with the text. Before, it was raised after the word.',
+  },
+  {
     date: '2026-12-28',
     title: 'Link straight to an accordion',
     body: 'A link to an accordion now brings you to it already open. To get the link, open the accordion and press Copy link. Try it on “A starting AGENTS.md” on Agentic Driven Development.',
