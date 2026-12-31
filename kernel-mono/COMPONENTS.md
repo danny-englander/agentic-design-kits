@@ -227,14 +227,14 @@ Numbered tabs across the top of the slide-down panel ("01 Menu  02 Contact  03 C
 
 ## NewDot
 
-A small accent dot that tells a returning visitor something was added since they last looked: on the menu button's corner and after the label of the tab that lists what is new.
+A small accent dot that tells a returning visitor something was added since they last looked: on the menu button's corner and before the label of the tab that lists what is new.
 
 **Markup.** On the button, `<span data-new-dot class="new-dot new-dot--button" aria-hidden="true" hidden></span>`; on the tab, `<span data-new-dot class="new-dot new-dot--tab" hidden><span class="sr-only">(new)</span></span>`. The settings go on the panel as `data-new-*` attributes, and `kit/new-dot.js` does the rest. In Astro, pass `newDot={{ latest, tab: 'changelog', key: 'mysite:changelog-seen', note: 'changelog updated', returning: ['theme', 'mysite:favorites'] }}` to `BaseLayout`.
 
 - **Who sees it.** The newest date is compared with the one this browser last saw (localStorage, YYYY-MM-DD strings). A first visit has nothing to catch up on: it is marked seen with no dot. A returning visitor (any key in `returning` is saved) who has not seen the newest date gets the dot. Don't list a key that every page writes on load, or every first visit counts as returning.
 - **Clearing.** Opening that tab, by click, key, link or `#hash`, clears it for good.
 - **Saying it.** The button's name becomes "Menu, changelog updated" and its hover label "Menu · Changelog updated" (`note` sets the words; without it, "new features"); the tab reads "(new)" to screen readers.
-- **Shape.** Round (`radius-round`): 0.5rem on the tab, 0.75rem on the button with a 2px ring in the bar's color so it stands clear of the border. Both are absolutely placed, so the dot never wraps onto its own line on a phone.
+- **Shape.** Round (`radius-round`): 0.5rem on the tab, 0.75rem on the button with a 2px ring in the bar's color so it stands clear of the border. On the tab it sits to the left of the label, level with the text, wherever its span is in the markup. Both are absolutely placed, so nothing moves when the dot goes; at the start of a line on a phone, the tab's dot hangs in the page's side padding.
 - In plain `accent`: it is a mark, not text.
 
 **Don't.** Show a count, animate it, or use it for anything but "new since your last visit".
