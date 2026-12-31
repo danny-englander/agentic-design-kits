@@ -7,6 +7,19 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-31',
+    title: 'Slightly darker secondary text in light',
+    body: 'In light, muted text (dates, counts, sublines, captions) is a deeper green-gray, `#445250` in place of `#566460`. Its contrast on the page goes from 5.3:1 to 7.0:1. Dark is unchanged.',
+  },
+  {
+    date: '2026-12-31',
+    title: 'Body text back at medium weight',
+    body: 'Body text is set in Cormorant at 500 again, in place of 300, whose thin strokes were hard to read at text sizes. Every paragraph, list item and card summary changes with it, and so do sublines, captions and footnotes. Lines stay 1.6 apart, and large titles and leads stay light.',
+    details: [
+      'Sites on the kit get the change through one token, `--weight-body`, with no markup to touch.',
+    ],
+  },
+  {
     date: '2026-12-28',
     title: 'Link straight to an accordion',
     body: 'A link to an accordion now brings you to it already open. To get the link, open the accordion and press Copy link. Try it on “A starting AGENTS.md” on Agentic Driven Development.',

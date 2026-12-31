@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// The body is set at 300, which is too thin for Source Code Pro. Axe measures color, not weight.
+// Code sets its own weight, 400: under that, Source Code Pro is too thin. Axe measures color, not weight.
 test('code is never lighter than regular, in a block or in a sentence', async ({ page }) => {
   for (const path of ['/components/', '/beautiful-code/', '/agentic-driven-development/']) {
     await page.goto(path);
