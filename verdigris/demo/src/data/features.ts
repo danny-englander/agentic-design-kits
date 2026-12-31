@@ -8,6 +8,14 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
 export const features: Feature[] = [
   {
     date: '2026-12-31',
+    title: 'Body text back at medium weight',
+    body: 'Body text is set in Cormorant at 500 again, in place of 300, whose thin strokes were hard to read at text sizes. Every paragraph, list item and card summary changes with it, and so do sublines, captions and footnotes. Lines stay 1.6 apart, and large titles and leads stay light.',
+    details: [
+      'Sites on the kit get the change through one token, `--weight-body`, with no markup to touch.',
+    ],
+  },
+  {
+    date: '2026-12-31',
     title: 'Darker secondary text in light',
     body: 'In light, muted text (dates, counts, sublines, captions) is a deeper green-gray, `#34413f` in place of `#566460`, so Cormorant’s thin strokes are easier to read. Its contrast on the page goes from 5.3:1 to 9.1:1. Dark is unchanged.',
   },
