@@ -7,7 +7,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const THEMES = ['light', 'dark'] as const;
 const ACCENTS = ['kernel-mono'] as const;
-const PAGES = ['/', '/blog', '/blog/one-family-one-cell', '/blog/yellow-on-black-never-on-white', '/blog/why-the-cursor-stops-blinking', '/blog/icons-need-words', '/about', '/forms', '/components', '/gallery', '/agentic-driven-development', '/beautiful-code', '/type-and-color'];
+const PAGES = ['/', '/blog', '/blog/page/2', '/blog/fitting-wide-letters-on-a-small-phone', '/blog/when-a-y-hits-an-i', '/blog/the-one-drawing-that-keeps-moving', '/blog/the-slab-trades-places-in-the-dark', '/blog/why-the-ligatures-are-off', '/blog/titles-get-wider-text-does-not', '/blog/one-family-one-cell', '/blog/yellow-on-black-never-on-white', '/blog/why-the-cursor-stops-blinking', '/blog/icons-need-words', '/about', '/forms', '/components', '/gallery', '/agentic-driven-development', '/beautiful-code', '/type-and-color'];
 const TABS = ['menu', 'contact', 'changelog'];
 
 /** Wait for any running CSS animation or transition to finish. */
