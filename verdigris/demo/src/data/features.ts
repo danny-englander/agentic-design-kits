@@ -7,6 +7,11 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
  */
 export const features: Feature[] = [
   {
+    date: '2026-12-31',
+    title: 'Darker secondary text in light',
+    body: 'In light, muted text (dates, counts, sublines, captions) is a deeper green-gray, `#34413f` in place of `#566460`, so Cormorant’s thin strokes are easier to read. Its contrast on the page goes from 5.3:1 to 9.1:1. Dark is unchanged.',
+  },
+  {
     date: '2026-12-28',
     title: 'Link straight to an accordion',
     body: 'A link to an accordion now brings you to it already open. To get the link, open the accordion and press Copy link. Try it on “A starting AGENTS.md” on Agentic Driven Development.',
