@@ -7,6 +7,16 @@ import type { Feature } from '@agentic-design-kits/verdigris/types';
  */
 export const features: Feature[] = [
   {
+    date: '2027-01-01',
+    title: 'A loading note',
+    body: 'A spinner and a few words in the middle of the screen (`.loading-note`), for when something you asked for is slow to come. A wait under half a second shows nothing. Try it on the Components page.',
+  },
+  {
+    date: '2027-01-01',
+    title: 'Lighter equalizer bars',
+    body: 'The three moving bars that mark what is playing look the same, but no longer make the browser lay out the whole page again on every frame.',
+  },
+  {
     date: '2026-12-31',
     title: 'The “new” dot comes before the label',
     body: 'In the menu, the dot that marks something new now sits to the left of “Changelog”, level with the text. Before, it was raised after the word.',
