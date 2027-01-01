@@ -21,6 +21,58 @@ test('Show toast shows a toast', async ({ page }) => {
   await expect(page.locator('[data-toast]')).toHaveAttribute('data-show', 'true');
 });
 
+test('the loading note waits half a second, sits in the middle and then goes', async ({ page }) => {
+  await page.goto('/components');
+  const note = page.locator('[data-loading-note]');
+  const opacity = () => note.evaluate((el) => Number(getComputedStyle(el).opacity));
+  expect(await opacity()).toBe(0);
+  await page.getByRole('button', { name: 'Show a slow load' }).click();
+  await expect(note.getByRole('status')).toHaveText('Loading song');
+  await expect.poll(opacity).toBe(1);
+  await expect(note).toHaveCSS('pointer-events', 'none');
+  const off = await note.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const probe = document.body.appendChild(document.createElement('div'));
+    probe.style.cssText = 'position: fixed; height: var(--bar-h)'; // the bottom bar's height in pixels
+    const bar = probe.offsetHeight;
+    probe.remove();
+    return [box.x + box.width / 2 - document.documentElement.clientWidth / 2, box.y + box.height / 2 - (innerHeight - bar) / 2];
+  });
+  off.forEach((by) => expect(Math.abs(by)).toBeLessThan(2));
+  const { violations } = await new AxeBuilder({ page }).include('[data-loading-note]').analyze();
+  expect(violations).toEqual([]);
+  await expect.poll(opacity).toBe(0);
+  await expect(note.getByRole('status')).toBeEmpty();
+});
+
+test('a quick load never shows the loading note', async ({ page }) => {
+  await page.goto('/components');
+  const most = await page.evaluate(async () => {
+    const note = document.querySelector('[data-loading-note]')!;
+    document.querySelector<HTMLElement>('[data-loading-for="200"]')!.click();
+    let seen = 0;
+    const end = performance.now() + 900;
+    while (performance.now() < end) {
+      seen = Math.max(seen, Number(getComputedStyle(note).opacity));
+      await new Promise(requestAnimationFrame);
+    }
+    return seen;
+  });
+  expect(most).toBe(0);
+});
+
+test.describe('with motion allowed', () => {
+  test.use({ reducedMotion: 'no-preference' });
+  test('the equalizer moves without changing its size on the page', async ({ page }) => {
+    await page.goto('/components');
+    const bar = page.locator('.eq i').first();
+    const animated = await bar.evaluate((el) =>
+      el.getAnimations().flatMap((a) => (a.effect as KeyframeEffect).getKeyframes().flatMap((k) => Object.keys(k))));
+    expect(animated).toContain('transform');
+    expect(animated).not.toContain('height');
+  });
+});
+
 test('the sample menu opens two levels deep', async ({ page }) => {
   await page.goto('/components');
   const menu = page.locator('[data-panel-page] .menu-list');

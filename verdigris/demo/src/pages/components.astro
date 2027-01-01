@@ -185,7 +185,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
   </Section>
 
   <div class="[--tb-bg:var(--paper)] [--tb-fg:var(--ink)]">
-    <Section id="feedback" title="Feedback" range="06–11">
+    <Section id="feedback" title="Feedback" range="06–12">
       <ComponentEntry num={n()} name="Activity indicators" classes=".eq, .spinner">
         <Fragment slot="about">The equalizer marks what is playing now; the spinner says something is loading.</Fragment>
         <div class="flex items-center gap-8">
@@ -231,6 +231,14 @@ const noteCode = `.card-grid { container-type: inline-size; }
           </div>
         </div>
       </ComponentEntry>
+      <ComponentEntry num={n()} name="Loading note" classes=".loading-note, .spinner">
+        <Fragment slot="about">A spinner and a few words in the middle of the screen, while something the visitor asked for is slow to come. A wait under half a second shows nothing.</Fragment>
+        <div class="flex flex-wrap gap-3">
+          <button class="topbar-btn topbar-btn--text" type="button" data-loading-for="3000">Show a slow load</button>
+          <button class="topbar-btn topbar-btn--text" type="button" data-loading-for="200">Show a quick load</button>
+        </div>
+        <div class="loading-note" data-loading-note><span class="spinner" aria-hidden="true"></span><span role="status"></span></div>
+      </ComponentEntry>
       <ComponentEntry num={n()} name="Output panel" classes=".output, .output-log">
         <Fragment slot="about">A task's live output: a status beside the heading, a spinner while it runs, and the log in a dark block that scrolls. See it run on <a class="link" href="/forms/">Forms</a>.</Fragment>
         <!-- Inside an entry, so its heading is an h4 under the entry's h3. -->
@@ -243,7 +251,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </Section>
   </div>
 
-  <Section id="forms" title="Forms" range="12–17">
+  <Section id="forms" title="Forms" range="13–18">
     <ComponentEntry num={n()} name="Date and time" classes='.date-wrap, .field, type="date", "time"'>
       <Fragment slot="about">The browser's own date and time inputs as fields. Each opens a popup in the kit's style, with full keyboard control. The format follows the visitor's settings.</Fragment>
       <div class="grid max-w-md gap-x-6 gap-y-5 sm:grid-cols-2">
@@ -299,7 +307,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="lists" title="Lists" range="18–25">
+  <Section id="lists" title="Lists" range="19–26">
     <ComponentEntry num={n()} name="Closing note" classes=".closing-note">
       <Fragment slot="about">A bold rule that ends a list, over one quiet line about it.</Fragment>
       <p class="closing-note max-w-md">Kept on this device only.</p>
@@ -383,7 +391,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="number-circle" title="Number circle" range="26">
+  <Section id="number-circle" title="Number circle" range="27">
     <ComponentEntry num={n()} name="Number circle" classes=".num-circle, .num-circle--solid, .num-circle--accent, text-sm to text-4xl">
       <Fragment slot="about">A number in a circle, outlined or solid, for steps or for list rows. The accent version sets numbers apart, as on the entries of this page. It takes the color and size of the text around it, so a text utility sizes it, never below <code>text-sm</code>.</Fragment>
       <ul class="flex flex-wrap items-end gap-x-6 gap-y-4">
@@ -412,7 +420,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="frame" title="Page frame" range="27–34">
+  <Section id="frame" title="Page frame" range="28–35">
     <ComponentEntry num={n()} name="Banner" classes=".banner, .banner-close">
       <Fragment slot="about">The dark message under this page’s top bar, until you close it. Your browser remembers that, and a new message shows again.</Fragment>
       <button type="button" class="btn-outline" data-banner-again={banner.key}>Show it again</button>
@@ -448,7 +456,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="text" title="Text and images" range="35–38">
+  <Section id="text" title="Text and images" range="36–39">
     <ComponentEntry num={n()} name="Code block" classes="pre, .pre--bar">
       <Fragment slot="about">Code in Source Code Pro. Terminal output and logs go on the dark block, the same in both themes.</Fragment>
       <Code class="mb-4" code={'@import "@agentic-design-kits/verdigris/tailwind.css";'} lang="css" theme="css-variables" />
@@ -499,7 +507,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
     </ComponentEntry>
   </Section>
 
-  <Section id="titles" title="Titles, menus and footers" range="39–41">
+  <Section id="titles" title="Titles, menus and footers" range="40–42">
     <ComponentEntry num={n()} name="Footer" classes=".site-footer, .site-footer--bar">
       <Fragment slot="about">The traditional footer, as at the end of every page here: the name and a note on the left, the site's links on the right. It stacks on a phone. Plain, or on a dark block.</Fragment>
       <!-- Samples inside the entry are not the page's footer, so each names its links apart. -->
@@ -524,7 +532,7 @@ const noteCode = `.card-grid { container-type: inline-size; }
       <div class="page-title page-title--long mt-8 py-0"><p class="page-title-text">A longer title, over thirty characters</p></div>
     </ComponentEntry>
   </Section>
-  <Section id="ornament" title="Ornament" range="42–47">
+  <Section id="ornament" title="Ornament" range="43–48">
     <ComponentEntry num={n()} name="Scotch rule" classes=".rule-scotch, .rule-thick">
       <Fragment slot="about">A thick line and a thin one, read as one. It opens each section.</Fragment>
       <hr class="rule-scotch" />
@@ -572,6 +580,22 @@ const noteCode = `.card-grid { container-type: inline-size; }
 
   document.querySelectorAll<HTMLElement>('[data-toast-text]').forEach((button) => {
     button.addEventListener('click', () => toast(button.dataset.toastText ?? ''));
+  });
+
+  // The loading note: shown at once, and its CSS waits half a second, so the quick load never shows.
+  const note = document.querySelector<HTMLElement>('[data-loading-note]')!;
+  let loading = 0;
+  document.querySelectorAll<HTMLElement>('[data-loading-for]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const words = note.querySelector('[role="status"]')!;
+      clearTimeout(loading);
+      words.textContent = 'Loading song';
+      note.dataset.show = 'true';
+      loading = window.setTimeout(() => {
+        delete note.dataset.show;
+        words.textContent = '';
+      }, Number(button.dataset.loadingFor));
+    });
   });
 
   document.querySelectorAll<HTMLElement>('[data-copy]').forEach((button) => {
