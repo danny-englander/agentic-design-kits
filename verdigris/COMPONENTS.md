@@ -691,6 +691,25 @@ A short confirmation on a `bar` block with a 6px `accent-bright` left edge, bott
 
 **Use** for one-line confirmations that need no action, after the thing has really happened: a form's "Message sent." only once the send worked (see "A form with nowhere to send" under Field). Hide it after a few seconds. **Don't** stack several or put buttons in it.
 
+## LoadingNote
+
+A spinner and a few words in the middle of the screen, for a wait the visitor started and can't otherwise see: a recording that is slow to start, a file being fetched. The same `bar` block as the `Toast`, with its 6px `accent-bright` left edge.
+
+**Markup.** One on a page, empty until it is needed:
+
+```html
+<div class="loading-note" data-loading-note><span class="spinner" aria-hidden="true"></span><span role="status"></span></div>
+```
+
+To show it, put the words in the `role="status"` element ("Loading song") and set `data-show="true"` on the note. When the wait ends, for any reason, remove `data-show` and empty the words.
+
+- **It waits half a second** before it fades in, so a quick load shows nothing. That is in the CSS: set `data-show` as soon as the wait begins, with no timer.
+- **It takes no clicks.** The page under it still works, and it hides while the menu is open.
+- **Place.** Centered across the screen and in the height above any bottom bar (`--bar-h`), in `size-400`. With Reduce Motion the ring stays still, and the words say what is happening.
+- **A long wait** can change the words ("Still loading song") after about ten seconds.
+
+**Don't.** Use it for a page's own first load, to block the page, or where the wait has a place of its own: a task's output has the spinner beside its status (`OutputPanel`).
+
 ## Drawer
 
 A second slide-down panel for a list the visitor dips into while using the page (recently played, recently viewed, saved items). Same `bar` surface and the same height as the panel, but lighter: no tabs, and the page behind it isn't made inert.
@@ -906,6 +925,7 @@ Two small moving marks: the equalizer (`.eq`, three `accent` bars) says "this is
 - The equalizer marks the one active item in a list (put it in the row's end slot). It is decorative: pair it with text or `aria-current` for screen readers.
 - The spinner is one of the few round marks in the system (`radius-round`); Layout in `DESIGN.md` lists them all.
 - Both stop under Reduce Motion (the equalizer rests at 10px bars).
+- The bars grow with `transform`, not `height`, so they cost the page almost nothing while they move.
 
 ## Image
 
